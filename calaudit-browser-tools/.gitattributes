@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+# Bundled upstream libraries; keep them visible in the repo while excluding
+# them from GitHub language statistics.
+privacy-scrubber/jspdf.umd.min.js linguist-vendored
+privacy-scrubber/pdf.min.js linguist-vendored
+privacy-scrubber/pdf.worker.min.js linguist-vendored

@@ -4,20 +4,20 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="theme-color" content="#050505"/>
-    <title>Knox-Keene &amp; DMHC Timeline Calculator | CalAudit</title>
-    <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-    <link rel="stylesheet" href="/style.css"/>
+    <title>Knox-Keene & DMHC Timeline Calculator & Audit | CalAudit</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../../style.css"/>
     <link rel="canonical" href="https://calaudit.org/tools/knox-keene-audit/"/>
-    <meta name="description" content="Estimate California DMHC grievance deadlines and Knox-Keene timely-access dates, including 72-hour urgent grievances, 30-day standard grievances, and appointment-access timelines."/>
+    <meta name="description" content="Estimate California DMHC grievance deadlines and Knox-Keene timely-access dates, including 72-hour urgent grievances and 30-day standard grievance timelines.">
     <meta name="author" content="Nicolas Hernandez"/>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="CalAudit"/>
     <meta property="og:url" content="https://calaudit.org/tools/knox-keene-audit/"/>
-    <meta property="og:title" content="Knox-Keene &amp; DMHC Timeline Calculator | CalAudit"/>
-    <meta property="og:description" content="Estimate California DMHC grievance deadlines and Knox-Keene timely-access dates with transparent counting assumptions."/>
-    <meta property="og:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta property="og:title" content="Knox-Keene & DMHC Timeline Calculator & Audit | CalAudit">
+    <meta property="og:description" content="Estimate California DMHC grievance deadlines and Knox-Keene timely-access dates, including 72-hour urgent grievances and 30-day standard grievance timelines.">
+    <meta property="og:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="CalAudit California health plan timeline calculator preview"/>
@@ -26,9 +26,9 @@
     <meta name="twitter:site" content="@CalAudit"/>
     <meta name="twitter:creator" content="@CalAudit"/>
     <meta name="twitter:url" content="https://calaudit.org/tools/knox-keene-audit/"/>
-    <meta name="twitter:title" content="Knox-Keene &amp; DMHC Timeline Calculator | CalAudit"/>
-    <meta name="twitter:description" content="Estimate DMHC grievance deadlines and Knox-Keene timely-access dates for California health plans."/>
-    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta name="twitter:title" content="Knox-Keene & DMHC Timeline Calculator & Audit | CalAudit">
+    <meta name="twitter:description" content="Estimate California DMHC grievance deadlines and Knox-Keene timely-access dates, including 72-hour urgent grievances and 30-day standard grievance timelines.">
+    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta name="twitter:image:alt" content="CalAudit California health plan timeline calculator preview"/>
     <meta name="geo.region" content="US-CA"/>
     <meta name="geo.placename" content="California"/>
@@ -36,12 +36,41 @@
     <meta name="ICBM" content="38.5816, -121.4944"/>
 
     <script type="application/ld+json">
-    {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://calaudit.org/#website",
+      "url": "https://calaudit.org/",
+      "name": "CalAudit",
+      "publisher": {
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://calaudit.org/tools/knox-keene-audit/#webpage",
+      "url": "https://calaudit.org/tools/knox-keene-audit/",
+      "name": "Knox-Keene & DMHC Timeline Calculator & Audit | CalAudit",
+      "description": "Estimate California DMHC grievance deadlines and Knox-Keene timely-access dates, including 72-hour urgent grievances and 30-day standard grievance timelines.",
+      "inLanguage": "en-US",
+      "dateModified": "2026-11-18",
+      "isPartOf": {
+        "@id": "https://calaudit.org/#website"
+      },
+      "author": {
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      },
+      "breadcrumb": {
+        "@id": "https://calaudit.org/tools/knox-keene-audit/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://calaudit.org/tools/knox-keene-audit/#app"
+      }
+    },
+    {
       "@type": "WebApplication",
-      "dateModified": "2026-08-23",
       "@id": "https://calaudit.org/tools/knox-keene-audit/#app",
       "name": "DMHC & Knox-Keene Timeline Calculator",
       "url": "https://calaudit.org/tools/knox-keene-audit/",
@@ -49,8 +78,13 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "All",
       "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "provider": {
-        "@id": "https://calaudit.org/#organization"
+        "@id": "https://calaudit.org/#nicolas-hernandez"
       },
       "featureList": [
         "Selected grievance timeline estimates",
@@ -63,14 +97,11 @@
       ]
     },
     {
-      "@type": "Organization",
-      "@id": "https://calaudit.org/#organization",
-      "name": "CalAudit",
+      "@type": "Person",
+      "@id": "https://calaudit.org/#nicolas-hernandez",
+      "name": "Nicolas Hernandez",
       "url": "https://calaudit.org/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://calaudit.org/calauditlogo.png"
-      }
+      "description": "I personally build and maintain CalAudit, my website and public repository."
     },
     {
       "@type": "BreadcrumbList",
@@ -79,67 +110,73 @@
         {
           "@type": "ListItem",
           "position": 1,
+          "name": "Home",
+          "item": "https://calaudit.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
           "name": "Tools",
           "item": "https://calaudit.org/tools/"
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "name": "DMHC & Knox-Keene Timeline Calculator",
           "item": "https://calaudit.org/tools/knox-keene-audit/"
         }
       ]
     },
     {
-      "@type": "WebPageElement",
+      "@type": "FAQPage",
       "@id": "https://calaudit.org/tools/knox-keene-audit/#faq",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How long does a California health plan have to respond to a grievance?",
+          "name": "How long does a California health plan have to respond to a DMHC grievance?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For the DMHC grievance track implemented by this calculator, the standard selection uses 30 calendar days and the expedited or urgent selection uses 72 hours. Whether that track applies depends on the plan, urgency, receipt, exceptions, extensions, and case-specific facts."
+            "text": "<p>Under the Knox-Keene Act (HSC \u00a7 1368.01), a California health plan generally has 30 calendar days to resolve a standard non-urgent grievance. For expedited or urgent grievances involving an imminent and serious threat to health, the plan must provide a written statement on the disposition within 72 hours.</p>"
           }
         },
         {
           "@type": "Question",
-          "name": "What is the DMHC 30-day grievance timeline?",
+          "name": "What is the DMHC 30-day standard grievance timeline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The calculator's standard grievance option applies a 30-calendar-day timeframe from the Pacific Time timestamp entered, under the tool's disclosed assumptions."
+            "text": "<p>The 30-day standard grievance timeline is a statutory mandate requiring California managed care plans to acknowledge, investigate, and resolve routine patient complaints within 30 calendar days of receipt. Missing this deadline constitutes an administrative default under California law.</p>"
           }
         },
         {
           "@type": "Question",
-          "name": "How long does an urgent grievance take under Knox-Keene?",
+          "name": "What qualifies for the 72-hour expedited urgent grievance timeline under Knox-Keene?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The expedited grievance option in this tool uses a 72-hour timeframe under the selected HSC § 1368.01 track. The calculator does not determine whether a grievance qualifies as urgent."
+            "text": "<p>The 72-hour expedited grievance timeline (HSC \u00a7 1368.01) applies to cases involving an imminent and serious threat to a patient's health, including severe pain or potential loss of life, limb, or major bodily function. The health plan must issue a written determination within 72 hours of receiving the request.</p>"
           }
         },
         {
           "@type": "Question",
-          "name": "What are California timely-access standards for health-plan appointments?",
+          "name": "What are the California DMHC timely-access standards for appointments?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "This calculator includes selected DMHC appointment-access categories measured in hours or business days for urgent care and several non-urgent appointment types. The applicable standard can depend on category, exceptions, and case-specific facts."
+            "text": "<p>The California DMHC enforces strict timely-access standards (28 CCR \u00a7 1300.67.2.2). Non-urgent primary care appointments must be provided within 10 business days, non-urgent specialist appointments within 15 business days, and urgent care appointments within 48 to 96 hours depending on prior authorization requirements.</p>"
           }
         },
         {
           "@type": "Question",
-          "name": "How long can I wait for a specialist appointment in California?",
+          "name": "Do DMHC Knox-Keene timelines apply to PPO, ERISA, or fee-for-service Medi-Cal plans?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The non-urgent specialist option in this calculator uses a 15-business-day timeframe under the selected DMHC timely-access track. The tool counts Monday through Friday and does not model holidays or exceptional closures."
+            "text": "<p>Not automatically. DMHC managed-care timelines govern HMOs and specific managed care plans. CDI PPO plans, ERISA self-funded employer plans, and fee-for-service Medi-Cal operate under different regulatory frameworks (such as the Department of Insurance, Federal DOL, or DHCS State Hearings) which have separate statutory deadlines.</p>"
           }
         },
         {
           "@type": "Question",
-          "name": "Does this calculator apply to PPO, ERISA, or fee-for-service Medi-Cal plans?",
+          "name": "Does this tool require personal medical or identifying information?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not automatically. The tool is built around selected DMHC-managed-care timelines and warns when CDI PPO, ERISA self-funded, or fee-for-service Medi-Cal categories are selected because different regulatory tracks may apply."
+            "text": "<p>No. The calculation and draft-generation code run entirely locally in your browser. This tool does not transmit the entered plan name, treatment description, or dates to a CalAudit endpoint or any external server.</p>"
           }
         }
       ]
@@ -184,7 +221,7 @@
     }
   ]
 }
-    </script>
+</script>
 
     <style>
         /* Page-specific styles only. Shared layout, typography, and
@@ -496,7 +533,7 @@
         .editorial-section h3 { color: var(--amber); }
         .editorial-section p { text-align: left; }
     </style>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 
 </head>
 <body>
@@ -504,9 +541,17 @@
 
 <div class="vault-container">
     <main role="main" id="main-content">
-        <div class="back-btn-container">
-            <a href="/tools/" class="back-btn" aria-label="Return to the Tool Room">&larr; Return to Tool Room</a>
-        </div>
+        <nav aria-label="Breadcrumb" class="breadcrumbs">
+    <ol>
+        <li><a href="../../">CalAudit</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../">Forensic Tool Room</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li aria-current="page" class="bc-current">DMHC &amp; Knox-Keene Timeline Calculator</li>
+    </ol>
+</nav>
 
         <div class="manifesto-container">
             <div class="page-label" aria-hidden="true">// SERVICE NODE: KNOX_KEENE_TIMELINE_AUDITOR</div>
@@ -527,7 +572,7 @@
         </section>
 
         <div class="requisition">
-            <p class="mb-0"><strong>IMPORTANT:</strong> The calculator logic runs client-side, and this page's first-party script does not transmit the entered plan name, treatment description, or dates. Timestamps are interpreted in Pacific Time. Business-day estimates count Monday through Friday and do not model holidays or exceptional closures; definitions, clinical exceptions, extensions, and plan-specific facts may produce a different result. This is general information, not legal advice.</p>
+            <p class="mb-0"><strong>IMPORTANT:</strong> The calculator logic runs client-side, and this page's first-party script does not transmit the entered plan name, treatment description, or dates. Timestamps are interpreted in Pacific Time. Business-day estimates exclude weekends and California state holidays recognized under Gov. Code § 6700; definitions, clinical exceptions, extensions, and plan-specific facts may produce a different result. This is general information, not legal advice.</p>
         </div>
 
         <section aria-labelledby="section-form-heading">
@@ -618,12 +663,13 @@
                         <div class="letter-actions">
                             <button type="button" class="btn-copy" onclick="copyDemandLetter()" aria-label="Copy Generated Notice Draft">📋 Copy Draft</button>
                             <button type="button" class="btn-copy" onclick="downloadDemandLetter()" aria-label="Download Generated Notice Draft as Text">⬇ Download TXT</button>
+                            <a href="../../escalation/" class="btn-copy" style="text-decoration:none; display:inline-flex; align-items:center;" aria-label="Open Medi-Cal Escalation Directory for verified plan fax numbers">⚡ Escalation Directory (/escalation/)</a>
                         </div>
                     </div>
-                    <p class="draft-note"><strong>REVIEW BEFORE SENDING:</strong> This editable draft uses only the facts entered above and the selected timeline. It does not independently determine jurisdiction, exceptions, medical urgency, entitlement to a particular remedy, or whether the plan received or resolved the matter on time.</p>
+                    <p class="draft-note"><strong>REVIEW BEFORE SENDING:</strong> This editable draft uses only the facts entered above and the selected timeline. It does not independently determine jurisdiction, exceptions, medical urgency, entitlement to a particular remedy, or whether the plan received or resolved the matter on time. If your notice indicates a missed deadline or default, consult the <a href="../../escalation/" class="text-blue underline">Medi-Cal Escalation Directory</a> for direct, verified plan leadership fax numbers.</p>
                     <label for="demand-letter-output" class="visually-hidden">Generated Timeline Notice Draft</label>
                     <textarea class="demand-letter-textarea" id="demand-letter-output" aria-label="Generated timeline notice draft ready to review and edit"></textarea>
-                    <p class="calculation-note">Business-day estimates count Monday through Friday and do not model holidays or exceptional closures. Verify current agency guidance, the plan's regulator, definitions, exceptions, extensions, receipt date, and case-specific facts before relying on a result.</p>
+                    <p class="calculation-note">Business-day estimates count Monday through Friday and exclude California state holidays (Gov. Code § 6700). Verify current agency guidance, the plan's regulator, definitions, exceptions, extensions, receipt date, and case-specific facts before relying on a result.</p>
                 </div>
 
             </section>
@@ -639,9 +685,9 @@
                 DMHC materials describe 30 days for standard grievances, three days for qualifying urgent grievances, and appointment-access standards that vary by request type. Those timeframes do not answer whether a particular plan, request, grievance, exception, or extension fits the selected category. Treat the calculation as a record-review aid, not a legal conclusion.
             </p>
 
-            <h3>Business days, calendar days, and disclosed assumptions</h3>
+            <h3>Business days, calendar days, and California state holidays</h3>
             <p>
-                Appointment-access standards use hours or business days, while the grievance selections use calendar days. This tool performs arithmetic in Pacific Time and treats Monday through Friday as business days without modeling holidays. Because official measurement instructions, definitions, receipt times, plan records, clinical exceptions, amendments, or closures may affect the result, check current sources before treating the estimate as operative.
+                Appointment-access standards use hours or business days, while grievance and reimbursement selections use calendar days. This tool performs arithmetic in Pacific Time and counts Monday through Friday excluding California state holidays (Gov. Code § 6700, including Cesar Chavez Day and Juneteenth). Because official measurement instructions, definitions, receipt times, plan records, clinical exceptions, amendments, or closures may affect the result, check current sources before treating the estimate as operative.
             </p>
 
             <h3>What happens after the selected timeline date passes</h3>
@@ -671,53 +717,60 @@
             <h2 id="faq-title" class="section-title">DMHC &amp; Knox-Keene Timeline Questions</h2>
 
             <details class="faq-item">
-                <summary><span class="faq-icon" aria-hidden="true">▶</span> How long does a California health plan have to respond to a grievance?</summary>
-                <div class="faq-answer">For the DMHC grievance track implemented by this calculator, the standard selection uses 30 calendar days and the expedited or urgent selection uses 72 hours. Whether that track applies to a particular matter depends on the plan, urgency, receipt, exceptions, extensions, and case-specific facts, so verify the result against current DMHC guidance and the plan record.</div>
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> How long does a California health plan have to respond to a DMHC grievance?</summary>
+                <div class="faq-answer">
+                    <p>Under the Knox-Keene Act (HSC § 1368.01), a California health plan generally has 30 calendar days to resolve a standard non-urgent grievance. For expedited or urgent grievances involving an imminent and serious threat to health, the plan must provide a written statement on the disposition within 72 hours.</p>
+                </div>
             </details>
 
             <details class="faq-item">
-                <summary><span class="faq-icon" aria-hidden="true">▶</span> What is the DMHC 30-day grievance timeline?</summary>
-                <div class="faq-answer">The calculator's standard grievance option applies a 30-calendar-day timeframe from the Pacific Time timestamp you enter. The output is a date estimate under the disclosed assumptions, not a determination that the plan legally received the grievance at that exact time or that no exception or extension applies.</div>
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> What is the DMHC 30-day standard grievance timeline?</summary>
+                <div class="faq-answer">
+                    <p>The 30-day standard grievance timeline is a statutory mandate requiring California managed care plans to acknowledge, investigate, and resolve routine patient complaints within 30 calendar days of receipt. Missing this deadline constitutes an administrative default under California law.</p>
+                </div>
             </details>
 
             <details class="faq-item">
-                <summary><span class="faq-icon" aria-hidden="true">▶</span> How long does an urgent grievance take under Knox-Keene?</summary>
-                <div class="faq-answer">The expedited grievance option in this tool uses a 72-hour timeframe under the selected HSC § 1368.01 track. The calculator does not decide whether a grievance qualifies as urgent; verify urgency criteria and current agency guidance before relying on the estimate.</div>
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> What qualifies for the 72-hour expedited urgent grievance timeline under Knox-Keene?</summary>
+                <div class="faq-answer">
+                    <p>The 72-hour expedited grievance timeline (HSC § 1368.01) applies to cases involving an imminent and serious threat to a patient's health, including severe pain or potential loss of life, limb, or major bodily function. The health plan must issue a written determination within 72 hours of receiving the request.</p>
+                </div>
             </details>
 
             <details class="faq-item">
-                <summary><span class="faq-icon" aria-hidden="true">▶</span> What are California timely-access standards for health-plan appointments?</summary>
-                <div class="faq-answer">This calculator includes selected DMHC appointment-access categories measured in either hours or business days, including urgent care and non-urgent primary-care, specialist, mental-health or substance-use-disorder, and ancillary-service selections. The result depends on the category chosen and the calculator does not determine whether an exception, extension, or different standard applies.</div>
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> What are the California DMHC timely-access standards for appointments?</summary>
+                <div class="faq-answer">
+                    <p>The California DMHC enforces strict timely-access standards (28 CCR § 1300.67.2.2). Non-urgent primary care appointments must be provided within 10 business days, non-urgent specialist appointments within 15 business days, and urgent care appointments within 48 to 96 hours depending on prior authorization requirements.</p>
+                </div>
             </details>
 
             <details class="faq-item">
-                <summary><span class="faq-icon" aria-hidden="true">▶</span> How long can I wait for a specialist appointment in California?</summary>
-                <div class="faq-answer">The non-urgent specialist option in this calculator uses a 15-business-day timeframe under the selected DMHC timely-access track. Business-day calculations count Monday through Friday and do not model holidays or exceptional closures, so compare the estimate with current DMHC instructions and your plan's records.</div>
-            </details>
-
-            <details class="faq-item">
-                <summary><span class="faq-icon" aria-hidden="true">▶</span> Does this calculator apply to PPO, ERISA, or fee-for-service Medi-Cal plans?</summary>
-                <div class="faq-answer">Not automatically. The tool is built around selected DMHC-managed-care timelines. If you choose CDI PPO, ERISA self-funded, or fee-for-service Medi-Cal, the calculator warns that a different regulatory track may apply and does not produce the DMHC timeline output without further verification.</div>
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> Do DMHC Knox-Keene timelines apply to PPO, ERISA, or fee-for-service Medi-Cal plans?</summary>
+                <div class="faq-answer">
+                    <p>Not automatically. DMHC managed-care timelines govern HMOs and specific managed care plans. CDI PPO plans, ERISA self-funded employer plans, and fee-for-service Medi-Cal operate under different regulatory frameworks (such as the Department of Insurance, Federal DOL, or DHCS State Hearings) which have separate statutory deadlines.</p>
+                </div>
             </details>
 
             <details class="faq-item">
                 <summary><span class="faq-icon" aria-hidden="true">▶</span> Does this tool require personal medical or identifying information?</summary>
-                <div class="faq-answer">No. The calculation and draft-generation code run in the browser, and this tool's JavaScript does not send the entered plan name, treatment description, or dates to a CalAudit endpoint. Avoid entering identifiers or clinical details you do not need for the calculation.</div>
+                <div class="faq-answer">
+                    <p>No. The calculation and draft-generation code run entirely locally in your browser. This tool does not transmit the entered plan name, treatment description, or dates to a CalAudit endpoint or any external server.</p>
+                </div>
             </details>
         </section>
 
         <section class="related-tools" aria-label="Related Tools">
             <h3>// RELATED COMPLIANCE UTILITIES</h3>
             <ul>
-                <li><a href="/tools/privacy-scrubber/">PDF Redaction Tool</a></li>
-                <li><a href="/knox-keene/">Knox-Keene Editorial Resource</a></li>
+                <li><a href="../privacy-scrubber/">PDF Redaction Tool</a></li>
+                <li><a href="../../knox-keene/">Knox-Keene Editorial Resource</a></li>
             </ul>
         </section>
     </main>
 
 </div>
 
-<script src="/nav.js"></script>
+<script src="../../nav.js"></script>
 
     <script>
         const PACIFIC_TIME_ZONE = 'America/Los_Angeles';
@@ -732,8 +785,10 @@
                 { value: "ancillary", label: "Ancillary Services for Diagnosis/Treatment (15 Business Days)", text: "15 business days", ref: "28 CCR § 1300.67.2.2(c)(5)(F)", bizDays: 15 }
             ],
             grievance: [
-                { value: "expedited", label: "Expedited / Urgent Grievance (72 Hours - HSC § 1368.01(b))", text: "72 hours", ref: "Health & Safety Code § 1368.01(b)", hours: 72 },
-                { value: "standard", label: "Standard Non-Urgent Grievance (30 Calendar Days - HSC § 1368.01(a))", text: "30 calendar days", ref: "Health & Safety Code § 1368.01(a)", calDays: 30 }
+                { value: "ack", label: "5-Day Written Grievance Acknowledgment (5 Calendar Days - HSC § 1368(a)(4)(A))", text: "5 calendar days", ref: "Health & Safety Code § 1368(a)(4)(A); 28 CCR § 1300.68(d)(1)", calDays: 5, trackKey: "ack" },
+                { value: "expedited", label: "Expedited / Urgent Grievance (72 Hours - HSC § 1368.01(b))", text: "72 hours", ref: "Health & Safety Code § 1368.01(b)", hours: 72, trackKey: "expedited" },
+                { value: "standard", label: "Standard Non-Urgent Grievance (30 Calendar Days - HSC § 1368.01(a))", text: "30 calendar days", ref: "Health & Safety Code § 1368.01(a)", calDays: 30, trackKey: "standard" },
+                { value: "conlan", label: "Out-of-Pocket Reimbursement (30 Calendar Days - AB 3275 / HSC § 1371 / Conlan)", text: "30 calendar days", ref: "Health & Safety Code § 1371; WIC § 14018.4 (AB 3275 / Conlan)", calDays: 30, trackKey: "conlan" }
             ]
         };
 
@@ -850,6 +905,104 @@
             return pacificPartsToDate({ ...civil, hour: p.hour, minute: p.minute, second: p.second });
         }
 
+        // California State Holidays under Gov. Code § 6700
+        function isCaliforniaStateHoliday(civil) {
+            const y = civil.year;
+            const m = civil.month;
+            const d = civil.day;
+            const pad = n => String(n).padStart(2, '0');
+            const dateKey = `${y}-${pad(m)}-${pad(d)}`;
+
+            // Dynamic rule generator for CA state holidays for any year
+            const holidays = new Set();
+
+            function addObservedFixed(month, day) {
+                const dt = new Date(Date.UTC(y, month - 1, day));
+                const weekday = dt.getUTCDay(); // 0=Sun, 6=Sat
+                let obsDt = dt;
+                if (weekday === 0) { // Sunday -> Monday observed
+                    obsDt = new Date(Date.UTC(y, month - 1, day + 1));
+                } else if (weekday === 6) { // Saturday -> Friday observed
+                    obsDt = new Date(Date.UTC(y, month - 1, day - 1));
+                }
+                const obsY = obsDt.getUTCFullYear();
+                const obsM = obsDt.getUTCMonth() + 1;
+                const obsD = obsDt.getUTCDate();
+                holidays.add(`${obsY}-${pad(obsM)}-${pad(obsD)}`);
+            }
+
+            // Fixed holidays
+            addObservedFixed(1, 1);   // New Year's Day
+            addObservedFixed(2, 12);  // Lincoln Day
+            addObservedFixed(3, 31);  // Cesar Chavez Day
+            addObservedFixed(6, 19);  // Juneteenth
+            addObservedFixed(7, 4);   // Independence Day
+            addObservedFixed(11, 11); // Veterans Day
+            addObservedFixed(12, 25); // Christmas Day
+
+            // Helper for nth weekday of month (weekday: 0=Sun, 1=Mon, ..., 4=Thu, 5=Fri, 6=Sat)
+            function getNthWeekdayOfMonth(month, weekday, n) {
+                let count = 0;
+                for (let day = 1; day <= 31; day++) {
+                    const dt = new Date(Date.UTC(y, month - 1, day));
+                    if (dt.getUTCMonth() !== month - 1) break;
+                    if (dt.getUTCDay() === weekday) {
+                        count++;
+                        if (count === n) {
+                            return `${y}-${pad(month)}-${pad(day)}`;
+                        }
+                    }
+                }
+                return null;
+            }
+
+            // Helper for last weekday of month
+            function getLastWeekdayOfMonth(month, weekday) {
+                for (let day = 31; day >= 1; day--) {
+                    const dt = new Date(Date.UTC(y, month - 1, day));
+                    if (dt.getUTCMonth() === month - 1 && dt.getUTCDay() === weekday) {
+                        return `${y}-${pad(month)}-${pad(day)}`;
+                    }
+                }
+                return null;
+            }
+
+            // Floating holidays
+            const mlk = getNthWeekdayOfMonth(1, 1, 3); // 3rd Monday in Jan
+            if (mlk) holidays.add(mlk);
+
+            const pres = getNthWeekdayOfMonth(2, 1, 3); // 3rd Monday in Feb (Presidents' Day)
+            if (pres) holidays.add(pres);
+
+            const mem = getLastWeekdayOfMonth(5, 1); // Last Monday in May (Memorial Day)
+            if (mem) holidays.add(mem);
+
+            const labor = getNthWeekdayOfMonth(9, 1, 1); // 1st Monday in Sept (Labor Day)
+            if (labor) holidays.add(labor);
+
+            const native = getNthWeekdayOfMonth(9, 5, 4); // 4th Friday in Sept (Native American Day)
+            if (native) holidays.add(native);
+
+            // Thanksgiving: 4th Thursday in Nov
+            let thxDay = null;
+            let thxCount = 0;
+            for (let day = 1; day <= 30; day++) {
+                const dt = new Date(Date.UTC(y, 10, day));
+                if (dt.getUTCDay() === 4) { // Thursday
+                    thxCount++;
+                    if (thxCount === 4) {
+                        thxDay = day;
+                        holidays.add(`${y}-11-${pad(day)}`);
+                        // Day after Thanksgiving (Friday)
+                        holidays.add(`${y}-11-${pad(day + 1)}`);
+                        break;
+                    }
+                }
+            }
+
+            return holidays.has(dateKey);
+        }
+
         function addBusinessDays(startDate, days) {
             const p = getPacificParts(startDate);
             let civil = { year: p.year, month: p.month, day: p.day };
@@ -859,7 +1012,8 @@
                 civil = addCivilDays(civil, 1);
                 const weekday = civilDayOfWeek(civil);
                 const weekend = weekday === 0 || weekday === 6;
-                if (!weekend) added++;
+                const holiday = isCaliforniaStateHoliday(civil);
+                if (!weekend && !holiday) added++;
             }
 
             return pacificPartsToDate({ ...civil, hour: p.hour, minute: p.minute, second: p.second });
@@ -1017,18 +1171,31 @@
             metricStatus.className = `deadline-status ${isPast ? 'is-past' : 'is-future'}`;
 
             const statusParagraph = isPast
-                ? `As of ${calculatedAtStr}, the calculator's estimated timeline date has passed. Based on my records, please state in writing whether the plan considers the matter resolved, the date and method of any response, and the basis for any different timeline calculation.`
-                : `As of ${calculatedAtStr}, the calculator's estimated timeline date has not yet arrived. This notice is intended to preserve the request timestamp and ask which timeframe the plan is using.`;
+                ? `As of ${calculatedAtStr}, the calculator's estimated statutory timeline date has passed. Based on my records, please state in writing whether the plan considers the matter resolved, the exact date and transmission method of any written determination or acknowledgment, and the legal basis for any contrary timeline calculation.`
+                : `As of ${calculatedAtStr}, the calculator's estimated statutory timeline date has not yet arrived. This notice formally logs and preserves the request timestamp and requests confirmation of the active adjudication timeline under California law.`;
 
-            const issueDescription = auditType === 'appointment'
-                ? `a request for timely access to ${treatmentName}`
-                : `a grievance concerning ${treatmentName}`;
+            let subjectLine = `REQUEST TO CONFIRM APPLICABLE ${auditType === 'appointment' ? 'TIMELY-ACCESS' : 'GRIEVANCE'} TIMEFRAME`;
+            let issueDescription = '';
+            let requestedRecords = '';
 
-            const requestedRecords = auditType === 'appointment'
-                ? `Please provide:\n1. The date and time the request was received;\n2. The appointment or access option offered, including provider name and earliest available date;\n3. Any documented clinical determination supporting a longer waiting time; and\n4. The plan's written position on whether the selected timely-access standard applies.`
-                : `Please provide:\n1. The date and time the grievance was received;\n2. Any acknowledgment, disposition, or pending-status notice issued;\n3. The date and method of each notice; and\n4. The plan's written position on whether the selected grievance timeframe applies.`;
+            if (auditType === 'appointment') {
+                subjectLine = `DEMAND FOR TIMELY ACCESS COMPLIANCE (28 CCR § 1300.67.2.2)`;
+                issueDescription = `a request for timely access to ${treatmentName}`;
+                requestedRecords = `Please provide:\n1. The exact date and time the request was received;\n2. The appointment or access option offered, including provider name, address, and earliest available date;\n3. Any documented clinical determination supporting an extended waiting period; and\n4. The plan's written position on whether the selected timely-access standard applies.`;
+            } else if (config.trackKey === 'ack') {
+                subjectLine = `FORMAL NOTICE OF FAILURE TO TRANSMIT 5-DAY GRIEVANCE ACKNOWLEDGMENT (HSC § 1368(a)(4)(A))`;
+                issueDescription = `a formal grievance concerning ${treatmentName}`;
+                requestedRecords = `Under Health & Safety Code § 1368(a)(4)(A) and 28 CCR § 1300.68(d)(1), the plan must transmit written acknowledgment within 5 calendar days of receipt.\nPlease provide:\n1. The exact timestamp and intake log proving receipt of the grievance;\n2. The tracking/case number assigned to the matter;\n3. A copy of the written acknowledgment and proof of transmission to the member; and\n4. The identity and direct contact information of the assigned grievance coordinator.`;
+            } else if (config.trackKey === 'conlan') {
+                subjectLine = `DEMAND FOR IMMEDIATE OUT-OF-POCKET EXPENSE REIMBURSEMENT (AB 3275 / HSC § 1371 / CONLAN)`;
+                issueDescription = `a claim for reimbursement of out-of-pocket medical or prescription expenses for ${treatmentName}`;
+                requestedRecords = `Under AB 3275 and HSC § 1371, health plans must process and adjudicate reimbursement claims within 30 calendar days.\nPlease provide:\n1. Proof of claim intake and adjudicative record for the submitted expenses;\n2. An itemized statement showing payment disposition or explanation of benefits;\n3. Immediate issuance of reimbursement or statutory interest owed for late payment; and\n4. If contested, the specific factual and legal basis for non-payment.`;
+            } else {
+                issueDescription = `a grievance concerning ${treatmentName}`;
+                requestedRecords = `Please provide:\n1. The date and time the grievance was received;\n2. Any acknowledgment, disposition, or pending-status notice issued;\n3. The date and method of transmission for each notice; and\n4. The plan's written position on whether the selected grievance timeframe applies.`;
+            }
 
-            const letterText = `TO: ${planName}\nSUBJECT: REQUEST TO CONFIRM APPLICABLE ${auditType === 'appointment' ? 'TIMELY-ACCESS' : 'GRIEVANCE'} TIMEFRAME\n\nI am documenting ${issueDescription}. The request or grievance timestamp entered for this calculation is ${submissionStr}.\n\nSELECTED STANDARD\n${config.label}\nCitation: ${config.ref}\nPublished timeframe selected: ${config.text}\n\nCALCULATOR ESTIMATE\n${deadlineStr}\n\n${statusParagraph}\n\n${requestedRecords}\n\nPlease preserve records associated with this matter, including intake logs, portal submissions, routing records, delegated-entity communications, clinical-review records, and notices sent to me.\n\nThis draft reflects the facts entered into a general-purpose calculator. It does not determine jurisdiction, receipt, urgency, exceptions, compliance, or legal rights.\n\nSincerely,\n[NAME]\n[MEMBER OR CASE NUMBER, IF YOU CHOOSE TO INCLUDE IT]\n[DATE]`;
+            const letterText = `TO: ${planName}\nSUBJECT: ${subjectLine}\n\nI am documenting ${issueDescription}. The request or grievance timestamp entered for this calculation is ${submissionStr}.\n\nSELECTED STATUTORY STANDARD\n${config.label}\nCitation: ${config.ref}\nMandated timeframe: ${config.text}\n\nCALCULATOR TIMELINE ESTIMATE\n${deadlineStr}\n\n${statusParagraph}\n\n${requestedRecords}\n\nPlease preserve all records associated with this matter, including intake logs, facsimile audit trails, portal submission receipts, delegated-entity communications, clinical-review logs, and written notices sent to me.\n\nNote: If direct plan contact numbers fail or deadlines are ignored, refer to the verified Medi-Cal Escalation Directory at https://calaudit.org/escalation/ for direct plan executive and regulatory fax lines.\n\nSincerely,\n[NAME]\n[MEMBER OR CASE NUMBER, IF YOU CHOOSE TO INCLUDE IT]\n[DATE]`;
 
             document.getElementById('demand-letter-output').value = letterText;
             outputViewport.style.display = 'block';
@@ -1071,13 +1238,12 @@
 
        <footer class="page-footer" role="contentinfo">
     <div class="footer-inner">
-        <p>© 2026 CALAUDIT | Nicolas Hernandez — Open Source Initiative | <a href="/bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
-        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and scripts on this platform are free, open-source software distributed under the MIT License. You are permitted to modify, distribute, copy, and incorporate these utilities into your own projects without restriction, provided this notice is retained.</p>
-        <p class="onion-mirror" aria-label="Tor Onion Mirror Address">ONION_MIRROR: calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion | Hosted on the <a href="/fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | Authenticated via Debian 13 Forensic Rig | "Long Live the Audit"</p>
+        <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+        <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
     </div>
 </footer>
 
-<script>/* Onion Link Patch */ (function(){if(window.location.hostname.endsWith('.onion')){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&!h.startsWith('http')&&!h.startsWith('mailto:')&&!h.startsWith('tel:')&&!h.startsWith('#')){var p=h.split('/');var l=p[p.length-1];if(l!==''&&!l.includes('.')){a.setAttribute('href',h+'.html')}else if(h.endsWith('/')){a.setAttribute('href',h+'index.html')}}})}})();</script>
 
 </body>
 </html>

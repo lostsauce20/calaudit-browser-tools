@@ -4,20 +4,21 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="theme-color" content="#050505"/>
-    <title>Free URL Cleaner &amp; Tracking Parameter Remover | CalAudit</title>
-    <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-    <link rel="stylesheet" href="/style.css"/>
+    <title>Free URL Cleaner: Remove UTM & Tracking Links | CalAudit</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../../style.css"/>
     <link rel="canonical" href="https://calaudit.org/tools/link-sanitizer/"/>
-    <meta name="description" content="Free URL cleaner that removes listed UTM, fbclid, gclid and other common tracking query parameters from HTTP and HTTPS links directly in your browser."/>
+    <meta name="description" content="Free client-side URL cleaner. Instantly strip UTM tags, fbclid, gclid, and click-tracking parameters from links in your browser with zero server uploads."/>
+    <meta name="keywords" content="url cleaner, remove tracking parameters from url, strip utm parameters, fbclid gclid remover, link sanitizer, clean url online, privacy link cleaner"/>
     <meta name="author" content="Nicolas Hernandez"/>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="CalAudit"/>
     <meta property="og:url" content="https://calaudit.org/tools/link-sanitizer/"/>
-    <meta property="og:title" content="Free URL Cleaner &amp; Tracking Parameter Remover | CalAudit"/>
+    <meta property="og:title" content="Free URL Cleaner: Remove UTM & Tracking Links | CalAudit">
     <meta property="og:description" content="Remove UTM, fbclid, gclid and other listed tracking parameters from links directly in your browser while preserving the rest of the URL."/>
-    <meta property="og:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta property="og:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="CalAudit Telemetry and Tracking URL Sanitizer Logo"/>
@@ -26,9 +27,9 @@
     <meta name="twitter:site" content="@CalAudit"/>
     <meta name="twitter:creator" content="@CalAudit"/>
     <meta name="twitter:url" content="https://calaudit.org/tools/link-sanitizer/"/>
-    <meta name="twitter:title" content="Free URL Cleaner &amp; Tracking Parameter Remover | CalAudit"/>
+    <meta name="twitter:title" content="Free URL Cleaner: Remove UTM & Tracking Links | CalAudit">
     <meta name="twitter:description" content="Remove UTM, fbclid, gclid and other listed tracking parameters from links directly in your browser while preserving the rest of the URL."/>
-    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta name="twitter:image:alt" content="CalAudit Telemetry and Tracking URL Sanitizer Logo"/>
     <meta name="geo.region" content="US-CA"/>
     <meta name="geo.placename" content="California"/>
@@ -40,18 +41,19 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://calaudit.org/#organization",
-      "name": "CalAudit",
-      "url": "https://calaudit.org",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://calaudit.org/#logo",
-        "url": "https://calaudit.org/calauditlogo.webp",
-        "contentUrl": "https://calaudit.org/calauditlogo.webp",
-        "caption": "CalAudit Logo",
-        "inLanguage": "en-US"
-      }
+      "@type": "Person",
+      "@id": "https://calaudit.org/#nicolas-hernandez",
+      "name": "Nicolas Hernandez",
+      "url": "https://calaudit.org/",
+      "description": "I personally build and maintain CalAudit, my website and public repository."
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://calaudit.org/#logo",
+      "url": "https://calaudit.org/calauditlogo.webp",
+      "contentUrl": "https://calaudit.org/calauditlogo.webp",
+      "caption": "CalAudit Logo",
+      "inLanguage": "en-US"
     },
     {
       "@type": "WebSite",
@@ -59,7 +61,7 @@
       "url": "https://calaudit.org",
       "name": "CalAudit",
       "publisher": {
-        "@id": "https://calaudit.org/#organization"
+        "@id": "https://calaudit.org/#nicolas-hernandez"
       },
       "inLanguage": "en-US"
     },
@@ -67,7 +69,7 @@
       "@type": "WebPage",
       "@id": "https://calaudit.org/tools/link-sanitizer/#webpage",
       "url": "https://calaudit.org/tools/link-sanitizer/",
-      "name": "Free URL Cleaner & Tracking Parameter Remover | CalAudit",
+      "name": "Free URL Cleaner: Remove UTM & Tracking Links | CalAudit",
       "description": "Remove listed UTM and click-tracking query parameters such as fbclid and gclid from HTTP and HTTPS URLs directly in the browser.",
       "isPartOf": {
         "@id": "https://calaudit.org/#website"
@@ -75,15 +77,28 @@
       "about": {
         "@id": "https://calaudit.org/tools/link-sanitizer/#app"
       },
+      "mainEntity": {
+        "@id": "https://calaudit.org/tools/link-sanitizer/#app"
+      },
+      "author": {
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      },
       "primaryImageOfPage": {
         "@id": "https://calaudit.org/#logo"
       },
-      "datePublished": "2026-01-01T00:00:00+00:00",
-      "dateModified": "2026-08-26",
       "breadcrumb": {
         "@id": "https://calaudit.org/tools/link-sanitizer/#breadcrumb"
       },
-      "inLanguage": "en-US"
+      "inLanguage": "en-US",
+      "dateModified": "2026-11-18",
+      "hasPart": [
+        {
+          "@id": "https://calaudit.org/tools/link-sanitizer/#howto"
+        },
+        {
+          "@id": "https://calaudit.org/tools/link-sanitizer/#faq"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -92,24 +107,18 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Hub",
+          "name": "Home",
           "item": "https://calaudit.org/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Forensic Vault",
-          "item": "https://calaudit.org/forensic-vault/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Tool Room",
+          "name": "Tools",
           "item": "https://calaudit.org/tools/"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 3,
           "name": "URL Cleaner",
           "item": "https://calaudit.org/tools/link-sanitizer/"
         }
@@ -121,14 +130,16 @@
       "name": "CalAudit URL Cleaner & Tracking Parameter Remover",
       "url": "https://calaudit.org/tools/link-sanitizer/",
       "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "URL Tracking Parameter & Telemetry Sanitizer",
       "operatingSystem": "All",
       "browserRequirements": "HTML5 URL API",
       "isAccessibleForFree": true,
+      "inLanguage": "en-US",
       "mainEntityOfPage": {
         "@id": "https://calaudit.org/tools/link-sanitizer/#webpage"
       },
       "provider": {
-        "@id": "https://calaudit.org/#organization"
+        "@id": "https://calaudit.org/#nicolas-hernandez"
       },
       "featureList": [
         "Client-side HTTP and HTTPS URL parsing",
@@ -145,7 +156,7 @@
       },
       "author": {
         "@type": "Person",
-        "@id": "https://calaudit.org/#nicolas",
+        "@id": "https://calaudit.org/#nicolas-hernandez",
         "name": "Nicolas Hernandez",
         "url": "https://calaudit.org"
       }
@@ -187,53 +198,53 @@
       }
     },
     {
-      "@type": "WebPageElement",
+      "@type": "FAQPage",
       "@id": "https://calaudit.org/tools/link-sanitizer/#faq",
+      "mainEntityOfPage": {
+        "@id": "https://calaudit.org/tools/link-sanitizer/#webpage"
+      },
       "mainEntity": [
         {
           "@type": "Question",
           "name": "How do I remove tracking parameters from a URL?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Paste an HTTP or HTTPS link into the cleaner and run it. The tool removes parameter names on its curated list, including common UTM and click identifiers, while preserving the rest of the URL."
+            "text": "<p>Paste an HTTP or HTTPS link into the cleaner and click \"Strip Telemetry Trackers.\" The tool automatically parses the string and removes parameter names on its curated list, including common UTM and click identifiers, while preserving the rest of the URL.</p>"
           }
         },
         {
           "@type": "Question",
-          "name": "How do I remove UTM parameters from a link?",
+          "name": "Which UTM tracking parameters does this tool remove?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The cleaner removes listed UTM parameters such as utm_source, utm_medium, utm_campaign, utm_term, utm_content, and utm_id when they appear in the query string."
+            "text": "<p>The link sanitizer removes listed UTM parameters such as <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_term</code>, <code>utm_content</code>, and <code>utm_id</code> when they appear in the query string.</p>"
           }
         },
         {
           "@type": "Question",
-          "name": "Can this remove fbclid and gclid from URLs?",
+          "name": "Does this tool remove Facebook (fbclid) and Google (gclid) tracking parameters?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The curated list includes fbclid, gclid, and several other common click identifiers. Removing them does not disable cookies, fingerprinting, redirects, or every other tracking method."
+            "text": "<p>Yes. The curated blacklist includes Facebook Click Identifiers (<code>fbclid</code>), Google Click Identifiers (<code>gclid</code>), and several other common click IDs like <code>ttclid</code> (TikTok) and <code>msclkid</code> (Microsoft). Removing them stops URL-based attribution but does not disable cookies, browser fingerprinting, or redirects.</p>"
           }
         },
         {
           "@type": "Question",
-          "name": "Will cleaning a URL break the link?",
+          "name": "Will removing query parameters break the URL?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The tool preserves the base URL and unlisted query parameters, but some sites may use query parameters for functionality. Review and test the cleaned link before relying on it."
+            "text": "<p>The tool strictly preserves the base URL and unlisted query parameters. However, some websites improperly rely on tracking query parameters for basic page functionality. You should always review and test the cleaned link before relying on it or sharing it.</p>"
           }
         },
         {
           "@type": "Question",
-          "name": "Does this URL cleaner upload my link?",
+          "name": "Does this URL cleaner upload my link to a cloud server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The cleaning operation uses the browser URL API on the page. The tool does not submit the pasted URL to a CalAudit cleaning endpoint."
+            "text": "<p>No. The cleaning operation uses your browser's native URL API to parse the string entirely client-side on the page. The tool does not submit the pasted URL to a CalAudit cleaning endpoint or any external server.</p>"
           }
         }
-      ],
-      "mainEntityOfPage": {
-        "@id": "https://calaudit.org/tools/link-sanitizer/#webpage"
-      }
+      ]
     }
   ]
 }
@@ -341,7 +352,7 @@
         }
         </style>
 
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -350,9 +361,17 @@
 
 <div class="vault-container">
     <main role="main" id="main-content">
-        <nav class="back-btn-container" aria-label="Breadcrumb">
-            <a href="/tools/" class="back-btn" aria-label="Return to Utility Hub">← Return to Utility Hub</a>
-        </nav>
+        <nav aria-label="Breadcrumb" class="breadcrumbs">
+    <ol>
+        <li><a href="../../">CalAudit</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../">Forensic Tool Room</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li aria-current="page" class="bc-current">URL Cleaner</li>
+    </ol>
+</nav>
 
         <header class="manifesto-container">
             <div class="page-label" aria-hidden="true">// SERVICE NODE: FORENSIC_PRIVACY_DETRACK</div>
@@ -380,9 +399,9 @@
             <div class="section-label text-green" aria-hidden="true">PRIVACY MODULE</div>
             <h2 id="privacy-module-heading" class="section-title">Remove Tracking Parameters from a URL</h2>
             <p class="section-quote">"Removes listed UTM and click-tracking parameters while preserving the rest of the URL."</p>
-            <p><strong>Quick answer:</strong> Paste an HTTP or HTTPS link to remove listed query parameters such as <code>utm_source</code>, <code>fbclid</code>, <code>gclid</code>, <code>msclkid</code>, and <code>ttclid</code>. The cleaner preserves unlisted parameters and does not claim to remove cookies, redirects, fingerprinting, or every form of tracking.</p>
+            <p><strong>Quick answer:</strong> Paste an HTTP or HTTPS link to remove listed query parameters such as <code>utm_source</code>, <code>fbclid</code>, <code>igshid</code>, <code>si</code>, <code>gclid</code>, <code>msclkid</code>, and <code>ttclid</code>. The cleaner automatically strips trackers as you type or paste, preserves unlisted functional parameters, and runs entirely in your browser with zero server uploads.</p>
             <p>
-                Modern platforms generate massive web tracking footprints. Every time you share a link, it typically includes tracking identifiers (like <code>fbclid</code> or <code>utm_source</code>) that cross-reference your personal browser fingerprint and expose you and your recipient to analytics telemetry.
+                Modern platforms generate massive web tracking footprints. Every time you share a link, it typically includes tracking identifiers (like <code>fbclid</code>, <code>igshid</code>, <code>si</code>, or <code>utm_source</code>) that cross-reference your personal browser fingerprint and expose you and your recipient to analytics telemetry.
             </p>
             <p>
                 This tool produces a sanitized copy of the pasted URL. It does not detect every tracking technique and does not determine a site's canonical URL.
@@ -391,12 +410,17 @@
             <div class="audit-box warfare u-style-aff9f58a">
                 <div class="mb-20">
                     <label class="u-style-addaa1c0" for="dirty-url-input">[ INPUT URL ]: PASTE DIRTY LINK</label>
-                    <input class="u-style-de4ca0ef" type="url" id="dirty-url-input" aria-required="true" placeholder="https://example.com/item?utm_source=facebook&amp;fbclid=IwAR0X...">
+                    <input class="u-style-de4ca0ef" type="url" id="dirty-url-input" aria-required="true" placeholder="https://example.com/item?utm_source=facebook&amp;fbclid=IwAR0X...&amp;igshid=123">
                 </div>
 
                 <div class="mb-20">
                     <label class="u-style-addaa1c0" for="clean-url-output">[ SANITIZED URL ]: DE-TRACKED CLEAN LINK</label>
                     <input class="u-style-f965d3e0" type="url" id="clean-url-output" readonly aria-readonly="true" onclick="this.select();">
+                </div>
+
+                <div id="removed-params-wrapper" class="display-none" style="margin-bottom: 20px;">
+                    <div style="font-family: var(--font-mono, monospace); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim, #888); margin-bottom: 6px;">[ FORENSIC DIFF ]: STRIPPED TELEMETRY PARAMETERS</div>
+                    <div id="removed-params-pills" style="display: flex; flex-wrap: wrap; gap: 6px;" aria-live="polite"></div>
                 </div>
 
                 <div class="u-style-cdd39656">
@@ -407,6 +431,61 @@
                 <div id="sanitizer-status" class="audit-box blue display-none" style="margin-top: 15px;" role="status">
                     <div class="status-badge" id="sanitizer-badge">STATUS</div>
                     <p id="sanitizer-status-text" class="u-style-0d3a7f5a" style="margin: 0;"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CURATED PARAMETER DIRECTORY FOR SEO & AUDITING -->
+        <section class="u-style-25da4e20" aria-labelledby="curated-directory-heading">
+            <div class="section-label text-green" aria-hidden="true">PARAMETER INVENTORY</div>
+            <h2 id="curated-directory-heading" class="section-title">Curated Tracking Parameters Index</h2>
+            <p>
+                CalAudit's forensic detrak engine evaluates incoming query strings against a strict, continuously curated index of cross-platform telemetry variables. The index is organized below by ecosystem:
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0;">
+                <div class="audit-box" style="margin: 0; padding: 15px; border-left: 3px solid var(--accent, #00ff66);">
+                    <h3 style="font-size: 14px; text-transform: uppercase; color: var(--accent, #00ff66); margin: 0 0 8px 0; font-family: var(--font-mono, monospace);">Campaign &amp; UTM Analytics</h3>
+                    <p style="font-size: 12px; margin-bottom: 8px; color: var(--text-dim, #aaa);">Universal campaign attribution parameters appended by marketing engines and newsletters:</p>
+                    <code style="display: block; font-size: 11px; background: rgba(0,0,0,0.5); padding: 8px; border-radius: 4px; line-height: 1.6; word-break: break-all;">
+                        utm_source, utm_medium, utm_campaign, utm_term, utm_content, utm_id
+                    </code>
+                </div>
+
+                <div class="audit-box" style="margin: 0; padding: 15px; border-left: 3px solid #38bdf8;">
+                    <h3 style="font-size: 14px; text-transform: uppercase; color: #38bdf8; margin: 0 0 8px 0; font-family: var(--font-mono, monospace);">Social Share Identifiers</h3>
+                    <p style="font-size: 12px; margin-bottom: 8px; color: var(--text-dim, #aaa);">Embedded mobile and web share tokens tracking link spread across social networks:</p>
+                    <code style="display: block; font-size: 11px; background: rgba(0,0,0,0.5); padding: 8px; border-radius: 4px; line-height: 1.6; word-break: break-all;">
+                        igsh, igshid (Instagram)<br/>
+                        si (YouTube / Spotify share token)<br/>
+                        s, t, ref_src, ref_url (X / Twitter)
+                    </code>
+                </div>
+
+                <div class="audit-box" style="margin: 0; padding: 15px; border-left: 3px solid #f59e0b;">
+                    <h3 style="font-size: 14px; text-transform: uppercase; color: #f59e0b; margin: 0 0 8px 0; font-family: var(--font-mono, monospace);">Ad &amp; Click Telemetry</h3>
+                    <p style="font-size: 12px; margin-bottom: 8px; color: var(--text-dim, #aaa);">High-entropy, single-use click IDs generated for attribution and cross-site profiling:</p>
+                    <code style="display: block; font-size: 11px; background: rgba(0,0,0,0.5); padding: 8px; border-radius: 4px; line-height: 1.6; word-break: break-all;">
+                        fbclid (Meta), gclid, gclsrc, dclid (Google), msclkid (Bing), ttclid (TikTok), twclid (X), yclid (Yandex)
+                    </code>
+                </div>
+
+                <div class="audit-box" style="margin: 0; padding: 15px; border-left: 3px solid #ec4899;">
+                    <h3 style="font-size: 14px; text-transform: uppercase; color: #ec4899; margin: 0 0 8px 0; font-family: var(--font-mono, monospace);">Email &amp; Marketing CRMs</h3>
+                    <p style="font-size: 12px; margin-bottom: 8px; color: var(--text-dim, #aaa);">Subscriber and email recipient tokens linking clicks to personal contact records:</p>
+                    <code style="display: block; font-size: 11px; background: rgba(0,0,0,0.5); padding: 8px; border-radius: 4px; line-height: 1.6; word-break: break-all;">
+                        mc_cid, mc_eid (Mailchimp)<br/>
+                        _hsenc, _hsmi (HubSpot)<br/>
+                        wickedid, oly_enc_id
+                    </code>
+                </div>
+
+                <div class="audit-box" style="margin: 0; padding: 15px; border-left: 3px solid #a855f7;">
+                    <h3 style="font-size: 14px; text-transform: uppercase; color: #a855f7; margin: 0 0 8px 0; font-family: var(--font-mono, monospace);">E-Commerce &amp; Affiliates</h3>
+                    <p style="font-size: 12px; margin-bottom: 8px; color: var(--text-dim, #aaa);">Referral tags, session tracking, and affiliate tokens embedded in retail links:</p>
+                    <code style="display: block; font-size: 11px; background: rgba(0,0,0,0.5); padding: 8px; border-radius: 4px; line-height: 1.6; word-break: break-all;">
+                        tag, ref_, pf_rd_r, pf_rd_p, pd_rd_r, pd_rd_w, pd_rd_wg, pd_rd_i (Amazon &amp; Affiliates)
+                    </code>
                 </div>
             </div>
         </section>
@@ -449,31 +528,79 @@
             </p>
         </section>
 
-        <!-- FAQ SECTION -->
+<!-- FAQ SECTION -->
         <section class="faq-section" aria-labelledby="faq-title">
             <h2 class="u-style-8862059a" id="faq-title">[ SYSTEM_FAQ: URL DE-TRACKING PRINCIPLES ]</h2>
 
-                        <details class="faq-item"><summary><span class="faq-icon" aria-hidden="true">▶</span> How do I remove tracking parameters from a URL?</summary><div class="faq-answer">Paste an HTTP or HTTPS link into the cleaner and run it. The tool removes parameter names on its curated list, including common UTM and click identifiers, while preserving the rest of the URL.</div></details>
-            <details class="faq-item"><summary><span class="faq-icon" aria-hidden="true">▶</span> How do I remove UTM parameters from a link?</summary><div class="faq-answer">The cleaner removes listed UTM parameters such as <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_term</code>, <code>utm_content</code>, and <code>utm_id</code> when they appear in the query string.</div></details>
-            <details class="faq-item"><summary><span class="faq-icon" aria-hidden="true">▶</span> Can this remove <code>fbclid</code> and <code>gclid</code> from URLs?</summary><div class="faq-answer">Yes. The curated list includes <code>fbclid</code>, <code>gclid</code>, and several other common click identifiers. Removing them does not disable cookies, fingerprinting, redirects, or every other tracking method.</div></details>
-            <details class="faq-item"><summary><span class="faq-icon" aria-hidden="true">▶</span> Will cleaning a URL break the link?</summary><div class="faq-answer">The tool preserves the base URL and unlisted query parameters, but some sites may use query parameters for functionality. Review and test the cleaned link before relying on it.</div></details>
-            <details class="faq-item"><summary><span class="faq-icon" aria-hidden="true">▶</span> Does this URL cleaner upload my link?</summary><div class="faq-answer">The cleaning operation uses the browser URL API on the page. The tool does not submit the pasted URL to a CalAudit cleaning endpoint.</div></details>
+            <details class="faq-item">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> How do I remove tracking parameters from a URL?</summary>
+                <div class="faq-answer">
+                    <p>Paste an HTTP or HTTPS link into the cleaner and click "Strip Telemetry Trackers." The tool automatically parses the string and removes parameter names on its curated list, including common UTM and click identifiers, while preserving the rest of the URL.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> Which UTM tracking parameters does this tool remove?</summary>
+                <div class="faq-answer">
+                    <p>The link sanitizer removes listed UTM parameters such as <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_term</code>, <code>utm_content</code>, and <code>utm_id</code> when they appear in the query string.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> Does this tool remove Facebook (fbclid) and Google (gclid) tracking parameters?</summary>
+                <div class="faq-answer">
+                    <p>Yes. The curated blacklist includes Facebook Click Identifiers (<code>fbclid</code>), Google Click Identifiers (<code>gclid</code>), and several other common click IDs like <code>ttclid</code> (TikTok) and <code>msclkid</code> (Microsoft). Removing them stops URL-based attribution but does not disable cookies, browser fingerprinting, or redirects.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> Will removing query parameters break the URL?</summary>
+                <div class="faq-answer">
+                    <p>The tool strictly preserves the base URL and unlisted query parameters. However, some websites improperly rely on tracking query parameters for basic page functionality. You should always review and test the cleaned link before relying on it or sharing it.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> Does this URL cleaner upload my link to a cloud server?</summary>
+                <div class="faq-answer">
+                    <p>No. The cleaning operation uses your browser's native URL API to parse the string entirely client-side on the page. The tool does not submit the pasted URL to a CalAudit cleaning endpoint or any external server.</p>
+                </div>
+            </details>
         </section>
 
         <section class="related-tools" aria-label="Related Tools">
             <h3>// RELATED NETWORK & SECURITY UTILITIES</h3>
             <ul>
-                <li><a href="/tools/text-encryptor/">AES-256 Text Encryptor &amp; Decryptor</a></li>
-                <li><a href="/tools/token-forge/">Secure Token &amp; Random String Generator</a></li>
-                <li><a href="/tools/text-cloaker/">Zero-Width Text Generator &amp; Extractor</a></li>
+                <li><a href="../text-encryptor/">AES-256 Text Encryptor &amp; Decryptor</a></li>
+                <li><a href="../token-forge/">Secure Token &amp; Random String Generator</a></li>
+                <li><a href="../text-cloaker/">Zero-Width Text Generator &amp; Extractor</a></li>
             </ul>
         </section>
     </main>
 
-    <script src="/nav.js"></script>
+    <script src="../../nav.js"></script>
 
     <!-- Interactive JS Functionality -->
     <script>
+      // Curated telemetry blacklist covering UTM, major ad networks, social platforms, CRMs, and affiliate tags
+      const TRACKING_PARAM_SET = new Set([
+        // UTM & Core Campaign Analytics
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
+        // Major Ad Click IDs
+        'fbclid', 'gclid', 'gclsrc', 'dclid', 'msclkid', 'twclid', 'ttclid', 'yclid',
+        // Social Share Identifiers
+        'igsh', 'igshid', // Instagram
+        'si',             // YouTube / Spotify share identifier
+        's', 't',         // X / Twitter share tracking
+        'ref_src', 'ref_url',
+        // Email & Marketing CRMs
+        'mc_cid', 'mc_eid', // Mailchimp
+        '_hsenc', '_hsmi',  // HubSpot
+        'wickedid', 'oly_enc_id',
+        // E-Commerce & Affiliate Referrals
+        'tag', 'ref_', 'pf_rd_r', 'pf_rd_p', 'pd_rd_r', 'pd_rd_w', 'pd_rd_wg', 'pd_rd_i'
+      ]);
+
       function showStatus(message, type = 'blue') {
           const statusBox = document.getElementById('sanitizer-status');
           const statusBadge = document.getElementById('sanitizer-badge');
@@ -485,22 +612,54 @@
           statusText.textContent = message;
           statusBox.style.display = 'block';
 
-          announcer.textContent = message;
+          if (announcer) {
+            announcer.textContent = message;
+          }
+      }
+
+      function hideStatus() {
+          const statusBox = document.getElementById('sanitizer-status');
+          if (statusBox) {
+            statusBox.style.display = 'none';
+          }
+      }
+
+      function renderRemovedPills(removedParams) {
+          const wrapper = document.getElementById('removed-params-wrapper');
+          const pillContainer = document.getElementById('removed-params-pills');
+
+          if (!wrapper || !pillContainer) return;
+
+          if (!removedParams || removedParams.length === 0) {
+              wrapper.style.display = 'none';
+              pillContainer.innerHTML = '';
+              return;
+          }
+
+          pillContainer.innerHTML = '';
+          removedParams.forEach(param => {
+              const pill = document.createElement('span');
+              pill.style.cssText = 'display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 11px; font-family: var(--font-mono, monospace); background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 4px;';
+              pill.textContent = `✖ ${param}`;
+              pillContainer.appendChild(pill);
+          });
+          wrapper.style.display = 'block';
       }
 
       function sanitizeUrlString(urlString) {
-          const url = new URL(urlString.trim());
+          const trimmed = urlString.trim();
+          if (!trimmed) {
+              return null;
+          }
+
+          const url = new URL(trimmed);
           if (url.protocol !== 'http:' && url.protocol !== 'https:') {
               throw new TypeError('Only HTTP and HTTPS URLs are supported.');
           }
-          const blacklist = [
-            'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
-            'fbclid', 'gclid', 'gclsrc', 'dclid', 'msclkid', 'twclid', 'ttclid', 'yclid', 'mc_eid'
-          ];
 
           const paramsToDelete = [];
           for (const key of url.searchParams.keys()) {
-              if (blacklist.includes(key.toLowerCase())) {
+              if (TRACKING_PARAM_SET.has(key.toLowerCase())) {
                   paramsToDelete.push(key);
               }
           }
@@ -511,30 +670,46 @@
 
           return {
               sanitizedUrl: url.toString(),
-              removedCount: paramsToDelete.length
+              removedCount: paramsToDelete.length,
+              removedParams: paramsToDelete
           };
       }
 
-      function executeUrlSanitize() {
+      function executeUrlSanitize(isAuto = false) {
         const dirtyInput = document.getElementById('dirty-url-input').value.trim();
         const cleanOutput = document.getElementById('clean-url-output');
 
         if (!dirtyInput) {
-          showStatus("Please paste a valid URL to analyze.", "red");
+          cleanOutput.value = '';
+          renderRemovedPills([]);
+          if (!isAuto) {
+            showStatus("Please paste a valid URL to analyze.", "red");
+          } else {
+            hideStatus();
+          }
           return;
         }
 
         try {
           const result = sanitizeUrlString(dirtyInput);
+          if (!result) {
+            cleanOutput.value = '';
+            renderRemovedPills([]);
+            return;
+          }
+
           cleanOutput.value = result.sanitizedUrl;
+          renderRemovedPills(result.removedParams);
 
           if (result.removedCount > 0) {
-            showStatus(`Removed ${result.removedCount} listed tracking parameter(s).`, "green");
+            showStatus(`Removed ${result.removedCount} listed tracking parameter(s): ${result.removedParams.join(', ')}`, "green");
           } else {
-            showStatus("No listed tracking parameters were found; other tracking methods may still be present.", "blue");
+            showStatus("No listed tracking parameters were found; unlisted query variables or other tracking methods may still be present.", "blue");
           }
         } catch (e) {
-          showStatus("Enter a valid HTTP or HTTPS URL", "red");
+          if (!isAuto) {
+            showStatus("Enter a valid HTTP or HTTPS URL", "red");
+          }
         }
       }
 
@@ -551,17 +726,29 @@
           showStatus("Clipboard access denied. Please click the output field to select and copy manually.", "red");
         });
       }
+
+      // Auto-clean listeners for instant zero-click de-tracking
+      const dirtyUrlInput = document.getElementById('dirty-url-input');
+      if (dirtyUrlInput) {
+        dirtyUrlInput.addEventListener('input', function() {
+          executeUrlSanitize(true);
+        });
+        dirtyUrlInput.addEventListener('paste', function() {
+          setTimeout(function() {
+            executeUrlSanitize(true);
+          }, 10);
+        });
+      }
     </script>
 
   <footer class="page-footer" role="contentinfo">
     <div class="footer-inner">
-        <p>© 2026 CALAUDIT | Nicolas Hernandez — Open Source Initiative | <a href="/bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
-        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and scripts on this platform are free, open-source software distributed under the MIT License. You are permitted to modify, distribute, copy, and incorporate these utilities into your own projects without restriction, provided this notice is retained.</p>
-        <p class="onion-mirror">ONION_MIRROR: calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion | Hosted on the <a href="/fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | Authenticated via Debian 13 Forensic Rig | "Long Live the Audit"</p>
+        <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+        <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
     </div>
-  </footer>
+</footer>
 
-<script>/* Onion Link Patch */ (function(){if(window.location.hostname.endsWith('.onion')){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&!h.startsWith('http')&&!h.startsWith('mailto:')&&!h.startsWith('tel:')&&!h.startsWith('#')){var p=h.split('/');var l=p[p.length-1];if(l!==''&&!l.includes('.')){a.setAttribute('href',h+'.html')}else if(h.endsWith('/')){a.setAttribute('href',h+'index.html')}}})}})();</script>
 </div>
 </body>
 </html>

@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="theme-color" content="#050505"/>
     <title>Free Image Noise Generator &amp; Pixel Effect Tool | CalAudit</title>
-    <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-    <link rel="stylesheet" href="/style.css"/>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../../style.css"/>
     <link rel="canonical" href="https://calaudit.org/tools/biometric-masker/"/>
-    <meta name="description" content="Free image noise generator for adding adjustable pixel-noise and distortion effects to JPEG, PNG, and WebP photos. Runs locally in your browser with no image upload to CalAudit."/>
+    <meta name="description" content="Offline HTML5 Canvas image noise generator &amp; pixel perturbation lab. Add trigonometric noise, RGB channel shifts, and grain to JPEG, PNG, or WebP photos locally with lossless export.">
     <meta name="author" content="Nicolas Hernandez"/>
-    <meta name="robots" content="index, follow"/>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="CalAudit"/>
     <meta property="og:url" content="https://calaudit.org/tools/biometric-masker/"/>
     <meta property="og:title" content="Free Image Noise Generator &amp; Pixel Effect Tool | CalAudit"/>
-    <meta property="og:description" content="Add adjustable pixel noise and distortion effects to JPEG, PNG, and WebP images locally in your browser."/>
-    <meta property="og:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta property="og:description" content="Offline HTML5 Canvas image noise generator &amp; pixel perturbation lab. Add trigonometric noise, RGB channel shifts, and grain to JPEG, PNG, or WebP photos locally with lossless export.">
+    <meta property="og:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="CalAudit Official Logo"/>
@@ -27,8 +27,8 @@
     <meta name="twitter:creator" content="@CalAudit"/>
     <meta name="twitter:url" content="https://calaudit.org/tools/biometric-masker/"/>
     <meta name="twitter:title" content="Free Image Noise Generator &amp; Pixel Effect Tool | CalAudit"/>
-    <meta name="twitter:description" content="Add adjustable pixel noise and distortion effects to JPEG, PNG, and WebP images locally in your browser."/>
-    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta name="twitter:description" content="Offline HTML5 Canvas image noise generator &amp; pixel perturbation lab. Add trigonometric noise, RGB channel shifts, and grain to JPEG, PNG, or WebP photos locally with lossless export.">
+    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta name="twitter:image:alt" content="CalAudit Official Logo"/>
     <meta name="geo.region" content="US-CA"/>
     <meta name="geo.placename" content="California"/>
@@ -53,39 +53,70 @@
       "url": "https://calaudit.org/",
       "name": "CalAudit",
       "description": "Client-side privacy and utility tools",
-      "publisher": { "@id": "https://calaudit.org/#nicolas-hernandez" }
+      "publisher": {
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      }
     },
     {
       "@type": "WebPage",
       "@id": "https://calaudit.org/tools/biometric-masker/#webpage",
       "url": "https://calaudit.org/tools/biometric-masker/",
       "name": "Free Image Noise Generator & Pixel Effect Tool | CalAudit",
-      "description": "A browser-based image noise generator that applies adjustable pixel-noise and distortion effects locally. It does not provide biometric protection.",
-      "isPartOf": { "@id": "https://calaudit.org/#website" },
-      "about": { "@id": "https://calaudit.org/tools/biometric-masker/#app" },
+      "description": "Offline HTML5 Canvas image noise generator & pixel perturbation lab. Add trigonometric noise, RGB channel shifts, and grain to JPEG, PNG, or WebP photos locally with lossless export.",
+      "inLanguage": "en-US",
+      "dateModified": "2026-11-18",
+      "isPartOf": {
+        "@id": "https://calaudit.org/#website"
+      },
+      "about": {
+        "@id": "https://calaudit.org/tools/biometric-masker/#app"
+      },
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://calaudit.org/calauditlogo.webp"
       },
-      "datePublished": "2026-01-01T00:00:00Z",
-      "dateModified": "2026-08-23",
-      "author": { "@id": "https://calaudit.org/#nicolas-hernandez" },
-      "breadcrumb": { "@id": "https://calaudit.org/tools/biometric-masker/#breadcrumb" }
+      "author": {
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      },
+      "breadcrumb": {
+        "@id": "https://calaudit.org/tools/biometric-masker/#breadcrumb"
+      },
+      "hasPart": [
+        {
+          "@id": "https://calaudit.org/tools/biometric-masker/#faq"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "@id": "https://calaudit.org/tools/biometric-masker/#breadcrumb",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Hub", "item": "https://calaudit.org" },
-        { "@type": "ListItem", "position": 2, "name": "Forensic Vault", "item": "https://calaudit.org/forensic-vault/" },
-        { "@type": "ListItem", "position": 3, "name": "Tool Room", "item": "https://calaudit.org/tools/" },
-        { "@type": "ListItem", "position": 4, "name": "Image Noise Generator", "item": "https://calaudit.org/tools/biometric-masker/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://calaudit.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://calaudit.org/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Image Noise Generator",
+          "item": "https://calaudit.org/tools/biometric-masker/"
+        }
       ]
     },
     {
       "@type": "WebApplication",
       "@id": "https://calaudit.org/tools/biometric-masker/#app",
-      "mainEntityOfPage": { "@id": "https://calaudit.org/tools/biometric-masker/#webpage" },
+      "mainEntityOfPage": {
+        "@id": "https://calaudit.org/tools/biometric-masker/#webpage"
+      },
       "name": "CalAudit Image Noise Generator",
       "url": "https://calaudit.org/tools/biometric-masker/",
       "applicationCategory": "BrowserApplication",
@@ -103,12 +134,16 @@
         "price": "0.00",
         "priceCurrency": "USD"
       },
-      "author": { "@id": "https://calaudit.org/#nicolas-hernandez" }
+      "author": {
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      }
     },
     {
       "@type": "HowTo",
       "@id": "https://calaudit.org/tools/biometric-masker/#howto",
-      "mainEntityOfPage": { "@id": "https://calaudit.org/tools/biometric-masker/#webpage" },
+      "mainEntityOfPage": {
+        "@id": "https://calaudit.org/tools/biometric-masker/#webpage"
+      },
       "name": "How to Add Pixel Noise to an Image",
       "description": "Add adjustable pixel noise and distortion to a JPEG, PNG, or WebP image with an in-browser canvas tool.",
       "totalTime": "PT1M",
@@ -146,35 +181,42 @@
       ]
     },
     {
-      "@type": "WebPageElement",
+      "@type": "FAQPage",
       "@id": "https://calaudit.org/tools/biometric-masker/#faq",
-      "mainEntityOfPage": { "@id": "https://calaudit.org/tools/biometric-masker/#webpage" },
+      "mainEntityOfPage": {
+        "@id": "https://calaudit.org/tools/biometric-masker/#webpage"
+      },
       "mainEntity": [
         {
           "@type": "Question",
-          "@id": "https://calaudit.org/tools/biometric-masker/#faq-1",
-          "name": "Are my images safe here?",
+          "name": "Are my photos uploaded to a cloud server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The selected image is processed by this page with the Canvas API. Review your browser, extensions, and device environment before using sensitive files."
+            "text": "<p>No. The image noise generator uses the HTML5 Canvas API to apply pixel distortion entirely within your local browser. No image data is ever uploaded to CalAudit or external servers.</p>"
           }
         },
         {
           "@type": "Question",
-          "@id": "https://calaudit.org/tools/biometric-masker/#faq-2",
-          "name": "Why use PNG over JPEG for the output?",
+          "name": "Does this pixel noise effect prevent facial recognition or biometric scanning?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "PNG avoids the additional lossy compression introduced by JPEG, so it is the preferred output for retaining the generated effect."
+            "text": "<p>No. This tool adds a visible trigonometric pixel-noise effect for creative experimentation and demonstration purposes only. It is not a guaranteed biometric countermeasure and will not reliably prevent AI scraping, profiling, or facial-recognition matching.</p>"
           }
         },
         {
           "@type": "Question",
-          "@id": "https://calaudit.org/tools/biometric-masker/#faq-3",
-          "name": "Will humans notice the change?",
+          "name": "Why should I export the edited image as a PNG instead of a JPEG?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The effect appears as grain or texture. Visibility varies with the image and intensity setting, and the effect is not a biometric-protection guarantee."
+            "text": "<p>Exporting as a PNG preserves the exact pixel-noise matrix generated by the canvas. JPEG uses lossy compression, which blurs and destroys the fine-grain pixel distortion you just applied.</p>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can this tool remove EXIF location data from my photos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>Yes, as a byproduct of the editing process. When the browser's Canvas API redraws and exports your image, it naturally drops the original file's EXIF metadata (such as GPS coordinates and camera models). For dedicated metadata removal without altering the image pixels, use the Photo Metadata & EXIF Remover tool.</p>"
           }
         }
       ]
@@ -407,6 +449,21 @@
             color: var(--cyber-green);
         }
 
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            margin-top: 6px;
+            font-size: 11px;
+            color: var(--cyber-green);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            accent-color: var(--cyber-green);
+            cursor: pointer;
+        }
+
         .control-hint {
             font-size: 10px;
             opacity: 0.7;
@@ -535,7 +592,7 @@
             display: none;
         }
         .cyber-faq-item summary::before {
-            content: "[+]";
+            content: "[";
             margin-right: 15px;
             color: var(--cyber-green);
         }
@@ -552,18 +609,25 @@
         }
 
     </style>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 </head>
 <body class="cyber-theme">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="matrix-bg"></div>
 
     <div class="vault-container">
-        <div class="back-btn-container">
-            <a href="/tools/" class="back-btn" aria-label="Return to previous page, the Utility Hub">← Return to Utility Hub</a>
-        </div>
-
-        <main role="main" id="main-content">
+        <nav aria-label="Breadcrumb" class="breadcrumbs">
+    <ol>
+        <li><a href="../../">CalAudit</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../">Forensic Tool Room</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li aria-current="page" class="bc-current">Image Noise Generator</li>
+    </ol>
+</nav>
+<main role="main" id="main-content">
             <div class="cyber-header-wrapper">
                 <div class="cyber-top-bar">CALAUDIT LAB | Local Image Noise &amp; Pixel Effects</div>
                 <h1 class="cyber-main-title">[ FREE IMAGE NOISE &amp; PIXEL EFFECT GENERATOR ]</h1>
@@ -579,7 +643,7 @@
                 <div class="cyber-col">
                     <h2 class="cyber-col-title">ORIGINAL IMAGE</h2>
                     <div class="cyber-frame">
-                        <img class="display-none" id="source-preview" alt="Source preview">
+                        <img class="display-none" id="source-preview" hidden src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Source preview">
                         <span id="source-placeholder" class="cyber-placeholder">AWAITING INPUT</span>
                     </div>
                     <div class="cyber-hud" id="hud-original">
@@ -599,10 +663,16 @@
                     </div>
 
                     <div class="cyber-controls-grid">
-                        <div class="control-group grid-span-2">
-                            <label for="noise-range">EFFECT INTENSITY <span id="noise-val">70%</span></label>
-                            <input type="range" id="noise-range" min="5" max="100" value="70">
-                            <div class="control-hint">Higher values create a more visible texture</div>
+                        <div class="control-group">
+                            <label for="effect-mode">EFFECT PRESET</label>
+                            <select id="effect-mode">
+                                <option value="trig" selected>Trigonometric Wave</option>
+                                <option value="rgb">RGB Channel Shift</option>
+                                <option value="gaussian">Gaussian Grain</option>
+                            </select>
+                            <label class="checkbox-label" for="seed-lock">
+                                <input type="checkbox" id="seed-lock" checked> Reproducible Seed
+                            </label>
                         </div>
                         <div class="control-group">
                             <label for="output-format">OUTPUT FORMAT</label>
@@ -611,6 +681,11 @@
                                 <option value="image/jpeg">JPEG</option>
                                 <option value="image/webp">WebP</option>
                             </select>
+                        </div>
+                        <div class="control-group grid-span-2">
+                            <label for="noise-range">EFFECT INTENSITY <span id="noise-val">70%</span></label>
+                            <input type="range" id="noise-range" min="5" max="100" value="70">
+                            <div class="control-hint">Live preview shifts as you drag. Higher values create a more pronounced texture.</div>
                         </div>
                     </div>
 
@@ -660,40 +735,72 @@
 
             <div class="cyber-faq-section">
                 <h2 class="cyber-faq-title">[ FORENSIC FAQ ]</h2>
+
                 <details class="cyber-faq-item">
-                    <summary>Are my images safe here?</summary>
-                    <div class="cyber-faq-answer">The selected image is processed by this page with the Canvas API. Review your browser, extensions, and device environment before using sensitive files.</div>
+                    <summary>Are my photos uploaded to a cloud server?</summary>
+                    <div class="cyber-faq-answer">
+                        <p>No. The image noise generator uses the HTML5 Canvas API to apply pixel distortion entirely within your local browser. No image data is ever uploaded to CalAudit or external servers.</p>
+                    </div>
                 </details>
+
                 <details class="cyber-faq-item">
-                    <summary>Why use PNG over JPEG for the output?</summary>
-                    <div class="cyber-faq-answer">PNG avoids the additional lossy compression introduced by JPEG, so it is the preferred output for retaining the generated effect.</div>
+                    <summary>Does this pixel noise effect prevent facial recognition or biometric scanning?</summary>
+                    <div class="cyber-faq-answer">
+                        <p>No. This tool adds a visible trigonometric pixel-noise effect for creative experimentation and demonstration purposes only. It is not a guaranteed biometric countermeasure and will not reliably prevent AI scraping, profiling, or facial-recognition matching.</p>
+                    </div>
                 </details>
+
                 <details class="cyber-faq-item">
-                    <summary>Will humans notice the change?</summary>
-                    <div class="cyber-faq-answer">The effect appears as grain or texture. Visibility varies with the image and intensity setting, and the effect is not a biometric-protection guarantee.</div>
+                    <summary>How does this compare to adversarial pixel perturbation or "anti-AI" cloaks?</summary>
+                    <div class="cyber-faq-answer">
+                        <p>Academic adversarial perturbation research (such as Fawkes or Glaze) computes gradient perturbations against specific target machine learning models and feature extractors. While those methods introduce subtle pixel noise to confuse particular model checkpoints, real-world multi-scale vision encoders, compression artifacts, and retraining easily bypass static pixel noise. CalAudit frames this tool purely as an offline creative Canvas effect and educational demonstration of pixel manipulation, rather than an unproven anti-AI cloak.</p>
+                    </div>
+                </details>
+
+                <details class="cyber-faq-item">
+                    <summary>Why should I export the edited image as a PNG instead of a JPEG?</summary>
+                    <div class="cyber-faq-answer">
+                        <p>Exporting as a PNG preserves the exact pixel-noise matrix generated by the canvas. JPEG uses lossy compression, which blurs and destroys the fine-grain pixel distortion you just applied.</p>
+                    </div>
+                </details>
+
+                <details class="cyber-faq-item">
+                    <summary>Can this tool remove EXIF location data from my photos?</summary>
+                    <div class="cyber-faq-answer">
+                        <p>Yes, as a byproduct of the editing process. When the browser's Canvas API redraws and exports your image, it naturally drops the original file's EXIF metadata (such as GPS coordinates and camera models). For dedicated metadata removal without altering the image pixels, use the <a href="../exif-scrubber/">Photo Metadata &amp; EXIF Remover tool</a>.</p>
+                    </div>
                 </details>
             </div>
 
+            <section class="related-tools" aria-label="Related Tools">
+                <h3>// RELATED IMAGE &amp; PRIVACY UTILITIES</h3>
+                <ul>
+                    <li><a href="../exif-scrubber/">Free Photo Metadata &amp; EXIF Remover</a></li>
+                    <li><a href="../webp-converter/">Free Image to WebP Converter</a></li>
+                    <li><a href="../privacy-scrubber/">Free PDF Redaction Tool</a></li>
+                </ul>
+            </section>
+
         </main>
-
-
     </div>
 
     <footer class="page-footer" role="contentinfo">
-        <div class="footer-inner">
-            <p>© 2026 CALAUDIT | Nicolas Hernandez — Open Source Initiative | <a href="/bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
-            <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and scripts on this platform are free, open-source software distributed under the MIT License. You are permitted to modify, distribute, copy, and incorporate these utilities into your own projects without restriction, provided this notice is retained.</p>
-            <p class="onion-mirror">ONION_MIRROR: calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion | Hosted on the <a href="/fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | Authenticated via Debian 13 Forensic Rig | "Long Live the Audit"</p>
-        </div>
-    </footer>
+    <div class="footer-inner">
+        <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+        <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
+    </div>
+</footer>
 
-    <script src="/nav.js"></script>
+    <script src="../../nav.js"></script>
 
     <script>
       const dropzone = document.getElementById('dropzone');
       const fileInput = document.getElementById('file-input');
       const sourcePreview = document.getElementById('source-preview');
       const sourcePlaceholder = document.getElementById('source-placeholder');
+      const effectMode = document.getElementById('effect-mode');
+      const seedLock = document.getElementById('seed-lock');
       const noiseRange = document.getElementById('noise-range');
       const noiseVal = document.getElementById('noise-val');
       const outputFormat = document.getElementById('output-format');
@@ -716,6 +823,17 @@
       let originalImage = null;
       let currentFileName = 'photo';
       let currentDownloadUrl = null;
+      let liveDebounceTimer = null;
+
+      // Mulberry32 deterministic PRNG
+      function mulberry32(a) {
+        return function() {
+          let t = a += 0x6D2B79F5;
+          t = Math.imul(t ^ t >>> 15, t | 1);
+          t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+      }
 
       ['dragenter', 'dragover'].forEach(eventName => {
         dropzone.addEventListener(eventName, (e) => {
@@ -741,8 +859,31 @@
         event.target.value = '';
       }
 
+      function scheduleLivePreview() {
+        if (!originalImage) return;
+        clearTimeout(liveDebounceTimer);
+        liveDebounceTimer = setTimeout(() => {
+          renderEffect(false);
+        }, 50);
+      }
+
       noiseRange.addEventListener('input', (e) => {
         noiseVal.innerText = e.target.value + "%";
+        scheduleLivePreview();
+      });
+
+      effectMode.addEventListener('change', () => {
+        scheduleLivePreview();
+      });
+
+      seedLock.addEventListener('change', () => {
+        scheduleLivePreview();
+      });
+
+      outputFormat.addEventListener('change', () => {
+        if (outputCanvas.style.display === 'block') {
+          updateDownloadExport();
+        }
       });
 
       function handleFile(file) {
@@ -753,18 +894,27 @@
         }
         currentFileName = file.name.replace(/\s+/g, '-');
 
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          originalImage = new Image();
-          originalImage.onload = () => {
-            sourcePreview.src = e.target.result;
-            sourcePreview.style.display = "block";
-            sourcePlaceholder.style.display = "none";
-            processBtn.disabled = false;
-            dlContainer.style.display = "none";
-            outputCanvas.style.display = "none";
-            resultPlaceholder.style.display = "block";
-            resultPlaceholder.textContent = "AWAITING EFFECT";
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        originalImage = new Image();
+
+        // Add the error handler here:
+        originalImage.onerror = () => {
+          resultPlaceholder.style.display = "block";
+          resultPlaceholder.textContent = "DECODE ERROR: File could not be parsed as a valid image.";
+          processBtn.disabled = true;
+        };
+
+        originalImage.onload = () => {
+          sourcePreview.removeAttribute('hidden');
+          sourcePreview.src = e.target.result;
+          sourcePreview.style.display = "block";
+          sourcePlaceholder.style.display = "none";
+          processBtn.disabled = false;
+          dlContainer.style.display = "none";
+          outputCanvas.style.display = "none";
+          resultPlaceholder.style.display = "block";
+          resultPlaceholder.textContent = "AWAITING EFFECT";
 
             // Update Left HUD
             origScore.textContent = "PIXEL MATRIX: ";
@@ -790,13 +940,16 @@
             maskModel.textContent = "STATE: AWAITING INPUT";
             maskStatus.textContent = "EFFECT: --";
             hudMasked.className = "cyber-hud";
+
+            // Auto-render live preview on image load
+            renderEffect(true);
           };
           originalImage.src = e.target.result;
         };
         reader.readAsDataURL(file);
       }
 
-      processBtn.addEventListener('click', () => {
+      function renderEffect(generateExport = true) {
         if (!originalImage) return;
 
         const ctx = outputCanvas.getContext('2d');
@@ -808,22 +961,73 @@
 
         const imgData = ctx.getImageData(0, 0, outputCanvas.width, outputCanvas.height);
         const data = imgData.data;
-        const intensity = parseInt(noiseRange.value) * 0.4;
+        const rawIntensity = parseInt(noiseRange.value, 10);
+        const mode = effectMode.value;
+        const isSeeded = seedLock.checked;
+        const rand = isSeeded ? mulberry32(1337 + rawIntensity * 31) : Math.random;
 
-        for (let i = 0; i < data.length; i += 4) {
-          const noiseX = Math.sin(i * 0.005) * intensity;
-          const noiseY = Math.cos(i * 0.01) * intensity;
-          const combinedNoise = (noiseX + noiseY) * (Math.random() - 0.5);
+        if (mode === 'trig') {
+          const intensity = rawIntensity * 0.4;
+          for (let i = 0; i < data.length; i += 4) {
+            const noiseX = Math.sin(i * 0.005) * intensity;
+            const noiseY = Math.cos(i * 0.01) * intensity;
+            const combinedNoise = (noiseX + noiseY) * (rand() - 0.5);
 
-          data[i]     = Math.min(255, Math.max(0, data[i] + combinedNoise));
-          data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + combinedNoise * 0.7));
-          data[i + 2] = Math.min(255, Math.max(0, data[i + 2] - combinedNoise * 0.5));
+            data[i]     = Math.min(255, Math.max(0, data[i] + combinedNoise));
+            data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + combinedNoise * 0.7));
+            data[i + 2] = Math.min(255, Math.max(0, data[i + 2] - combinedNoise * 0.5));
+          }
+        } else if (mode === 'rgb') {
+          const shift = Math.max(1, Math.round(rawIntensity * 0.12));
+          const rowStride = outputCanvas.width * 4;
+          for (let i = 0; i < data.length; i += 4) {
+            const redTarget = i + (shift * 4);
+            const blueTarget = i - (shift * 4);
+            const jitter = (rand() - 0.5) * (rawIntensity * 0.25);
+
+            if (redTarget < data.length && (Math.floor(i / rowStride) === Math.floor(redTarget / rowStride))) {
+              data[i] = Math.min(255, Math.max(0, data[redTarget] + jitter));
+            }
+            if (blueTarget >= 0 && (Math.floor(i / rowStride) === Math.floor(blueTarget / rowStride))) {
+              data[i + 2] = Math.min(255, Math.max(0, data[blueTarget] - jitter));
+            }
+          }
+        } else if (mode === 'gaussian') {
+          const grainStrength = rawIntensity * 0.75;
+          for (let i = 0; i < data.length; i += 4) {
+            // Box-Muller transform for gaussian distribution
+            const u1 = Math.max(1e-7, rand());
+            const u2 = rand();
+            const z0 = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+            const gNoise = z0 * grainStrength * 0.5;
+
+            data[i]     = Math.min(255, Math.max(0, data[i] + gNoise));
+            data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + gNoise));
+            data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + gNoise));
+          }
         }
 
         ctx.putImageData(imgData, 0, 0);
         resultPlaceholder.style.display = "none";
         outputCanvas.style.display = "block";
 
+        const effectNames = {
+          'trig': 'Trigonometric Wave',
+          'rgb': 'RGB Channel Shift',
+          'gaussian': 'Gaussian Grain'
+        };
+
+        maskScore.textContent = "PIXEL MATRIX: Modified";
+        maskModel.textContent = "STATE: Effect Applied";
+        maskStatus.textContent = `EFFECT: ${effectNames[mode] || 'Pixel Noise'} (${rawIntensity}%)`;
+        hudMasked.className = "cyber-hud";
+
+        if (generateExport) {
+          updateDownloadExport();
+        }
+      }
+
+      function updateDownloadExport() {
         const format = outputFormat.value;
         outputCanvas.toBlob((blob) => {
           if (!blob) {
@@ -837,18 +1041,14 @@
           dlLink.href = url;
           dlLink.download = `masked-${currentFileName.replace(/\.[^/.]+$/, '')}.${format === 'image/png' ? 'png' : (format === 'image/webp' ? 'webp' : 'jpg')}`;
           dlContainer.style.display = "block";
-
-          // Update Right HUD to success state
-          maskScore.textContent = "PIXEL MATRIX: Modified";
-          maskModel.textContent = "STATE: Effect Applied";
-          maskStatus.textContent = "EFFECT: Visible Pixel Noise";
-          hudMasked.className = "cyber-hud";
-
-          dlLink.focus();
         }, format);
+      }
+
+      processBtn.addEventListener('click', () => {
+        renderEffect(true);
+        dlLink.focus();
       });
     </script>
 
-    <script>/* Onion Link Patch */ (function(){if(window.location.hostname.endsWith('.onion')){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&!h.startsWith('http')&&!h.startsWith('mailto:')&&!h.startsWith('tel:')&&!h.startsWith('#')){var p=h.split('/');var l=p[p.length-1];if(l!==''&&!l.includes('.')){a.setAttribute('href',h+'.html')}else if(h.endsWith('/')){a.setAttribute('href',h+'index.html')}}})}})();</script>
 </body>
 </html>

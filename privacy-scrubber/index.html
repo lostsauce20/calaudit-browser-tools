@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="theme-color" content="#050505"/>
     <title>Free PDF Redaction Tool — Offline &amp; Private | CalAudit</title>
-    <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-    <link rel="stylesheet" href="/style.css"/>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../../style.css"/>
     <link rel="canonical" href="https://calaudit.org/tools/privacy-scrubber/"/>
-    <meta name="description" content="Free PDF redaction tool for private, browser-based document redaction. Draw black redaction boxes, flatten PDF pages, and export locally with no server upload."/>
+    <meta name="description" content="Free offline PDF redaction tool with permanent pixel flattening. Draw black redaction boxes, destroy underlying text layers, and export sanitized legal exhibits locally with zero server uploads."/>
     <meta name="author" content="Nicolas Hernandez"/>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="CalAudit"/>
     <meta property="og:url" content="https://calaudit.org/tools/privacy-scrubber/"/>
     <meta property="og:title" content="Free PDF Redaction Tool — Offline &amp; Private | CalAudit"/>
-    <meta property="og:description" content="Redact any PDF locally in your browser, flatten the pages, and export a private copy without uploading the document to a server."/>
-    <meta property="og:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta property="og:description" content="Free offline PDF redaction tool with permanent pixel flattening. Draw black redaction boxes, destroy underlying text layers, and export sanitized legal exhibits locally with zero server uploads."/>
+    <meta property="og:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="CalAudit Official Logo"/>
@@ -27,8 +27,8 @@
     <meta name="twitter:creator" content="@CalAudit"/>
     <meta name="twitter:url" content="https://calaudit.org/tools/privacy-scrubber/"/>
     <meta name="twitter:title" content="Free PDF Redaction Tool — Offline &amp; Private | CalAudit"/>
-    <meta name="twitter:description" content="Redact any PDF locally in your browser, flatten the pages, and export a private copy without uploading the document to a server."/>
-    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta name="twitter:description" content="Free offline PDF redaction tool with permanent pixel flattening. Draw black redaction boxes, destroy underlying text layers, and export sanitized legal exhibits locally with zero server uploads."/>
+    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta name="twitter:image:alt" content="CalAudit Official Logo"/>
     <meta name="geo.region" content="US-CA"/>
     <meta name="geo.placename" content="California"/>
@@ -133,7 +133,7 @@
       .scrubber-isolated-scope .bracket-bl { bottom: 12px !important; left: 12px !important; border-right: none !important; border-top: none !important; opacity: 0.4 !important; }
       .scrubber-isolated-scope .bracket-br { bottom: 12px !important; right: 12px !important; border-left: none !important; border-top: none !important; opacity: 0.4 !important; }
 
-      .scrubber-isolated-scope .controls-bar {
+       .scrubber-isolated-scope .controls-bar {
           background: #050505 !important;
           border: 1px solid #1a1a1a !important;
           padding: 15px 20px !important;
@@ -143,6 +143,14 @@
           align-items: center !important;
           gap: 20px !important;
           margin-bottom: 30px !important;
+          flex-wrap: wrap !important;
+      }
+
+      .scrubber-isolated-scope .controls-actions {
+          display: flex !important;
+          gap: 10px !important;
+          align-items: center !important;
+          flex-wrap: wrap !important;
       }
 
       .scrubber-isolated-scope #status {
@@ -267,127 +275,203 @@
   </style>
   <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://calaudit.org/#organization",
-      "name": "CalAudit",
-      "url": "https://calaudit.org/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://calaudit.org/calauditlogo.webp",
-        "caption": "CalAudit Official Logo"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://calaudit.org/#website",
-      "url": "https://calaudit.org/",
-      "name": "CalAudit",
-      "publisher": { "@id": "https://calaudit.org/#organization" }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://calaudit.org/#nicolas-hernandez",
-      "name": "Nicolas Hernandez",
-      "jobTitle": "Lead Forensic Auditor",
-      "url": "https://calaudit.org/",
-      "worksFor": { "@id": "https://calaudit.org/#organization" }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://calaudit.org/tools/privacy-scrubber/#webpage",
-      "url": "https://calaudit.org/tools/privacy-scrubber/",
-      "name": "Free PDF Redaction Tool — Offline & Private | CalAudit",
-      "description": "Free PDF redaction tool for private, browser-based document redaction. Draw redaction boxes, flatten PDF pages to images, and export locally. Output review is required.",
-      "dateModified": "2026-08-23",
-      "isPartOf": { "@id": "https://calaudit.org/#website" },
-      "about": { "@id": "https://calaudit.org/tools/privacy-scrubber/#app" },
-      "breadcrumb": { "@id": "https://calaudit.org/tools/privacy-scrubber/#breadcrumb" },
-      "inLanguage": "en-US",
-      "author": { "@id": "https://calaudit.org/#nicolas-hernandez" }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://calaudit.org/tools/privacy-scrubber/#breadcrumb",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@id": "https://calaudit.org/", "name": "Hub" } },
-        { "@type": "ListItem", "position": 2, "item": { "@id": "https://calaudit.org/tools/", "name": "Tool Room" } },
-        { "@type": "ListItem", "position": 3, "item": { "@id": "https://calaudit.org/tools/privacy-scrubber/", "name": "PDF Redaction Tool" } }
-      ]
-    },
-    {
-      "@type": "WebApplication",
-      "@id": "https://calaudit.org/tools/privacy-scrubber/#app",
-      "name": "CalAudit Free PDF Redaction Tool",
-      "url": "https://calaudit.org/tools/privacy-scrubber/",
-      "dateModified": "2026-08-23",
-      "applicationCategory": "SecurityApplication",
-      "operatingSystem": "All",
-      "isAccessibleForFree": true,
-      "description": "A free browser-based PDF redaction utility that draws black regions onto rendered page images and exports a flattened PDF locally for manual review.",
-      "offers": { "@type": "Offer", "price": "0.00", "priceCurrency": "USD" },
-      "author": { "@id": "https://calaudit.org/#nicolas-hernandez" },
-      "provider": { "@id": "https://calaudit.org/#organization" }
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://calaudit.org/tools/privacy-scrubber/#howto",
-      "name": "How to Redact a PDF Offline",
-      "description": "Redact a PDF locally in your browser by drawing redaction boxes over rendered pages and exporting a flattened image-based copy.",
-      "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Load Document", "text": "Drag a PDF into the dashed zone, or click to browse and select a file." },
-        { "@type": "HowToStep", "position": 2, "name": "Local Rendering", "text": "Each page is rendered onto an in-browser canvas. No page data is transmitted anywhere." },
-        { "@type": "HowToStep", "position": 3, "name": "Draw Redaction Nodes", "text": "Click and drag over any page to mark a redaction box. Repeat across as many regions and pages as needed." },
-        { "@type": "HowToStep", "position": 4, "name": "Undo if Needed", "text": "Press Ctrl+Z (or Cmd+Z) to remove the most recently drawn redaction node." },
-        { "@type": "HowToStep", "position": 5, "name": "Compile & Export", "text": "Click Compile & Export PDF to hard-bake every redaction into the page image and download a sanitized copy." }
-      ]
-    },
-    {
-      "@type": "WebPageElement",
-      "@id": "https://calaudit.org/tools/privacy-scrubber/#faq",
-      "mainEntity": [
+    "@context": "https://schema.org",
+    "@graph": [
+        
         {
-          "@type": "Question",
-          "name": "Is my document uploaded anywhere?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The PDF is parsed and rendered entirely in your browser using pdf.js. Nothing is sent to a server at any point in the process, from upload through export." }
+            "@type": "WebSite",
+            "@id": "https://calaudit.org/#website",
+            "url": "https://calaudit.org/",
+            "name": "CalAudit",
+            "publisher": {
+                "@id": "https://calaudit.org/#nicolas-hernandez"
+            }
         },
         {
-          "@type": "Question",
-          "name": "Is the redacted text actually removed, or just covered up?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Actually removed. Each page is flattened to an image, and redaction boxes are drawn as solid black pixels directly into that image before export. There's no underlying text layer left to copy or extract from the final PDF." }
+            "@type": "Person",
+            "@id": "https://calaudit.org/#nicolas-hernandez",
+            "name": "Nicolas Hernandez",
+            "url": "https://calaudit.org/"
         },
         {
-          "@type": "Question",
-          "name": "Can I undo a redaction box by mistake?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Press Ctrl+Z (or Cmd+Z on Mac) at any time to remove the most recently drawn redaction box. This works across all pages in the current session." }
+            "@type": "WebPage",
+            "@id": "https://calaudit.org/tools/privacy-scrubber/#webpage",
+            "url": "https://calaudit.org/tools/privacy-scrubber/",
+            "name": "Free PDF Redaction Tool — Offline & Private | CalAudit",
+            "description": "Free PDF redaction tool for private, browser-based document redaction. Draw redaction boxes, flatten PDF pages to images, and export locally. Output review is required.",
+            "isPartOf": {
+                "@id": "https://calaudit.org/#website"
+            },
+            "about": {
+                "@id": "https://calaudit.org/tools/privacy-scrubber/#app"
+            },
+            "breadcrumb": {
+                "@id": "https://calaudit.org/tools/privacy-scrubber/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "dateModified": "2026-11-18",
+            "author": {
+                "@id": "https://calaudit.org/#nicolas-hernandez"
+            }
         },
         {
-          "@type": "Question",
-          "name": "Does this tool work offline?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Once the page and its libraries have loaded, you can disconnect from the internet entirely and continue redacting and exporting documents with full offline autonomy." }
+          "@type": "BreadcrumbList",
+          "@id": "https://calaudit.org/tools/privacy-scrubber/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://calaudit.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://calaudit.org/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "PDF Redaction Tool",
+              "item": "https://calaudit.org/tools/privacy-scrubber/"
+            }
+          ]
         },
         {
-          "@type": "Question",
-          "name": "Is this suitable for HIPAA-sensitive medical records?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The tool is not a HIPAA certification or legal-compliance guarantee. Confirm that local browser processing, image-based export, output review, device controls, and records handling fit your organization's approved workflow before using it with protected health information." }
+            "@type": "WebApplication",
+            "@id": "https://calaudit.org/tools/privacy-scrubber/#app",
+            "name": "CalAudit Free PDF Redaction Tool",
+            "url": "https://calaudit.org/tools/privacy-scrubber/",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "All",
+            "isAccessibleForFree": true,
+            "description": "A free browser-based PDF redaction utility that draws black regions onto rendered page images and exports a flattened PDF locally for manual review.",
+            "offers": {
+                "@type": "Offer",
+                "price": "0.00",
+                "priceCurrency": "USD"
+            },
+            "featureList": [
+                "Client-side PDF rendering via pdf.js with zero server uploads",
+                "Interactive drag-and-drop redaction box placement across multiple pages",
+                "Page-to-image canvas flattening to eliminate underlying selectable text layers",
+                "Multi-page undo history (Ctrl+Z / Cmd+Z) and local flattened PDF export"
+            ],
+            "author": {
+                "@id": "https://calaudit.org/#nicolas-hernandez"
+            },
+            "provider": {
+                "@id": "https://calaudit.org/#nicolas-hernandez"
+            }
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://calaudit.org/tools/privacy-scrubber/#howto",
+            "name": "How to Redact a PDF Offline",
+            "description": "Redact a PDF locally in your browser by drawing redaction boxes over rendered pages and exporting a flattened image-based copy.",
+            "step": [
+                {
+                    "@type": "HowToStep",
+                    "position": 1,
+                    "name": "Load Document",
+                    "text": "Drag a PDF into the dashed zone, or click to browse and select a file."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 2,
+                    "name": "Local Rendering",
+                    "text": "Each page is rendered onto an in-browser canvas. No page data is transmitted anywhere."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 3,
+                    "name": "Draw Redaction Nodes",
+                    "text": "Click and drag over any page to mark a redaction box. Repeat across as many regions and pages as needed."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 4,
+                    "name": "Undo if Needed",
+                    "text": "Click Undo Last Box (or press Ctrl+Z / Cmd+Z), or click Clear All Boxes to reset all redactions."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 5,
+                    "name": "Compile & Export",
+                    "text": "Click Compile & Export PDF to hard-bake every redaction into the page image and download a sanitized copy."
+                }
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://calaudit.org/tools/privacy-scrubber/#faq",
+            "mainEntityOfPage": {
+                "@id": "https://calaudit.org/tools/privacy-scrubber/#webpage"
+            },
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Is my document uploaded to a cloud server for redaction?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>No. The PDF is parsed and rendered entirely locally within your browser using the pdf.js library. Nothing is sent to a CalAudit server or third-party endpoint at any point in the process, from upload through export.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Is the redacted text actually removed, or just covered up?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>It is permanently removed. Unlike standard PDF editors that might just place a black box over a live text layer, this tool flattens each page into a static image. Redaction boxes are drawn as solid black pixels directly into that image before export, ensuring no underlying text layer remains to be copied or extracted.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Can I undo a redaction box if I make a mistake?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>Yes. Press Ctrl+Z (or Cmd+Z on macOS) at any time to remove the most recently drawn redaction box. This undo history works across all pages in the current active session.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does this PDF redactor tool work offline?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>Yes. Once the web page and its JavaScript libraries have loaded in your browser, you can disconnect from the internet entirely. You can continue drawing redaction boxes and exporting flattened documents with full offline autonomy.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Is this tool HIPAA compliant for redacting medical records?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>This utility is not a formal HIPAA certification or a legal-compliance guarantee. While local browser processing removes third-party transmission risks, you must confirm that local image-based export, device security controls, and your record-handling process fit your organization's approved workflow before using it with Protected Health Information (PHI).</p>"
+                    }
+                }
+            ]
         }
-      ]
-    }
-  ]
+    ]
 }
-  </script>
+    </script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
 <div class="vault-container">
-    <nav aria-label="Breadcrumb" class="back-btn-container">
-        <a href="/tools/" class="back-btn" aria-label="Return to Utility Hub">← Return to Utility Hub</a>
-    </nav>
-
-    <main id="main-content" role="main">
+    <nav aria-label="Breadcrumb" class="breadcrumbs">
+    <ol>
+        <li><a href="../../">CalAudit</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../">Forensic Tool Room</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li aria-current="page" class="bc-current">PDF Redaction Tool</li>
+    </ol>
+</nav>
+<main id="main-content" role="main">
         <header class="manifesto-container">
             <div class="page-label" aria-hidden="true">// SERVICE NODE: PDF_PRIVACY_SCRUBBER</div>
             <h1 class="page-title">Free Offline PDF Redaction Tool</h1>
@@ -421,7 +505,11 @@
 
                 <div class="controls-bar">
                     <span id="status">STATUS: Ready for deployment. Engine offline.</span>
-                    <button id="exportBtn" disabled>Compile &amp; Export PDF</button>
+                    <div class="controls-actions">
+                        <button id="undoBtn" type="button" disabled title="Undo last redaction box (Ctrl+Z)">Undo Box</button>
+                        <button id="clearBtn" type="button" disabled title="Clear all redaction boxes on all pages">Clear All</button>
+                        <button id="exportBtn" type="button" disabled>Compile &amp; Export PDF</button>
+                    </div>
                 </div>
 
                 <div id="workspace"></div>
@@ -448,7 +536,7 @@
                 <li><strong class="text-white">Stage 1 // Load Document:</strong> Drag a PDF into the dashed zone above, or click to browse and select a file.</li>
                 <li><strong class="text-white">Stage 2 // Local Rendering:</strong> Each page is rendered onto an in-browser canvas. No page data is transmitted anywhere.</li>
                 <li><strong class="text-white">Stage 3 // Draw Redaction Nodes:</strong> Click and drag over any page to mark a redaction box. Repeat across as many regions and pages as needed.</li>
-                <li><strong class="text-white">Stage 4 // Undo if Needed:</strong> Press Ctrl+Z (or Cmd+Z) to remove the most recently drawn redaction node.</li>
+                <li><strong class="text-white">Stage 4 // Undo &amp; Reset:</strong> Click "Undo Box" (or press Ctrl+Z / Cmd+Z) to remove the last redaction node, or "Clear All" to remove all boxes.</li>
                 <li><strong class="text-white">Stage 5 // Compile &amp; Export:</strong> Click "Compile &amp; Export PDF" to hard-bake every redaction into the page image and download a sanitized copy.</li>
             </ol>
         </section>
@@ -469,24 +557,34 @@
             <h2 class="u-style-97a898ab" id="frequently-asked-questions">[ FREQUENTLY ASKED QUESTIONS ]</h2>
             <div class="u-style-785cda41" id="faq">
                 <details class="faq-item">
-                    <summary><span class="faq-icon" aria-hidden="true">▶</span> <strong>Is my document uploaded anywhere?</strong></summary>
-                    <div class="faq-answer">No. The PDF is parsed and rendered entirely in your browser using pdf.js. Nothing is sent to a server at any point in the process, from upload through export.</div>
+                    <summary><span class="faq-icon" aria-hidden="true">▶</span> <strong>Is my document uploaded to a cloud server for redaction?</strong></summary>
+                    <div class="faq-answer">
+                        <p>No. The PDF is parsed and rendered entirely locally within your browser using the pdf.js library. Nothing is sent to a CalAudit server or third-party endpoint at any point in the process, from upload through export.</p>
+                    </div>
                 </details>
                 <details class="faq-item">
                     <summary><span class="faq-icon" aria-hidden="true">▶</span> <strong>Is the redacted text actually removed, or just covered up?</strong></summary>
-                    <div class="faq-answer">Actually removed. Each page is flattened to an image, and redaction boxes are drawn as solid black pixels directly into that image before export. There's no underlying text layer left to copy or extract from the final PDF.</div>
+                    <div class="faq-answer">
+                        <p>It is permanently removed. Unlike standard PDF editors that might just place a black box over a live text layer, this tool flattens each page into a static image. Redaction boxes are drawn as solid black pixels directly into that image before export, ensuring no underlying text layer remains to be copied or extracted.</p>
+                    </div>
                 </details>
                 <details class="faq-item">
-                    <summary><span class="faq-icon" aria-hidden="true">▶</span> <strong>Can I undo a redaction box by mistake?</strong></summary>
-                    <div class="faq-answer">Yes. Press Ctrl+Z (or Cmd+Z on Mac) at any time to remove the most recently drawn redaction box. This works across all pages in the current session.</div>
+                    <summary><span class="faq-icon" aria-hidden="true">▶</span> <strong>Can I undo a redaction box if I make a mistake?</strong></summary>
+                    <div class="faq-answer">
+                        <p>Yes. Press Ctrl+Z (or Cmd+Z on macOS) at any time to remove the most recently drawn redaction box. This undo history works across all pages in the current active session.</p>
+                    </div>
                 </details>
                 <details class="faq-item">
-                    <summary><span class="faq-icon" aria-hidden="true">▶</span> <strong>Does this tool work offline?</strong></summary>
-                    <div class="faq-answer">Yes. Once the page and its libraries have loaded, you can disconnect from the internet entirely and continue redacting and exporting documents with full offline autonomy.</div>
+                    <summary><span class="faq-icon" aria-hidden="true">▶</span> <strong>Does this PDF redactor tool work offline?</strong></summary>
+                    <div class="faq-answer">
+                        <p>Yes. Once the web page and its JavaScript libraries have loaded in your browser, you can disconnect from the internet entirely. You can continue drawing redaction boxes and exporting flattened documents with full offline autonomy.</p>
+                    </div>
                 </details>
                 <details class="faq-item mb-5">
-                    <summary><span class="faq-icon" aria-hidden="true">▶</span> <strong>Is this suitable for HIPAA-sensitive medical records?</strong></summary>
-                    <div class="faq-answer">The tool is not a HIPAA certification or legal-compliance guarantee. Confirm that local browser processing, image-based export, output review, device controls, and records handling fit your organization's approved workflow before using it with protected health information.</div>
+                    <summary><span class="faq-icon" aria-hidden="true">▶</span> <strong>Is this tool HIPAA compliant for redacting medical records?</strong></summary>
+                    <div class="faq-answer">
+                        <p>This utility is not a formal HIPAA certification or a legal-compliance guarantee. While local browser processing removes third-party transmission risks, you must confirm that local image-based export, device security controls, and your record-handling process fit your organization's approved workflow before using it with Protected Health Information (PHI).</p>
+                    </div>
                 </details>
             </div>
         </section>
@@ -494,23 +592,23 @@
         <section class="related-tools" aria-label="Related Tools">
             <h3>// RELATED FORENSIC & PRIVACY UTILITIES</h3>
             <ul>
-                <li><a href="/tools/magic-byte-auditor/">File Signature &amp; Magic Bytes Checker</a></li>
-                <li><a href="/tools/exif-scrubber/">Photo Metadata &amp; EXIF Remover</a></li>
-                <li><a href="/tools/audio-transcriber/">Audio-to-Text Transcriber</a></li>
-                <li><a href="/tools/knox-keene-audit/">DMHC &amp; Knox-Keene Timeline Calculator</a></li>
+                <li><a href="../magic-byte-auditor/">File Signature &amp; Magic Bytes Checker</a></li>
+                <li><a href="../exif-scrubber/">Photo Metadata &amp; EXIF Remover</a></li>
+                <li><a href="../audio-transcriber/">Audio-to-Text Transcriber</a></li>
+                <li><a href="../knox-keene-audit/">DMHC &amp; Knox-Keene Timeline Calculator</a></li>
             </ul>
         </section>
         </main>
 
-<script src="/nav.js"></script>
+<script src="../../nav.js"></script>
 
     <footer class="page-footer" role="contentinfo">
-        <div class="footer-inner">
-            <p>© 2026 CALAUDIT | Nicolas Hernandez — Open Source Initiative | <a href="/bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
-            <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and scripts on this platform are free, open-source software distributed under the MIT License. You are permitted to modify, distribute, copy, and incorporate these utilities into your own projects without restriction, provided this notice is retained.</p>
-            <p class="onion-mirror" aria-label="Tor Onion Mirror Address">ONION_MIRROR: calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion | Hosted on the <a href="/fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | Authenticated via Debian 13 Forensic Rig | "Long Live the Audit"</p>
-        </div>
-    </footer>
+    <div class="footer-inner">
+        <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+        <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
+    </div>
+</footer>
 </div>
 
 <script>
@@ -525,10 +623,42 @@ document.addEventListener("DOMContentLoaded", () => {
     const dropzone = document.getElementById('dropzone');
     const fileInput = document.getElementById('pdfUpload');
     const exportBtn = document.getElementById('exportBtn');
+    const undoBtn = document.getElementById('undoBtn');
+    const clearBtn = document.getElementById('clearBtn');
     const workspace = document.getElementById('workspace');
     const statusText = document.getElementById('status');
 
     let canvasList = [];
+
+    function updateActionButtons() {
+        const totalBoxes = document.querySelectorAll('.redaction-box').length;
+        if (undoBtn) undoBtn.disabled = totalBoxes === 0;
+        if (clearBtn) clearBtn.disabled = totalBoxes === 0;
+    }
+
+    function undoLastBox() {
+        const boxes = document.querySelectorAll('.redaction-box');
+        if (boxes.length > 0) {
+            const lastBox = boxes[boxes.length - 1];
+            lastBox.remove();
+            const count = boxes.length - 1;
+            statusText.textContent = `STATUS: Last redaction node removed. Active Nodes: ${count}`;
+        } else {
+            statusText.textContent = "STATUS: Pipeline clean. No active nodes to remove.";
+        }
+        updateActionButtons();
+    }
+
+    function clearAllBoxes() {
+        const boxes = document.querySelectorAll('.redaction-box');
+        if (boxes.length === 0) return;
+        boxes.forEach(box => box.remove());
+        statusText.textContent = "STATUS: All redaction nodes cleared. Active Nodes: 0";
+        updateActionButtons();
+    }
+
+    if (undoBtn) undoBtn.addEventListener('click', undoLastBox);
+    if (clearBtn) clearBtn.addEventListener('click', clearAllBoxes);
 
     dropzone.addEventListener('click', () => fileInput.click());
 
@@ -557,6 +687,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         statusText.textContent = "STATUS: Parsing binary document layers...";
         exportBtn.disabled = true;
+        updateActionButtons();
         workspace.innerHTML = '';
         canvasList = [];
 
@@ -564,7 +695,7 @@ document.addEventListener("DOMContentLoaded", () => {
         reader.onload = async function() {
             try {
                 const typedarray = new Uint8Array(this.result);
-                const pdf = await pdfjsLib.getDocument({data: typedarray}).promise;
+                const pdf = await pdfjsLib.getDocument({data: typedarray, isEvalSupported: false}).promise;
 
                 for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
                     await renderPDFPage(pdf, pageNum);
@@ -623,6 +754,7 @@ document.addEventListener("DOMContentLoaded", () => {
         function reportBoxCount(message) {
             const totalBoxes = document.querySelectorAll('.redaction-box').length;
             statusText.textContent = `STATUS: ${message}. Active Nodes: ${totalBoxes}`;
+            updateActionButtons();
         }
 
         function registerRedactionBox(box) {
@@ -777,7 +909,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     exportContext.fillRect(left, top, width, height);
                 });
 
-                const imgData = exportCanvas.toDataURL('image/jpeg', 0.85);
+                // Export via JPEG 0.92 for crisp legal exhibit text with memory and file-size guardrails
+                const imgData = exportCanvas.toDataURL('image/jpeg', 0.92);
                 const orientation = exportCanvas.width > exportCanvas.height ? 'l' : 'p';
 
                 if (i === 0) {
@@ -790,6 +923,22 @@ document.addEventListener("DOMContentLoaded", () => {
                     pdfOutput.addPage([exportCanvas.width, exportCanvas.height], orientation);
                 }
                 pdfOutput.addImage(imgData, 'JPEG', 0, 0, exportCanvas.width, exportCanvas.height);
+
+                // Zero out canvas dimensions immediately to release memory buffers
+                exportCanvas.width = 0;
+                exportCanvas.height = 0;
+            }
+
+            // Strip default jsPDF producer, creator, and timezone fingerprints
+            if (pdfOutput && typeof pdfOutput.setProperties === 'function') {
+                pdfOutput.setProperties({
+                    title: '',
+                    subject: '',
+                    author: '',
+                    keywords: '',
+                    creator: '',
+                    producer: ''
+                });
             }
 
             pdfOutput.save('sanitized_document.pdf');
@@ -805,15 +954,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
             e.preventDefault();
-
-            const boxes = document.querySelectorAll('.redaction-box');
-            if (boxes.length > 0) {
-                const lastBox = boxes[boxes.length - 1];
-                lastBox.remove();
-                statusText.textContent = `STATUS: Last redaction node removed. Active Nodes: ${boxes.length - 1}`;
-            } else {
-                statusText.textContent = `STATUS: Pipeline clean. No active nodes to remove.`;
-            }
+            undoLastBox();
         }
     });
 });

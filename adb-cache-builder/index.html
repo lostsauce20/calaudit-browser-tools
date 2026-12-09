@@ -5,20 +5,21 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="#050505" name="theme-color"/>
-<title>Free Android Cache Cleaner Tool (No Root) | CalAudit</title>
-<link href="/favicon.ico" rel="icon" type="image/x-icon"/>
-<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/style.css" rel="stylesheet"/>
+<title>ADB Cache Cleaner for Android (No Root) | CalAudit</title>
+<link href="../../favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="../../apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../style.css" rel="stylesheet"/>
 <link href="https://calaudit.org/tools/adb-cache-builder/" rel="canonical"/>
-<meta content="Free Android cache cleaner helper that uses ADB to open each app’s native App Info screen for manual cache clearing. No root, no subscription, and nothing installed on your phone." name="description"/>
+<meta content="Generate a free Bash (.sh) or Windows Batch (.bat) ADB script to clear Android app cache without root. Bypasses Android 11–16 pm trim-caches SecurityException safely." name="description"/>
+<meta content="ADB cache cleaner, clear all app cache Android ADB, adb clear cache no root, pm trim-caches SecurityException fix, Android cache cleaner script, adb shell am start APPLICATION_DETAILS_SETTINGS" name="keywords"/>
 <meta content="Nicolas Hernandez" name="author"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
 <meta content="website" property="og:type"/>
 <meta content="CalAudit" property="og:site_name"/>
 <meta content="https://calaudit.org/tools/adb-cache-builder/" property="og:url"/>
-<meta content="Free Android Cache Cleaner Tool (No Root) | CalAudit" property="og:title"/>
+<meta content="ADB Cache Cleaner for Android (No Root) — Clear All App Cache via ADB | CalAudit" property="og:title"/>
 <meta content="Free Android cache cleaner helper using ADB and Android’s native App Info screens. No root, no subscription, and no cleaner app installed on your phone." property="og:description"/>
-<meta content="https://calaudit.org/calauditlogo.webp" property="og:image"/>
+<meta content="https://calaudit.org/calauditlogo.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="CalAudit Official Logo" property="og:image:alt"/>
@@ -27,9 +28,9 @@
 <meta content="@CalAudit" name="twitter:site"/>
 <meta content="@CalAudit" name="twitter:creator"/>
 <meta content="https://calaudit.org/tools/adb-cache-builder/" name="twitter:url"/>
-<meta content="Free Android Cache Cleaner Tool (No Root) | CalAudit" name="twitter:title"/>
+<meta content="ADB Cache Cleaner for Android (No Root) — Clear All App Cache via ADB | CalAudit" name="twitter:title"/>
 <meta content="Free Android cache cleaner helper using ADB and Android’s native App Info screens. No root, no subscription, and no cleaner app installed on your phone." name="twitter:description"/>
-<meta content="https://calaudit.org/calauditlogo.webp" name="twitter:image"/>
+<meta content="https://calaudit.org/calauditlogo.png" name="twitter:image"/>
 <meta content="CalAudit Official Logo" name="twitter:image:alt"/>
 <meta content="US-CA" name="geo.region"/>
 <meta content="California" name="geo.placename"/>
@@ -38,227 +39,263 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://calaudit.org/#website",
-      "url": "https://calaudit.org/",
-      "name": "CalAudit",
-      "description": "Forensic Vault and Utility Hub"
-    },
-    {
-      "@type": "Person",
-      "@id": "https://calaudit.org/#person",
-      "name": "Nicolas Hernandez",
-      "url": "https://calaudit.org"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://calaudit.org/tools/adb-cache-builder/#webpage",
-      "url": "https://calaudit.org/tools/adb-cache-builder/",
-      "name": "Free Android Cache Cleaner Tool (No Root) | CalAudit",
-      "description": "Free Android cache cleaner helper that uses ADB to open each app’s native App Info screen for manual cache clearing without root or a cleaner app.",
-      "datePublished": "2026-01-01",
-      "dateModified": "2026-08-23",
-      "inLanguage": "en-US",
-      "isPartOf": {
-        "@id": "https://calaudit.org/#website"
-      },
-      "author": {
-        "@id": "https://calaudit.org/#person"
-      },
-      "breadcrumb": {
-        "@id": "https://calaudit.org/tools/adb-cache-builder/#breadcrumb"
-      },
-      "mainEntity": {
-        "@id": "https://calaudit.org/tools/adb-cache-builder/#app"
-      },
-      "hasPart": [
+    "@context": "https://schema.org",
+    "@graph": [
         {
-          "@id": "https://calaudit.org/tools/adb-cache-builder/#howto"
+            "@type": "WebSite",
+            "@id": "https://calaudit.org/#website",
+            "url": "https://calaudit.org/",
+            "name": "CalAudit",
+            "description": "Forensic Vault and Utility Hub"
         },
         {
-          "@id": "https://calaudit.org/tools/adb-cache-builder/#cache-cleaner-guide"
+            "@type": "Person",
+            "@id": "https://calaudit.org/#person",
+            "name": "Nicolas Hernandez",
+            "url": "https://calaudit.org"
         },
         {
-          "@id": "https://calaudit.org/tools/adb-cache-builder/#faq"
+            "@type": "WebPage",
+            "@id": "https://calaudit.org/tools/adb-cache-builder/#webpage",
+            "url": "https://calaudit.org/tools/adb-cache-builder/",
+            "name": "ADB Cache Cleaner for Android (No Root) | CalAudit",
+            "description": "Free Android cache cleaner helper that uses ADB to open each app’s native App Info screen for manual cache clearing without root or a cleaner app.",
+            "dateModified": "2026-11-18",
+            "inLanguage": "en-US",
+            "isPartOf": {
+                "@id": "https://calaudit.org/#website"
+            },
+            "author": {
+                "@id": "https://calaudit.org/#person"
+            },
+            "breadcrumb": {
+                "@id": "https://calaudit.org/tools/adb-cache-builder/#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "https://calaudit.org/tools/adb-cache-builder/#app"
+            },
+            "hasPart": [
+                {
+                    "@id": "https://calaudit.org/tools/adb-cache-builder/#howto"
+                },
+                {
+                    "@id": "https://calaudit.org/tools/adb-cache-builder/#cache-cleaner-guide"
+                },
+                {
+                    "@id": "https://calaudit.org/tools/adb-cache-builder/#faq"
+                }
+            ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://calaudit.org/tools/adb-cache-builder/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://calaudit.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://calaudit.org/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Android Cache Cleaner",
+              "item": "https://calaudit.org/tools/adb-cache-builder/"
+            }
+          ]
+        },
+        {
+            "@type": "WebApplication",
+            "@id": "https://calaudit.org/tools/adb-cache-builder/#app",
+            "name": "ADB Cache Cleaner for Android — Free Non-Root Script Builder",
+            "url": "https://calaudit.org/tools/adb-cache-builder/",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Windows, Linux, macOS, Android",
+            "browserRequirements": "Requires JavaScript to generate script.",
+            "isAccessibleForFree": true,
+            "featureList": [
+                "Generates guided Android Debug Bridge (ADB) cache-maintenance scripts",
+                "Cycles through installed third-party apps using Android App Info screens",
+                "Keeps the actual cache-clearing action inside Android's native Settings UI",
+                "Requires no root access and installs nothing on the phone",
+                "Creates clean .bat (Windows) or .sh (Linux/macOS) helper scripts"
+            ],
+            "description": "A browser-generated Android Debug Bridge helper that lists installed third-party packages and opens each package's App Info screen without root.",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "author": {
+                "@id": "https://calaudit.org/#person"
+            }
+        },
+        {
+            "@type": "TechArticle",
+            "@id": "https://calaudit.org/tools/adb-cache-builder/#cache-cleaner-guide",
+            "headline": "Evaluating Mobile Cache-Cleaner and Memory-Booster Claims",
+            "name": "Mobile Cache Cleaner Audit and Native Storage Maintenance Guide",
+            "description": "Technical forensic audit of third-party storage optimizers, memory boosters, cache cleaner claims, and native Android/iOS storage maintenance.",
+            "isPartOf": {
+                "@id": "https://calaudit.org/tools/adb-cache-builder/#webpage"
+            },
+            "author": {
+                "@id": "https://calaudit.org/#person"
+            },
+            "datePublished": "2026-03-01",
+            "dateModified": "2026-11-18",
+            "inLanguage": "en-US"},
+        {
+            "@type": "HowTo",
+            "@id": "https://calaudit.org/tools/adb-cache-builder/#howto",
+            "name": "How to Run the ADB App Info Navigator Script",
+            "description": "Set up Android Debug Bridge, run the generated helper, and optionally use Android's Clear cache control on each App Info screen.",
+            "totalTime": "PT10M",
+            "tool": {
+                "@type": "HowToTool",
+                "name": "CalAudit Android Cache Cleaner — ADB Script Builder"
+            },
+            "step": [
+                {
+                    "@type": "HowToStep",
+                    "position": 1,
+                    "name": "Enable Developer Options on Android",
+                    "text": "Go to Settings -> About Phone -> Build Number and tap it 7 times to enable Developer Mode.",
+                    "url": "https://calaudit.org/tools/adb-cache-builder/#step-android-dev"
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 2,
+                    "name": "Turn on USB Debugging",
+                    "text": "Go to Settings -> Developer Options -> USB Debugging and toggle it to the ON position.",
+                    "url": "https://calaudit.org/tools/adb-cache-builder/#step-usb-debugging"
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 3,
+                    "name": "Install ADB on your Computer",
+                    "text": "Install via terminal (apt install adb) or download official SDK Platform-Tools from Google.",
+                    "url": "https://calaudit.org/tools/adb-cache-builder/#step-pc-install"
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 4,
+                    "name": "Execute the Script",
+                    "text": "Download your custom script and run it inside your console terminal with your phone connected via USB.",
+                    "url": "https://calaudit.org/tools/adb-cache-builder/#step-execute"
+                }
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://calaudit.org/tools/adb-cache-builder/#faq",
+            "isPartOf": {
+                "@id": "https://calaudit.org/tools/adb-cache-builder/#webpage"
+            },
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Is this tool completely free?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>Yes. The ADB helper is 100% free and open source under the GNU AGPLv3. There is no subscription, no telemetry tracking, and nothing from CalAudit installed on your phone.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does this script require rooting my Android phone?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>No. It uses standard Android Debug Bridge (ADB) developer authorization and Android's native Settings application. It does not require root access, bootloader unlocking, or system partition modification.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Why use this ADB script instead of navigating Settings manually?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>Navigation is the repetitive part. The script lists your installed third-party packages (adb shell pm list packages -3) and automatically opens each app's native App Info screen in sequence. You tap Storage & cache → Clear cache, eliminating hundreds of manual menu taps.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Why doesn't the script use a bulk command to wipe all caches at once?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>Android does not provide an unprivileged, non-root ADB command to clear only cache in bulk. Commands like adb shell pm clear &lt;package&gt; wipe all user data, accounts, and logins, effectively resetting the app. Automating navigation to the native App Info screen is the only reliable way to clear cache without risking personal app data.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Is there any risk of bricking my device?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>None. The script only launches standard Android Settings intents (android.settings.APPLICATION_DETAILS_SETTINGS). It does not flash partitions, modify firmware, or unlock bootloaders. You retain full manual control over every action on your device.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Will clearing cache delete my personal photos, messages, or logins?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>No. Android's Clear cache control only removes temporary operational files like thumbnails, pre-rendered UI fragments, and web assets. Do not tap Clear storage or Clear data if you want to preserve your logins, message history, and local settings.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "What if an app's App Info screen does not open?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>The helper simply moves on to the next package in your third-party list. Because it executes standard user-space commands without root privileges, an unusual or system-protected package will not stall or crash the workflow.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Why does 'adb shell pm trim-caches' fail with a SecurityException on modern Android?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>On modern Android releases (Android 11 through Android 16), Google restricted the CLEAR_APP_CACHE permission so the shell user (UID 2000) can no longer run 'adb shell pm trim-caches' to bulk-clear third-party app caches without root. Cycling through each package via 'adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS' is the working non-root alternative.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How often should I clear smartphone cache files?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>Only when an app is malfunctioning, stale cached content causes display issues, or storage pressure makes targeted cleanup useful. Cache exists to speed up app loading; clearing it constantly forces apps to re-download assets, temporarily increasing CPU and mobile data usage.</p>"
+                    }
+                }
+            ]
         }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://calaudit.org/tools/adb-cache-builder/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Hub",
-          "item": "https://calaudit.org"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Forensic Vault",
-          "item": "https://calaudit.org/forensic-vault/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Tool Room",
-          "item": "https://calaudit.org/tools/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Free Android Cache Cleaner",
-          "item": "https://calaudit.org/tools/adb-cache-builder/"
-        }
-      ]
-    },
-    {
-      "@type": "WebApplication",
-      "@id": "https://calaudit.org/tools/adb-cache-builder/#app",
-      "name": "Free Android Cache Cleaner — ADB Script Builder",
-      "url": "https://calaudit.org/tools/adb-cache-builder/",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Windows, Linux, macOS, Android",
-      "browserRequirements": "Requires JavaScript to generate script.",
-      "isAccessibleForFree": true,
-      "featureList": [
-        "Generates guided Android Debug Bridge (ADB) cache-maintenance scripts",
-        "Cycles through installed third-party apps using Android App Info screens",
-        "Keeps the actual cache-clearing action inside Android's native Settings UI",
-        "Requires no root access and installs nothing on the phone",
-        "Creates clean .bat (Windows) or .sh (Linux/macOS) helper scripts"
-      ],
-      "description": "A browser-generated Android Debug Bridge helper that lists installed third-party packages and opens each package's App Info screen without root.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "author": {
-        "@id": "https://calaudit.org/#person"
-      }
-    },
-    {
-      "@type": "TechArticle",
-      "@id": "https://calaudit.org/tools/adb-cache-builder/#cache-cleaner-guide",
-      "headline": "Evaluating Mobile Cache-Cleaner and Memory-Booster Claims",
-      "name": "Mobile Cache Cleaner Audit and Native Storage Maintenance Guide",
-      "description": "Technical forensic audit of third-party storage optimizers, memory boosters, cache cleaner claims, and native Android/iOS storage maintenance.",
-      "isPartOf": {
-        "@id": "https://calaudit.org/tools/adb-cache-builder/#webpage"
-      },
-      "author": {
-        "@id": "https://calaudit.org/#person"
-      },
-      "inLanguage": "en-US",
-      "dateModified": "2026-08-23"
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://calaudit.org/tools/adb-cache-builder/#howto",
-      "name": "How to Run the ADB App Info Navigator Script",
-      "description": "Set up Android Debug Bridge, run the generated helper, and optionally use Android's Clear cache control on each App Info screen.",
-      "totalTime": "PT10M",
-      "tool": {
-        "@type": "HowToTool",
-        "name": "CalAudit Android Cache Cleaner — ADB Script Builder"
-      },
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Enable Developer Options on Android",
-          "text": "Go to Settings -> About Phone -> Build Number and tap it 7 times to enable Developer Mode.",
-          "url": "https://calaudit.org/tools/adb-cache-builder/#step-android-dev"
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Turn on USB Debugging",
-          "text": "Go to Settings -> Developer Options -> USB Debugging and toggle it to the ON position.",
-          "url": "https://calaudit.org/tools/adb-cache-builder/#step-usb-debugging"
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Install ADB on your Computer",
-          "text": "Install via terminal (apt install adb) or download official SDK Platform-Tools from Google.",
-          "url": "https://calaudit.org/tools/adb-cache-builder/#step-pc-install"
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Execute the Script",
-          "text": "Download your custom script and run it inside your console terminal with your phone connected via USB.",
-          "url": "https://calaudit.org/tools/adb-cache-builder/#step-execute"
-        }
-      ]
-    },
-    {
-      "@type": "WebPageElement",
-      "@id": "https://calaudit.org/tools/adb-cache-builder/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is this tool completely free?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Yes. The ADB helper is free and open source. There is no subscription and nothing from CalAudit to install on your phone."}
-        },
-        {
-          "@type": "Question",
-          "name": "Does this script require rooting my phone?",
-          "acceptedAnswer": {"@type": "Answer", "text": "No. It uses standard ADB authorization and Android's own App Info screens. It does not require root or modify the system partition."}
-        },
-        {
-          "@type": "Question",
-          "name": "Why use this instead of opening Settings manually?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Navigation is the repetitive part. The script lists your installed third-party packages and opens each app's App Info screen in sequence. You still tap Storage & cache → Clear cache, but you do not have to hunt through the Apps menu for every package."}
-        },
-        {
-          "@type": "Question",
-          "name": "What if one app's settings screen does not open?",
-          "acceptedAnswer": {"@type": "Answer", "text": "The helper continues through the package list. It is not issuing a privileged bulk cache-clear command, so an unusual or protected package does not need to stall the entire workflow."}
-        },
-        {
-          "@type": "Question",
-          "name": "Is there any risk of bricking my device?",
-          "acceptedAnswer": {"@type": "Answer", "text": "The generated helper does not use root, flash partitions, unlock the bootloader, or modify the kernel. It uses ADB to open Android Settings pages. Only authorize USB debugging on computers you trust."}
-        },
-        {
-          "@type": "Question",
-          "name": "Will clearing cache delete my personal photos, messages, or logins?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Android's Clear cache control targets temporary cache data. Do not tap Clear storage or Clear data if you intend to preserve app data, accounts, and settings."}
-        },
-        {
-          "@type": "Question",
-          "name": "How often should I clear smartphone cache files?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Usually only when an app is misbehaving, stale cached content is causing a problem, or storage pressure makes cleanup useful. Cache is intentional temporary data, and clearing it constantly can make apps rebuild files they would otherwise reuse."}
-        },
-        {
-          "@type": "Question",
-          "name": "Can photos contain location metadata?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Photos may contain EXIF fields such as GPS coordinates, camera information, and timestamps. The Photo Metadata & EXIF Remover locally re-encodes supported images to reduce standard embedded metadata exposure."}
-        }
-      ]
-    }
-  ]
+    ]
 }
-</script>
-<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+    </script>
+
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="vault-container">
 <main id="main-content" role="main">
-<div class="back-btn-container">
-<a aria-label="Return to the Utility Hub directory" class="back-btn" href="/tools/">← Return to Utility Hub</a>
-</div>
+<nav aria-label="Breadcrumb" class="breadcrumbs">
+    <ol>
+        <li><a href="../../">CalAudit</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../">Forensic Tool Room</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li aria-current="page" class="bc-current">Android Cache Cleaner</li>
+    </ol>
+</nav>
 <header class="manifesto-container">
 <div aria-hidden="true" class="page-label">// SERVICE NODE: FORENSIC_SYSTEMS_ADB</div>
-<h1 class="page-title">Free Android Cache Cleaner — ADB Script Builder</h1>
+<h1 class="page-title">ADB Cache Cleaner for Android — Free Non-Root Script Builder</h1>
 <p class="page-subtitle">"Free ADB-Guided Cache Cleaning Without Root"</p>
 <div class="requisition">
 <p><strong>SPECIFICATION:</strong> Customize an Android Debug Bridge (ADB) helper script without installing a cleaner app or transmitting device data to CalAudit. The generated script cycles through installed third-party apps, opens each app's native Android App Info screen, and leaves the actual cache-clearing action inside Android's system Settings UI.</p>
@@ -334,7 +371,38 @@ shell@android:/ $ adb shell am start -a android.settings.APPLICATION_DETAILS_SET
 <div class="code-container u-style-4293d888">
 <div aria-hidden="true" class="ev-label u-style-097d725a">// DYNAMIC COMMAND GENERATION LIVE STREAM</div>
 <button aria-label="Copy script code to clipboard" class="u-style-69894b69" onclick="copyToClipboard()" type="button">📋 COPY CODE</button>
-<pre aria-label="Generated script code" class="u-style-af8763ff" tabindex="0"><code aria-live="polite" id="adb-code-output">Generating script...</code></pre>
+<pre aria-label="Generated script code" class="u-style-af8763ff" tabindex="0"><code aria-live="polite" id="adb-code-output">#!/usr/bin/env bash
+set -euo pipefail
+
+echo "=================================================="
+echo "   CALAUDIT APP INFO NAVIGATOR (NON-ROOT)"
+echo "=================================================="
+
+if ! command -v adb &> /dev/null; then
+    echo "[ERROR] ADB not found in PATH."
+    echo "Install with: sudo apt install adb"
+    exit 1
+fi
+
+echo "Checking connected devices..."
+adb devices
+echo ""
+echo "Keep your phone screen UNLOCKED."
+read -r -p "Press [Enter] to begin cycling through apps..." _
+
+APPS=$(adb shell pm list packages -3 | cut -d: -f2)
+
+for pkg in $APPS; do
+    echo "[*] Processing: $pkg"
+    adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:"$pkg" >/dev/null 2>&1
+    read -r -p "  -> Tap 'Storage & cache -> Clear cache'. Press [Enter] for next app..." _
+    echo ""
+done
+
+echo "=================================================="
+echo "Finished cycling through all third-party apps!"
+echo "=================================================="
+</code></pre>
 </div>
 <div class="u-style-97142804">
 <button aria-label="Download your custom tailored script file" class="legal-btn u-style-8bed9f75" onclick="downloadScript()" type="button">💾 DOWNLOAD YOUR CUSTOM TAILORED SCRIPT</button>
@@ -522,32 +590,81 @@ shell@android:/ $ adb shell am start -a android.settings.APPLICATION_DETAILS_SET
 <div class="audit-box warfare u-style-26a31afe">
 <div aria-hidden="true" class="status-badge">INTEL_RESPONSE</div>
 <h2 class="u-style-82763819" id="faq-heading">Frequently Asked Questions</h2>
-<details class="faq-item u-style-f1ea7a24"><summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Is this tool completely free?</strong></summary><div class="u-style-513a4c8b">Yes. The ADB helper is free and open source. There is no subscription and nothing from CalAudit to install on your phone.</div></details>
-<details class="faq-item u-style-f1ea7a24"><summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Does this script require rooting my phone?</strong></summary><div class="u-style-513a4c8b">No. It uses standard ADB authorization and Android's own App Info screens. It does not require root or modify the system partition.</div></details>
-<details class="faq-item u-style-f1ea7a24"><summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Why use this instead of opening Settings manually?</strong></summary><div class="u-style-513a4c8b"><strong>Navigation is the repetitive part.</strong> The script lists your installed third-party packages and opens each app's App Info screen in sequence. You still tap <code>Storage &amp; cache → Clear cache</code>, but you do not have to hunt through the Apps menu for every package.</div></details>
-<details class="faq-item u-style-f1ea7a24"><summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>What if one app's settings screen does not open?</strong></summary><div class="u-style-513a4c8b">The helper continues through the package list. It is not issuing a privileged bulk cache-clear command, so an unusual or protected package does not need to stall the entire workflow.</div></details>
-<details class="faq-item u-style-bcfe3572"><summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Is there any risk of bricking my device?</strong></summary><div class="u-style-513a4c8b">The generated helper does not use root, flash partitions, unlock the bootloader, or modify the kernel. It uses ADB to open Android Settings pages. Only authorize USB debugging on computers you trust.</div></details>
-<details class="faq-item u-style-f1ea7a24"><summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Will clearing cache delete my personal photos, messages, or logins?</strong></summary><div class="u-style-513a4c8b">Android's <code>Clear cache</code> control targets temporary cache data. Do <strong>not</strong> tap <code>Clear storage</code> or <code>Clear data</code> if you intend to preserve app data, accounts, and settings.</div></details>
-<details class="faq-item u-style-f1ea7a24"><summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>How often should I clear smartphone cache files?</strong></summary><div class="u-style-513a4c8b">Usually only when an app is misbehaving, stale cached content is causing a problem, or storage pressure makes cleanup useful. Cache is intentional temporary data, and clearing it constantly can make apps rebuild files they would otherwise reuse.</div></details>
-<details class="faq-item u-style-bcfe3572"><summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Can photos contain location metadata?</strong></summary><div class="u-style-513a4c8b">Photos may contain EXIF fields such as GPS coordinates, camera information, and timestamps. The <a href="/tools/exif-scrubber/">Photo Metadata &amp; EXIF Remover</a> locally re-encodes supported images to reduce standard embedded metadata exposure.</div></details>
+
+<details class="faq-item u-style-f1ea7a24">
+  <summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Is this tool completely free?</strong></summary>
+  <div class="u-style-513a4c8b">
+    <p>Yes. The ADB helper is 100% free and open source under the GNU AGPLv3. There is no subscription, no telemetry tracking, and nothing from CalAudit installed on your phone.</p>
+  </div>
+</details>
+
+<details class="faq-item u-style-f1ea7a24">
+  <summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Does this script require rooting my Android phone?</strong></summary>
+  <div class="u-style-513a4c8b">
+    <p>No. It uses standard Android Debug Bridge (ADB) developer authorization and Android's native Settings application. It does not require root access, bootloader unlocking, or system partition modification.</p>
+  </div>
+</details>
+
+<details class="faq-item u-style-f1ea7a24">
+  <summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Why use this ADB script instead of navigating Settings manually?</strong></summary>
+  <div class="u-style-513a4c8b">
+    <p><strong>Navigation is the repetitive part.</strong> The script lists your installed third-party packages (<code>adb shell pm list packages -3</code>) and automatically opens each app's native App Info screen in sequence. You tap <code>Storage &amp; cache → Clear cache</code>, eliminating hundreds of manual menu taps.</p>
+  </div>
+</details>
+
+<details class="faq-item u-style-f1ea7a24">
+  <summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Why doesn't the script use a bulk command to wipe all caches at once?</strong></summary>
+  <div class="u-style-513a4c8b">
+    <p>Android does not provide an unprivileged, non-root ADB command to clear only cache in bulk. Commands like <code>adb shell pm clear &lt;package&gt;</code> wipe all user data, accounts, and logins, effectively resetting the app. Automating navigation to the native App Info screen is the only reliable way to clear cache without risking personal app data.</p>
+  </div>
+</details>
+
+<details class="faq-item u-style-bcfe3572">
+  <summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Is there any risk of bricking my device?</strong></summary>
+  <div class="u-style-513a4c8b">
+    <p>None. The script only launches standard Android Settings intents (<code>android.settings.APPLICATION_DETAILS_SETTINGS</code>). It does not flash partitions, modify firmware, or unlock bootloaders. You retain full manual control over every action on your device.</p>
+  </div>
+</details>
+
+<details class="faq-item u-style-f1ea7a24">
+  <summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Will clearing cache delete my personal photos, messages, or logins?</strong></summary>
+  <div class="u-style-513a4c8b">
+    <p>No. Android's <code>Clear cache</code> control only removes temporary operational files like thumbnails, pre-rendered UI fragments, and web assets. Do <strong>not</strong> tap <code>Clear storage</code> or <code>Clear data</code> if you want to preserve your logins, message history, and local settings.</p>
+  </div>
+</details>
+
+<details class="faq-item u-style-f1ea7a24">
+  <summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>What if an app's App Info screen does not open?</strong></summary>
+  <div class="u-style-513a4c8b">
+    <p>The helper simply moves on to the next package in your third-party list. Because it executes standard user-space commands without root privileges, an unusual or system-protected package will not stall or crash the workflow.</p>
+  </div>
+</details>
+
+<details class="faq-item u-style-f1ea7a24">
+  <summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>Why does 'adb shell pm trim-caches' fail with a SecurityException on modern Android?</strong></summary>
+  <div class="u-style-513a4c8b">
+    <p>On modern Android releases (Android 11 through Android 16), Google restricted the <code>CLEAR_APP_CACHE</code> permission so the shell user (UID 2000) can no longer run <code>adb shell pm trim-caches</code> to bulk-clear third-party app caches without root. Cycling through each package via <code>adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS</code> is the working non-root alternative.</p>
+  </div>
+</details>
+
+<details class="faq-item u-style-f1ea7a24">
+  <summary class="u-style-37aebf26"><span aria-hidden="true" class="faq-icon u-style-014f89cb">▶</span> <strong>How often should I clear smartphone cache files?</strong></summary>
+  <div class="u-style-513a4c8b">
+    <p>Only when an app is malfunctioning, stale cached content causes display issues, or storage pressure makes targeted cleanup useful. Cache exists to speed up app loading; clearing it constantly forces apps to re-download assets, temporarily increasing CPU and mobile data usage.</p>
+  </div>
+</details>
 </div>
-</section>
-<!-- FREE ALTERNATIVE COMPARISON BLOCK -->
-<section aria-labelledby="alternative-heading" class="u-style-930c932f">
-<h2 class="u-style-efc2c32b" id="alternative-heading">[ THE COST OF PREMIUM "OPTIMIZER" APPS: CCLEANER, AVG &amp; AVAST CLEANER ]</h2>
-<p class="u-style-048cd5bf">Some cleaner applications request broad permissions, run background services, or sell subscriptions. Check the current permissions and privacy disclosures of any product you consider, and prefer Android's native storage controls when they meet your needs.</p>
-<p class="u-style-170fbda5">The <strong>ADB Cache Builder</strong> generates a helper script that cycles through installed third-party apps and opens each app's native Android settings screen. You still choose whether to use <code>Clear cache</code>. The workflow does not require root access.</p>
 </section>
 
 <section class="related-tools" aria-label="Related Tools">
   <h3>// RELATED DEVICE &amp; PRIVACY UTILITIES</h3>
   <ul>
-    <li><a href="/tools/link-sanitizer/">URL Cleaner &amp; Tracking Parameter Remover</a></li>
-    <li><a href="/tools/exif-scrubber/">Photo Metadata &amp; EXIF Remover</a></li>
+    <li><a href="../link-sanitizer/">URL Cleaner &amp; Tracking Parameter Remover</a></li>
+    <li><a href="../exif-scrubber/">Photo Metadata &amp; EXIF Remover</a></li>
   </ul>
 </section>
 </main>
-<script src="/nav.js"></script>
+<script src="../../nav.js"></script>
 <script>
 function generateScript() {
   const platform = document.getElementById('adb-platform').value;
@@ -575,8 +692,8 @@ function generateScript() {
     code += "for /f \"tokens=2 delims=:\" %%i in ('adb shell pm list packages -3') do (\n";
     code += "    echo [*] Opening App Info: %%i\n";
     code += "    adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:%%i >nul 2>&1\n";
-    code += "    echo     -^> Tap 'Storage ^& cache' then 'Clear cache' on your screen.\n";
-    code += "    timeout /t 3 >nul\n";
+    code += "    echo     -> Tap 'Storage & cache' then 'Clear cache' on your phone.\n";
+    code += "    pause\n";
     code += ")\n\n";
     code += "echo ==================================================\n";
     code += "echo Finished cycling through all third-party apps!\n";
@@ -602,7 +719,7 @@ function generateScript() {
     code += "for pkg in $APPS; do\n";
     code += "    echo \"[*] Processing: $pkg\"\n";
     code += "    adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:\"$pkg\" >/dev/null 2>&1\n";
-    code += "    read -t 3 -p \"  -> Tap 'Storage & cache -> Clear cache'. Next in 3s (or press Enter)...\" || true\n";
+    code += "    read -r -p \"  -> Tap 'Storage & cache -> Clear cache'. Press [Enter] for next app...\" _\n";
     code += "    echo \"\"\n";
     code += "done\n\n";
     code += "echo \"==================================================\"\n";
@@ -637,13 +754,12 @@ function copyToClipboard() {
 generateScript();
 </script>
 <footer class="page-footer" role="contentinfo">
-<div class="footer-inner">
-<p>© 2026 CALAUDIT | Nicolas Hernandez — Open Source Initiative | <a href="/bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
-<p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and scripts on this platform are free, open-source software distributed under the MIT License. You are permitted to modify, distribute, copy, and incorporate these utilities into your own projects without restriction, provided this notice is retained.</p>
-<p aria-label="Tor Onion Mirror Address" class="onion-mirror">ONION_MIRROR: calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion | Hosted on the <a href="/fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | Authenticated via Debian 13 Forensic Rig | "Long Live the Audit"</p>
-</div>
+    <div class="footer-inner">
+        <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+        <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
+    </div>
 </footer>
 </div>
-<script>/* Onion Link Patch */ (function(){if(window.location.hostname.endsWith('.onion')){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&!h.startsWith('http')&&!h.startsWith('mailto:')&&!h.startsWith('tel:')&&!h.startsWith('#')){var p=h.split('/');var l=p[p.length-1];if(l!==''&&!l.includes('.')){a.setAttribute('href',h+'.html')}else if(h.endsWith('/')){a.setAttribute('href',h+'index.html')}}})}})();</script>
 </body>
 </html>

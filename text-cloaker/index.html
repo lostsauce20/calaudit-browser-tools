@@ -4,20 +4,21 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="theme-color" content="#050505"/>
-    <title>Zero-Width Text Generator &amp; Hidden Text Encoder | CalAudit</title>
-    <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-    <link rel="stylesheet" href="/style.css"/>
+    <title>Zero-Width Text Generator, Detector &amp; Decoder (Invisible Unicode) | CalAudit</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../../style.css"/>
     <link rel="canonical" href="https://calaudit.org/tools/text-cloaker/"/>
-    <meta name="description" content="Generate and extract hidden zero-width Unicode text inside visible cover text. Encode UTF-8 payloads locally with invisible characters. Reversible obfuscation, not encryption."/>
+    <meta name="description" content="Encode, detect, and decode invisible zero-width Unicode text (\u200B / \u200C) locally in your browser. Check pasted text for hidden characters or embed reversible watermarks—zero uploads."/>
+    <meta name="keywords" content="zero-width text generator, unicode steganography, hidden text encoder, invisible character decoder, zero-width space encoder, client-side text cloaker"/>
     <meta name="author" content="Nicolas Hernandez"/>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="CalAudit"/>
     <meta property="og:url" content="https://calaudit.org/tools/text-cloaker/"/>
-    <meta property="og:title" content="Zero-Width Text Generator &amp; Hidden Text Encoder | CalAudit"/>
+    <meta property="og:title" content="Zero-Width Text Generator, Detector &amp; Decoder (Invisible Unicode) | CalAudit"/>
     <meta property="og:description" content="Encode hidden UTF-8 payloads with zero-width Unicode characters inside visible text, then extract them later when the characters survive copying."/>
-    <meta property="og:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta property="og:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="CalAudit Official Logo"/>
@@ -26,9 +27,9 @@
     <meta name="twitter:site" content="@CalAudit"/>
     <meta name="twitter:creator" content="@CalAudit"/>
     <meta name="twitter:url" content="https://calaudit.org/tools/text-cloaker/"/>
-    <meta name="twitter:title" content="Zero-Width Text Generator &amp; Hidden Text Encoder | CalAudit"/>
+    <meta name="twitter:title" content="Zero-Width Text Generator, Detector &amp; Decoder (Invisible Unicode) | CalAudit"/>
     <meta name="twitter:description" content="Encode hidden UTF-8 payloads with zero-width Unicode characters inside visible text, then extract them later when the characters survive copying."/>
-    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta name="twitter:image:alt" content="CalAudit Official Logo"/>
     <meta name="geo.region" content="US-CA"/>
     <meta name="geo.placename" content="California"/>
@@ -37,204 +38,214 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://calaudit.org/#nicolas-hernandez",
-      "name": "Nicolas Hernandez",
-      "url": "https://calaudit.org",
-      "jobTitle": "Operator",
-      "image": "https://calaudit.org/calauditlogo.webp"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://calaudit.org/#website",
-      "url": "https://calaudit.org/",
-      "name": "CalAudit",
-      "description": "Browser-based audit, privacy, and utility tools",
-      "publisher": {
-        "@id": "https://calaudit.org/#nicolas-hernandez"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://calaudit.org/tools/text-cloaker/#webpage",
-      "url": "https://calaudit.org/tools/text-cloaker/",
-      "name": "Zero-Width Text Generator & Hidden Text Encoder | CalAudit",
-      "description": "Encode UTF-8 payloads as invisible zero-width Unicode characters inside visible cover text and extract them later when preserved.",
-      "isPartOf": {
-        "@id": "https://calaudit.org/#website"
-      },
-      "about": {
-        "@id": "https://calaudit.org/tools/text-cloaker/#app"
-      },
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://calaudit.org/calauditlogo.webp"
-      },
-      "datePublished": "2026-01-01T00:00:00Z",
-      "dateModified": "2026-08-26",
-      "author": {
-        "@id": "https://calaudit.org/#nicolas-hernandez"
-      },
-      "breadcrumb": {
-        "@id": "https://calaudit.org/tools/text-cloaker/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://calaudit.org/tools/text-cloaker/#breadcrumb",
-      "itemListElement": [
+    "@context": "https://schema.org",
+    "@graph": [
         {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Hub",
-          "item": "https://calaudit.org"
+            "@type": "Person",
+            "@id": "https://calaudit.org/#nicolas-hernandez",
+            "name": "Nicolas Hernandez",
+            "url": "https://calaudit.org",
+            "jobTitle": "Operator",
+            "image": "https://calaudit.org/calauditlogo.webp"
         },
         {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Forensic Vault",
-          "item": "https://calaudit.org/forensic-vault/"
+            "@type": "WebSite",
+            "@id": "https://calaudit.org/#website",
+            "url": "https://calaudit.org/",
+            "name": "CalAudit",
+            "description": "Browser-based audit, privacy, and utility tools",
+            "publisher": {
+                "@id": "https://calaudit.org/#nicolas-hernandez"
+            }
         },
         {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Tool Room",
-          "item": "https://calaudit.org/tools/"
+            "@type": "WebPage",
+            "@id": "https://calaudit.org/tools/text-cloaker/#webpage",
+            "url": "https://calaudit.org/tools/text-cloaker/",
+            "name": "Zero-Width Text Generator & Hidden Text Encoder | CalAudit",
+            "description": "Encode UTF-8 payloads as invisible zero-width Unicode characters inside visible cover text and extract them later when preserved.",
+            "inLanguage": "en-US",
+            "dateModified": "2026-11-18",
+            "isPartOf": {
+                "@id": "https://calaudit.org/#website"
+            },
+            "about": {
+                "@id": "https://calaudit.org/tools/text-cloaker/#app"
+            },
+            "mainEntity": {
+                "@id": "https://calaudit.org/tools/text-cloaker/#app"
+            },
+            "primaryImageOfPage": {
+                "@type": "ImageObject",
+                "url": "https://calaudit.org/calauditlogo.webp"
+            },
+            "author": {
+                "@id": "https://calaudit.org/#nicolas-hernandez"
+            },
+            "breadcrumb": {
+                "@id": "https://calaudit.org/tools/text-cloaker/#breadcrumb"
+            },
+            "hasPart": [
+                {
+                    "@id": "https://calaudit.org/tools/text-cloaker/#howto"
+                },
+                {
+                    "@id": "https://calaudit.org/tools/text-cloaker/#faq"
+                }
+            ]
         },
         {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Zero-Width Text Generator",
-          "item": "https://calaudit.org/tools/text-cloaker/"
+          "@type": "BreadcrumbList",
+          "@id": "https://calaudit.org/tools/text-cloaker/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://calaudit.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://calaudit.org/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Zero-Width Text Generator",
+              "item": "https://calaudit.org/tools/text-cloaker/"
+            }
+          ]
+        },
+        {
+            "@type": "WebApplication",
+            "@id": "https://calaudit.org/tools/text-cloaker/#app",
+            "mainEntityOfPage": {
+                "@id": "https://calaudit.org/tools/text-cloaker/#webpage"
+            },
+            "name": "CalAudit Zero-Width Text Encoder & Decoder",
+            "url": "https://calaudit.org/tools/text-cloaker/",
+            "applicationCategory": "SecurityApplication",
+            "applicationSubCategory": "Unicode Text Steganography & Obfuscation",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires standard JavaScript execution",
+            "isAccessibleForFree": true,
+            "inLanguage": "en-US",
+            "featureList": [
+                "Local zero-width Unicode encoding",
+                "UTF-8 payload support",
+                "Zero-width boundary markers",
+                "Payload extraction and validation",
+                "Round-trip handling for multilingual text and emoji"
+            ],
+            "description": "A free browser utility that encodes hidden UTF-8 payloads as zero-width Unicode characters inside visible cover text and decodes compatible payloads locally.",
+            "offers": {
+                "@type": "Offer",
+                "price": "0.00",
+                "priceCurrency": "USD"
+            },
+            "author": {
+                "@id": "https://calaudit.org/#nicolas-hernandez"
+            },
+            "provider": {
+                "@id": "https://calaudit.org/#nicolas-hernandez"
+            }
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://calaudit.org/tools/text-cloaker/#howto",
+            "mainEntityOfPage": {
+                "@id": "https://calaudit.org/tools/text-cloaker/#webpage"
+            },
+            "name": "How to Hide Text with Zero-Width Unicode Characters",
+            "description": "Embed a reversible hidden payload inside visible cover text with zero-width Unicode characters, then test and extract it when preserved.",
+            "totalTime": "PT1M",
+            "tool": [
+                {
+                    "@type": "HowToTool",
+                    "name": "CalAudit Zero-Width Text Generator & Extractor"
+                }
+            ],
+            "step": [
+                {
+                    "@type": "HowToStep",
+                    "position": 1,
+                    "name": "Paste your cover text",
+                    "text": "Paste or type the visible prose that everyone will see normally."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 2,
+                    "name": "Enter a secret payload",
+                    "text": "Type the hidden identifier, tracker string, or watermark signature you want embedded."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 3,
+                    "name": "Inject the invisible payload",
+                    "text": "The tool converts your payload into invisible zero-width Unicode characters and tucks it inside the cover text."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 4,
+                    "name": "Copy and distribute",
+                    "text": "Copy the generated output and test it at the destination. Some editors and platforms remove or normalize zero-width characters."
+                }
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://calaudit.org/tools/text-cloaker/#faq",
+            "mainEntityOfPage": {
+                "@id": "https://calaudit.org/tools/text-cloaker/#webpage"
+            },
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "What is zero-width Unicode text and how does it hide data?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>Zero-width text uses special Unicode characters (like the Zero-Width Space and Zero-Width Non-Joiner) that naturally occupy no visible horizontal space on a screen. This tool converts your UTF-8 text payload into binary, maps those bits to these invisible characters, and seamlessly embeds them inside standard visible cover text.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How do I hide a secret payload inside normal text using zero-width characters?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>Enter your visible cover text and the secret payload you want to encode, then generate the output. The hidden payload is programmatically inserted as zero-width Unicode characters directly into the string, allowing it to be extracted later assuming those specific characters are preserved during transit.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How do I extract or decode a zero-width hidden text payload?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>Paste the text produced by this tool into the extractor module. If the expected boundary markers and zero-width payload survived the copy-and-paste process, your browser will read the binary map and decode the hidden UTF-8 text locally.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Will invisible zero-width Unicode characters survive copy and paste?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>Sometimes. While standard clipboards handle them fine, many messaging apps, text editors, and content-management systems apply string normalization and sanitization protocols that strip or alter zero-width characters to prevent formatting exploits. Always test the exact destination path before relying on the payload.</p>"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Is zero-width hidden text the same as AES encryption or steganography?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "<p>No. This encoding is simply reversible obfuscation, not cryptographic encryption. Anyone who knows the encoding scheme can inspect, read, or remove the hidden characters. Do not use zero-width cloaking to protect highly sensitive secrets or replace actual encryption.</p>"
+                    }
+                }
+            ]
         }
-      ]
-    },
-    {
-      "@type": "WebApplication",
-      "@id": "https://calaudit.org/tools/text-cloaker/#app",
-      "mainEntityOfPage": {
-        "@id": "https://calaudit.org/tools/text-cloaker/#webpage"
-      },
-      "name": "CalAudit Zero-Width Text Encoder & Decoder",
-      "url": "https://calaudit.org/tools/text-cloaker/",
-      "applicationCategory": "BrowserApplication",
-      "operatingSystem": "Any",
-      "browserRequirements": "Requires standard JavaScript execution",
-      "isAccessibleForFree": true,
-      "featureList": [
-        "Local zero-width Unicode encoding",
-        "UTF-8 payload support",
-        "Zero-width boundary markers",
-        "Payload extraction and validation",
-        "Round-trip handling for multilingual text and emoji"
-      ],
-      "description": "A free browser utility that encodes hidden UTF-8 payloads as zero-width Unicode characters inside visible cover text and decodes compatible payloads locally.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0.00",
-        "priceCurrency": "USD"
-      },
-      "author": {
-        "@id": "https://calaudit.org/#nicolas-hernandez"
-      }
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://calaudit.org/tools/text-cloaker/#howto",
-      "mainEntityOfPage": {
-        "@id": "https://calaudit.org/tools/text-cloaker/#webpage"
-      },
-      "name": "How to Hide Text with Zero-Width Unicode Characters",
-      "description": "Embed a reversible hidden payload inside visible cover text with zero-width Unicode characters, then test and extract it when preserved.",
-      "totalTime": "PT1M",
-      "tool": [
-        {
-          "@type": "HowToTool",
-          "name": "CalAudit Zero-Width Text Generator & Extractor"
-        }
-      ],
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Paste your cover text",
-          "text": "Paste or type the visible prose that everyone will see normally."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Enter a secret payload",
-          "text": "Type the hidden identifier, tracker string, or watermark signature you want embedded."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Inject the invisible payload",
-          "text": "The tool converts your payload into invisible zero-width Unicode characters and tucks it inside the cover text."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Copy and distribute",
-          "text": "Copy the generated output and test it at the destination. Some editors and platforms remove or normalize zero-width characters."
-        }
-      ]
-    },
-    {
-      "@type": "WebPageElement",
-      "@id": "https://calaudit.org/tools/text-cloaker/#faq",
-      "mainEntityOfPage": {
-        "@id": "https://calaudit.org/tools/text-cloaker/#webpage"
-      },
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is zero-width text?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Zero-width text uses Unicode characters that normally occupy no visible horizontal space. This tool maps a UTF-8 payload into zero-width characters and embeds it inside visible cover text."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I hide text inside normal text with zero-width characters?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Enter visible cover text and the payload you want to encode, then generate the output. The hidden payload is inserted as zero-width Unicode characters and can be extracted later if those characters are preserved."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I extract or decode zero-width hidden text?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Paste text produced by this tool into the extractor. If the expected boundary markers and zero-width payload survived, the browser decodes the hidden UTF-8 text locally."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Will invisible zero-width text survive copy and paste?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sometimes. Messaging apps, editors, content-management systems, normalization, and sanitization may strip or alter zero-width characters, so test the exact destination before relying on the payload."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is zero-width hidden text encryption?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. The encoding is reversible obfuscation, not encryption. Anyone who knows the encoding scheme can inspect or remove the hidden characters, so do not use it to protect a secret."
-          }
-        }
-      ]
-    }
-  ]
+    ]
 }
-</script>
+    </script>
 
     <style>
         /* A11y Focus Styles */
@@ -354,16 +365,24 @@
             display: none;
         }
     </style>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
 <div class="vault-container">
     <main role="main" id="main-content">
-        <div class="back-btn-container">
-            <a href="/tools/" class="back-btn" aria-label="Return to previous page, the Utility Hub">← Return to Utility Hub</a>
-        </div>
+        <nav aria-label="Breadcrumb" class="breadcrumbs">
+    <ol>
+        <li><a href="../../">CalAudit</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../">Forensic Tool Room</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li aria-current="page" class="bc-current">Zero-Width Text Generator</li>
+    </ol>
+</nav>
 
         <div class="manifesto-container">
             <div class="page-label" aria-hidden="true">// SERVICE NODE: ZERO_WIDTH_TEXT_CLOAKER</div>
@@ -398,9 +417,10 @@
                         <textarea id="encode-secret" placeholder="e.g., Leaked by User_A / Copyright Signature..."></textarea>
                     </div>
 
-                    <div class="cloak-field">
+                   <div class="cloak-field">
                         <label for="encode-output">3. Generated Output (Contains Hidden Data)</label>
-                        <textarea id="encode-output" readonly placeholder="Output payload containing invisible watermarks will generate here..." onclick="this.select()"></textarea>
+                        <textarea id="encode-output" readonly placeholder="Output payload containing invisible watermarks will generate here..."></textarea>
+                        <button type="button" class="legal-btn" style="margin-top: 8px; font-size: 0.75rem; padding: 6px;" onclick="copyCloakedOutput()">📋 Copy Cloaked Text</button>
                     </div>
 
                     <button type="button" class="legal-btn cloak-btn encode-btn" onclick="encodeText()">Inject Invisible Payload</button>
@@ -421,7 +441,10 @@
                         <textarea class="u-style-4aa7a0c5" id="decode-output" readonly placeholder="Any hidden identifiers discovered within the string will be rendered here..."></textarea>
                     </div>
 
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
                     <button type="button" class="legal-btn cloak-btn decode-btn" onclick="decodeText()">Extract Hidden Matrix</button>
+                    <button type="button" class="legal-btn" style="background: #1a1a1a; border: 1px solid var(--border); font-size: 0.85rem;" onclick="stripZeroWidthText()">🧹 Strip Invisible Chars &amp; Copy Clean</button>
+                </div>
                     <div id="decode-status" class="audit-box blue mt-15" role="status" aria-live="polite">Ready to inspect data stream.</div>
                 </div>
             </div>
@@ -441,7 +464,12 @@
 
             <h3 class="u-style-f5ae840f">Will zero-width hidden text survive copy and paste?</h3>
             <p>
-                The application code performs encoding and decoding locally and does not submit entered text to a CalAudit endpoint. The payload is not confidential: anyone who knows the encoding scheme can extract it, and device or browser risks still apply.
+                Yes. Standard clipboard copy-and-paste operations (Ctrl+C / Ctrl+V) across modern operating systems, web browsers, and rich-text editors preserve invisible Unicode code points by default. However, sanitizing tools, code formatters, database cleaners, or command-line pipelines may strip non-printable characters or normalize Unicode code points.
+            </p>
+
+            <h3 class="u-style-f5ae840f">Is my text uploaded or stored on a server?</h3>
+            <p>
+                No. The application performs all encoding, decoding, detection, and sanitization locally in your web browser via client-side JavaScript. Zero bytes are submitted to CalAudit or external endpoints. Because anyone with a zero-width decoder can extract the payload, do not use invisible Unicode as encryption for confidential secrets.
             </p>
         </section>
 
@@ -462,32 +490,71 @@
             <div class="section-label" aria-hidden="true">FORENSIC FAQ</div>
             <h2 id="section-faq" class="section-title">Common Questions</h2>
 
-                        <details id="faq-1" class="faq-item u-style-5d1b2562"><summary class="u-style-4caf3fe2"><span class="faq-icon" aria-hidden="true">▶</span> <strong>What is zero-width text?</strong></summary><div class="u-style-53b9271d">Zero-width text uses Unicode characters that normally occupy no visible horizontal space. This tool maps a UTF-8 payload into zero-width characters and embeds it inside visible cover text.</div></details>
-            <details id="faq-2" class="faq-item u-style-5d1b2562"><summary class="u-style-4caf3fe2"><span class="faq-icon" aria-hidden="true">▶</span> <strong>How do I hide text inside normal text with zero-width characters?</strong></summary><div class="u-style-53b9271d">Enter visible cover text and the payload you want to encode, then generate the output. The hidden payload is inserted as zero-width Unicode characters and can be extracted later if those characters are preserved.</div></details>
-            <details id="faq-3" class="faq-item u-style-5d1b2562"><summary class="u-style-4caf3fe2"><span class="faq-icon" aria-hidden="true">▶</span> <strong>Can I extract or decode zero-width hidden text?</strong></summary><div class="u-style-53b9271d">Yes. Paste text produced by this tool into the extractor. If the expected boundary markers and zero-width payload survived, the browser decodes the hidden UTF-8 text locally.</div></details>
-            <details id="faq-4" class="faq-item u-style-5d1b2562"><summary class="u-style-4caf3fe2"><span class="faq-icon" aria-hidden="true">▶</span> <strong>Will invisible zero-width text survive copy and paste?</strong></summary><div class="u-style-53b9271d">Sometimes. Messaging apps, editors, content-management systems, normalization, and sanitization may strip or alter zero-width characters, so test the exact destination before relying on the payload.</div></details>
-            <details id="faq-5" class="faq-item u-style-db016c1c"><summary class="u-style-4caf3fe2"><span class="faq-icon" aria-hidden="true">▶</span> <strong>Is zero-width hidden text encryption?</strong></summary><div class="u-style-53b9271d">No. The encoding is reversible obfuscation, not encryption. Anyone who knows the encoding scheme can inspect or remove the hidden characters, so do not use it to protect a secret.</div></details>
+            <details id="faq-1" class="faq-item u-style-5d1b2562" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <summary class="u-style-4caf3fe2" style="cursor: pointer; outline: none; list-style: none;">
+                    <span class="faq-icon u-style-6ccacde8" aria-hidden="true">▶</span> <strong>What is zero-width Unicode text and how does it hide data?</strong>
+                </summary>
+                <div class="u-style-53b9271d mt-10">
+                    <p>Zero-width text uses special Unicode characters (like the Zero-Width Space and Zero-Width Non-Joiner) that naturally occupy no visible horizontal space on a screen. This tool converts your UTF-8 text payload into binary, maps those bits to these invisible characters, and seamlessly embeds them inside standard visible cover text.</p>
+                </div>
+            </details>
+
+            <details id="faq-2" class="faq-item u-style-5d1b2562" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <summary class="u-style-4caf3fe2" style="cursor: pointer; outline: none; list-style: none;">
+                    <span class="faq-icon u-style-6ccacde8" aria-hidden="true">▶</span> <strong>How do I hide a secret payload inside normal text using zero-width characters?</strong>
+                </summary>
+                <div class="u-style-53b9271d mt-10">
+                    <p>Enter your visible cover text and the secret payload you want to encode, then generate the output. The hidden payload is programmatically inserted as zero-width Unicode characters directly into the string, allowing it to be extracted later assuming those specific characters are preserved during transit.</p>
+                </div>
+            </details>
+
+            <details id="faq-3" class="faq-item u-style-5d1b2562" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <summary class="u-style-4caf3fe2" style="cursor: pointer; outline: none; list-style: none;">
+                    <span class="faq-icon u-style-6ccacde8" aria-hidden="true">▶</span> <strong>How do I extract or decode a zero-width hidden text payload?</strong>
+                </summary>
+                <div class="u-style-53b9271d mt-10">
+                    <p>Paste the text produced by this tool into the extractor module. If the expected boundary markers and zero-width payload survived the copy-and-paste process, your browser will read the binary map and decode the hidden UTF-8 text locally.</p>
+                </div>
+            </details>
+
+            <details id="faq-4" class="faq-item u-style-5d1b2562" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <summary class="u-style-4caf3fe2" style="cursor: pointer; outline: none; list-style: none;">
+                    <span class="faq-icon u-style-6ccacde8" aria-hidden="true">▶</span> <strong>Will invisible zero-width Unicode characters survive copy and paste?</strong>
+                </summary>
+                <div class="u-style-53b9271d mt-10">
+                    <p>Sometimes. While standard clipboards handle them fine, many messaging apps, text editors, and content-management systems apply string normalization and sanitization protocols that strip or alter zero-width characters to prevent formatting exploits. Always test the exact destination path before relying on the payload.</p>
+                </div>
+            </details>
+
+            <details id="faq-5" class="faq-item u-style-db016c1c" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <summary class="u-style-4caf3fe2" style="cursor: pointer; outline: none; list-style: none;">
+                    <span class="faq-icon u-style-6ccacde8" aria-hidden="true">▶</span> <strong>Is zero-width hidden text the same as AES encryption or steganography?</strong>
+                </summary>
+                <div class="u-style-53b9271d mt-10">
+                    <p>No. This encoding is simply reversible obfuscation, not cryptographic encryption. Anyone who knows the encoding scheme can inspect, read, or remove the hidden characters. Do not use zero-width cloaking to protect highly sensitive secrets or replace actual encryption.</p>
+                </div>
+            </details>
         </section>
 
         <section class="related-tools" aria-label="Related Tools">
             <h3>// RELATED WATERMARK & SECURITY UTILITIES</h3>
             <ul>
-                <li><a href="/tools/text-encryptor/">AES-256 Text Encryptor &amp; Decryptor</a></li>
-                <li><a href="/tools/token-forge/">Secure Token &amp; Random String Generator</a></li>
-                <li><a href="/tools/link-sanitizer/">URL Cleaner &amp; Tracking Parameter Remover</a></li>
+                <li><a href="../text-encryptor/">AES-256 Text Encryptor &amp; Decryptor</a></li>
+                <li><a href="../token-forge/">Secure Token &amp; Random String Generator</a></li>
+                <li><a href="../link-sanitizer/">URL Cleaner &amp; Tracking Parameter Remover</a></li>
             </ul>
         </section>
         </main>
 
     <footer class="page-footer" role="contentinfo">
-        <div class="footer-inner">
-            <p>© 2026 CALAUDIT | Nicolas Hernandez — Open Source Initiative | <a href="/bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
-            <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and scripts on this platform are free, open-source software distributed under the MIT License. You are permitted to modify, distribute, copy, and incorporate these utilities into your own projects without restriction, provided this notice is retained.</p>
-            <p class="onion-mirror">ONION_MIRROR: calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion | Hosted on the <a href="/fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | Authenticated via Debian 13 Forensic Rig | "Long Live the Audit"</p>
-        </div>
-    </footer>
+    <div class="footer-inner">
+        <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+        <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
+    </div>
+</footer>
 
-    <script src="/nav.js"></script>
+    <script src="../../nav.js"></script>
 
     <script>
         // Zero-Width Character Map
@@ -571,6 +638,41 @@
             }
         }
 
+        
+        function stripZeroWidthText() {
+            const inputEl = document.getElementById('decode-input');
+            const status = document.getElementById('decode-status');
+            const val = inputEl.value;
+
+            if (!val) {
+                status.className = "audit-box red";
+                status.innerText = "ERROR: Target string field is blank.";
+                return;
+            }
+
+            const cleaned = val.replace(/[\u200B-\u200D\uFEFF\u2060\u180E]/g, '');
+            const removedCount = val.length - cleaned.length;
+            inputEl.value = cleaned;
+
+            if (removedCount > 0) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(cleaned).then(() => {
+                        status.className = "audit-box green";
+                        status.innerText = `SUCCESS: Stripped ${removedCount} invisible character(s) and copied clean text to clipboard.`;
+                    }).catch(() => {
+                        status.className = "audit-box green";
+                        status.innerText = `SUCCESS: Stripped ${removedCount} invisible character(s).`;
+                    });
+                } else {
+                    status.className = "audit-box green";
+                    status.innerText = `SUCCESS: Stripped ${removedCount} invisible character(s).`;
+                }
+            } else {
+                status.className = "audit-box blue";
+                status.innerText = "SCAN COMPLETE: No invisible zero-width characters detected in text.";
+            }
+        }
+
         function decodeText() {
             const input = document.getElementById('decode-input').value;
             const output = document.getElementById('decode-output');
@@ -615,9 +717,27 @@
                 output.value = '';
             }
         }
+
+        function copyCloakedOutput() {
+             const outputField = document.getElementById('encode-output');
+             const status = document.getElementById('encode-status');
+
+             if (!outputField.value) {
+                 status.className = "audit-box red";
+                 status.innerText = "ERROR: No cloaked output exists to copy yet.";
+                 return;
+             }
+
+             navigator.clipboard.writeText(outputField.value).then(() => {
+                 status.className = "audit-box green";
+                 status.innerText = "✓ Cloaked text successfully copied to clipboard!";
+             }).catch(() => {
+                 status.className = "audit-box red";
+                 status.innerText = "ERROR: Clipboard access blocked.";
+             });
+        }
     </script>
 
-    <script>/* Onion Link Patch */ (function(){if(window.location.hostname.endsWith('.onion')){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&!h.startsWith('http')&&!h.startsWith('mailto:')&&!h.startsWith('tel:')&&!h.startsWith('#')){var p=h.split('/');var l=p[p.length-1];if(l!==''&&!l.includes('.')){a.setAttribute('href',h+'.html')}else if(h.endsWith('/')){a.setAttribute('href',h+'index.html')}}})}})();</script>
 
 </div>
 </body>

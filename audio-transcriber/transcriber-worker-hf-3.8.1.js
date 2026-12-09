@@ -65,9 +65,27 @@ self.addEventListener('message', async (event) => {
                 sampling_rate: sampleRate,
                 chunk_length_s: 30,
                 stride_length_s: 5,
-                max_new_tokens: 440
+                max_new_tokens: 440,
+                return_timestamps: true
             });
-            self.postMessage({ type: 'TRANSCRIPT_DONE', payload: result.text });
+
+            let finalTranscript = result.text;
+            if (result.chunks && result.chunks.length > 0) {
+                const formattedChunks = result.chunks.map(c => {
+                    const formatSec = (s) => {
+                        if (s === null || s === undefined) return '00:00';
+                        const mins = Math.floor(s / 60);
+                        const secs = Math.floor(s % 60);
+                        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                    };
+                    const start = Array.isArray(c.timestamp) ? formatSec(c.timestamp[0]) : '00:00';
+                    const end = Array.isArray(c.timestamp) ? formatSec(c.timestamp[1]) : '00:00';
+                    return `[${start} -> ${end}] ${c.text.trim()}`;
+                });
+                finalTranscript = formattedChunks.join('\n');
+            }
+
+            self.postMessage({ type: 'TRANSCRIPT_DONE', payload: finalTranscript });
         } catch (err) {
             self.postMessage({
                 type: 'ERROR',

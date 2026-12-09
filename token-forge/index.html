@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="theme-color" content="#050505"/>
     <title>Free Secure Token &amp; Random String Generator | CalAudit</title>
-    <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-    <link rel="stylesheet" href="/style.css"/>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../../style.css"/>
     <link rel="canonical" href="https://calaudit.org/tools/token-forge/"/>
-    <meta name="description" content="Free secure token and random string generator using crypto.getRandomValues(). Create 8–128 character strings with letters, numbers and symbols and view estimated entropy."/>
+    <meta name="description" content="Generate cryptographically secure tokens, passwords, hex keys, Base64URL secrets, and UUID v4 locally in your browser. Powered by crypto.getRandomValues() with rejection sampling (zero modulo bias) and bit-entropy calculations.">
     <meta name="author" content="Nicolas Hernandez"/>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="CalAudit"/>
     <meta property="og:url" content="https://calaudit.org/tools/token-forge/"/>
     <meta property="og:title" content="Free Secure Token &amp; Random String Generator | CalAudit"/>
-    <meta property="og:description" content="Generate secure random token and password-style strings in your browser with crypto.getRandomValues(), custom character sets, and an entropy estimate."/>
-    <meta property="og:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta property="og:description" content="Generate cryptographically secure tokens, passwords, hex keys, Base64URL secrets, and UUID v4 locally in your browser. Powered by crypto.getRandomValues() with rejection sampling (zero modulo bias) and bit-entropy calculations.">
+    <meta property="og:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="CalAudit Official Logo"/>
@@ -27,8 +27,8 @@
     <meta name="twitter:creator" content="@CalAudit"/>
     <meta name="twitter:url" content="https://calaudit.org/tools/token-forge/"/>
     <meta name="twitter:title" content="Free Secure Token &amp; Random String Generator | CalAudit"/>
-    <meta name="twitter:description" content="Generate secure random token and password-style strings in your browser with crypto.getRandomValues(), custom character sets, and an entropy estimate."/>
-    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta name="twitter:description" content="Generate cryptographically secure tokens, passwords, hex keys, Base64URL secrets, and UUID v4 locally in your browser. Powered by crypto.getRandomValues() with rejection sampling (zero modulo bias) and bit-entropy calculations.">
+    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta name="twitter:image:alt" content="CalAudit Official Logo"/>
     <meta name="geo.region" content="US-CA"/>
     <meta name="geo.placename" content="California"/>
@@ -140,6 +140,34 @@
             color: #000;
             box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
         }
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .preset-btn {
+            background: #111;
+            border: 1px solid #333;
+            color: #bbb;
+            font-family: var(--mono, monospace);
+            font-size: 11px;
+            padding: 7px 12px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+        .preset-btn:hover {
+            border-color: var(--green, #00ff00);
+            color: var(--green, #00ff00);
+            background: rgba(0, 255, 0, 0.05);
+        }
+        .preset-btn.active {
+            border-color: var(--green, #00ff00);
+            background: rgba(0, 255, 0, 0.12);
+            color: var(--green, #00ff00);
+        }
         .strength-indicator {
             font-family: var(--mono, monospace);
             font-size: 11px;
@@ -156,47 +184,31 @@
         list-style: none; /* Modern browser standard fallback */
         }
     </style>
-  <script type="application/ld+json">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://calaudit.org/#organization",
-      "name": "CalAudit",
-      "url": "https://calaudit.org/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://calaudit.org/calauditlogo.webp",
-        "caption": "CalAudit Official Logo"
-      }
-    },
     {
       "@type": "WebSite",
       "@id": "https://calaudit.org/#website",
       "url": "https://calaudit.org/",
       "name": "CalAudit",
       "publisher": {
-        "@id": "https://calaudit.org/#organization"
+        "@id": "https://calaudit.org/#nicolas-hernandez"
       }
     },
     {
       "@type": "Person",
       "@id": "https://calaudit.org/#nicolas-hernandez",
       "name": "Nicolas Hernandez",
-      "jobTitle": "Lead Forensic Auditor",
-      "url": "https://calaudit.org/",
-      "worksFor": {
-        "@id": "https://calaudit.org/#organization"
-      }
+      "url": "https://calaudit.org/"
     },
     {
       "@type": "WebPage",
       "@id": "https://calaudit.org/tools/token-forge/#webpage",
       "url": "https://calaudit.org/tools/token-forge/",
       "name": "Free Secure Token & Random String Generator | CalAudit",
-      "description": "Generate 8–128 character random token and password-style strings from selected character sets with crypto.getRandomValues() and rejection sampling.",
-      "dateModified": "2026-08-26",
+      "description": "Generate cryptographically secure tokens, passwords, hex keys, Base64URL secrets, and UUID v4 locally in your browser with crypto.getRandomValues() rejection sampling and bit entropy calculation.",
       "isPartOf": {
         "@id": "https://calaudit.org/#website"
       },
@@ -218,26 +230,20 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "item": {
-            "@id": "https://calaudit.org/",
-            "name": "Hub"
-          }
+          "name": "Home",
+          "item": "https://calaudit.org/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "item": {
-            "@id": "https://calaudit.org/tools/",
-            "name": "Tool Room"
-          }
+          "name": "Tools",
+          "item": "https://calaudit.org/tools/"
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "item": {
-            "@id": "https://calaudit.org/tools/token-forge/",
-            "name": "Secure Token Generator"
-          }
+          "name": "Secure Token Generator",
+          "item": "https://calaudit.org/tools/token-forge/"
         }
       ]
     },
@@ -246,11 +252,10 @@
       "@id": "https://calaudit.org/tools/token-forge/#app",
       "name": "CalAudit Secure Token & Random String Generator",
       "url": "https://calaudit.org/tools/token-forge/",
-      "dateModified": "2026-08-26",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "All",
       "isAccessibleForFree": true,
-      "description": "A free browser utility for generating cryptographically random strings from selected character sets with crypto.getRandomValues(), rejection sampling, and an estimated entropy display.",
+      "description": "A free browser utility for generating cryptographically secure random strings from selected character sets with crypto.getRandomValues(), rejection sampling, and an estimated entropy display.",
       "offers": {
         "@type": "Offer",
         "price": "0.00",
@@ -260,61 +265,15 @@
         "@id": "https://calaudit.org/#nicolas-hernandez"
       },
       "provider": {
-        "@id": "https://calaudit.org/#organization"
+        "@id": "https://calaudit.org/#nicolas-hernandez"
       },
       "featureList": [
         "Cryptographically secure random strings from crypto.getRandomValues()",
-        "8–128 character output length",
+        "8\u2013128 character output length",
         "Selectable uppercase, lowercase, number, and symbol pools",
         "Rejection sampling to avoid modulo bias",
         "Estimated entropy display",
         "No generated-value upload to a CalAudit endpoint"
-      ]
-    },
-    {
-      "@type": "WebPageElement",
-      "@id": "https://calaudit.org/tools/token-forge/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How do I generate a secure random token?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Choose a length from 8 to 128 characters, select one or more character sets, and click the generate button. The tool uses crypto.getRandomValues() with rejection sampling to select characters locally."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I use this as a random password generator?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, it can generate password-style random strings from uppercase letters, lowercase letters, numbers, and symbols. Check the password rules of the service where you plan to use the result."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can this generate an API token or secret key?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It can generate a random secret value for systems that allow user-created tokens, but it does not create or register an API credential with any provider. Follow the target system's required format and length."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How secure is crypto.getRandomValues()?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "crypto.getRandomValues() is the browser's cryptographically secure random-number API. This tool also uses rejection sampling to avoid modulo bias when mapping random values into the selected character pool."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are generated tokens saved or uploaded?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The page does not submit generated values to a CalAudit endpoint or store them in localStorage or cookies. Clipboard history, browser extensions, screenshots, or a compromised device can still expose a copied secret."
-          }
-        }
       ]
     },
     {
@@ -352,10 +311,56 @@
           "text": "Review the estimated entropy and copy the generated string only if it fits the requirements of the system where you will use it."
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calaudit.org/tools/token-forge/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I generate a secure random token?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>Choose an output length from 8 to 128 characters, select one or more character pools (uppercase, lowercase, numbers, or symbols), and click the generate button. The tool executes <code>crypto.getRandomValues()</code> with rejection sampling to securely select characters locally on your machine.</p>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this as a random password generator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>Yes. The script can generate highly entropic password-style strings utilizing uppercase letters, lowercase letters, numbers, and symbols. Always check the specific password complexity rules of the service where you plan to use the generated output.</p>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can this generate an API token or secret key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>It can generate a random secret value for systems that allow user-created tokens, but it does not create or register an active API credential with any provider. You must follow the target system's required string format and length specifications.</p>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How secure is crypto.getRandomValues()?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p><code>crypto.getRandomValues()</code> is the W3C standard Web Crypto API designed to generate cryptographically secure pseudo-random numbers (CSPRNG). To guarantee uniform distribution, this tool actively uses rejection sampling to avoid modulo bias when mapping those random values into your selected character pool.</p>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are generated tokens saved or uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>No. The page does not submit generated values to a CalAudit endpoint, nor does it store them in browser <code>localStorage</code> or cookies. However, clipboard history logs, rogue browser extensions, screenshots, or a compromised endpoint device can still expose a copied secret.</p>"
+          }
+        }
+      ]
     }
   ]
 }
-  </script>
+</script>
 </head>
 <body>
 
@@ -363,9 +368,17 @@
 
 <div class="vault-container">
     <main id="main-content">
-        <nav aria-label="Breadcrumb" class="back-btn-container">
-            <a href="/tools/" class="back-btn">← Return to Utility Hub</a>
-        </nav>
+        <nav aria-label="Breadcrumb" class="breadcrumbs">
+    <ol>
+        <li><a href="../../">CalAudit</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../">Forensic Tool Room</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li aria-current="page" class="bc-current">Secure Token Generator</li>
+    </ol>
+</nav>
 
         <section class="manifesto-container">
             <div class="page-label">// SECURITY NODE: TOKEN_FORGE</div>
@@ -379,10 +392,20 @@
             <div class="control-group">
                 <span class="control-label">Secure Random Token Output</span>
                 <div class="output-box">
-                    <span id="token-display">Click Forge to Initialize...</span>
+                    <span id="token-display">Generating...</span>
                     <button class="copy-trigger" id="copy-btn" type="button">Copy</button>
                 </div>
                 <span class="strength-indicator" id="entropy-estimate">Entropy calculation: 0 bits</span>
+            </div>
+
+            <div class="control-group">
+                <span class="control-label">Quick Format Presets</span>
+                <div class="preset-row" role="group" aria-label="Developer Secret Presets">
+                    <button type="button" class="preset-btn" id="preset-pw">32-Char Password</button>
+                    <button type="button" class="preset-btn" id="preset-hex">256-Bit Hex</button>
+                    <button type="button" class="preset-btn" id="preset-b64">Base64URL Secret</button>
+                    <button type="button" class="preset-btn" id="preset-uuid">UUID v4</button>
+                </div>
             </div>
 
             <div class="control-group">
@@ -400,6 +423,7 @@
                     <label class="check-item"><input type="checkbox" id="pool-lower" checked> abc (Lowercase)</label>
                     <label class="check-item"><input type="checkbox" id="pool-nums" checked> 123 (Numbers)</label>
                     <label class="check-item"><input type="checkbox" id="pool-syms" checked> !@# (Special Characters)</label>
+                    <label class="check-item"><input type="checkbox" id="pool-no-ambiguous"> Exclude Lookalikes (0, O, 1, l, I)</label>
                 </div>
             </div>
 
@@ -425,33 +449,62 @@
                 [ SYSTEM_FAQ: ANTI_HARVESTING_CRYPTO_PRINCIPLES ]
             </h2>
 
-                        <details class="faq-item"><summary><span class="faq-icon" aria-hidden="true">▶</span> How do I generate a secure random token?</summary><div class="faq-answer">Choose a length from 8 to 128 characters, select one or more character sets, and click the generate button. The tool uses <code>crypto.getRandomValues()</code> with rejection sampling to select characters locally.</div></details>
-            <details class="faq-item"><summary><span class="faq-icon" aria-hidden="true">▶</span> Can I use this as a random password generator?</summary><div class="faq-answer">Yes, it can generate password-style random strings from uppercase letters, lowercase letters, numbers, and symbols. Check the password rules of the service where you plan to use the result.</div></details>
-            <details class="faq-item"><summary><span class="faq-icon" aria-hidden="true">▶</span> Can this generate an API token or secret key?</summary><div class="faq-answer">It can generate a random secret value for systems that allow user-created tokens, but it does not create or register an API credential with any provider. Follow the target system's required format and length.</div></details>
-            <details class="faq-item"><summary><span class="faq-icon" aria-hidden="true">▶</span> How secure is <code>crypto.getRandomValues()</code>?</summary><div class="faq-answer"><code>crypto.getRandomValues()</code> is the browser's cryptographically secure random-number API. This tool also uses rejection sampling to avoid modulo bias when mapping random values into the selected character pool.</div></details>
-            <details class="faq-item"><summary><span class="faq-icon" aria-hidden="true">▶</span> Are generated tokens saved or uploaded?</summary><div class="faq-answer">The page does not submit generated values to a CalAudit endpoint or store them in localStorage or cookies. Clipboard history, browser extensions, screenshots, or a compromised device can still expose a copied secret.</div></details>
+            <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> How do I generate a secure random token?</summary>
+                <div class="faq-answer mt-10">
+                    <p>Choose an output length from 8 to 128 characters, select one or more character pools (uppercase, lowercase, numbers, or symbols), and click the generate button. The tool executes <code>crypto.getRandomValues()</code> with rejection sampling to securely select characters locally on your machine.</p>
+                </div>
+            </details>
+
+            <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> Can I use this as a random password generator?</summary>
+                <div class="faq-answer mt-10">
+                    <p>Yes. The script can generate highly entropic password-style strings utilizing uppercase letters, lowercase letters, numbers, and symbols. Always check the specific password complexity rules of the service where you plan to use the generated output.</p>
+                </div>
+            </details>
+
+            <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> Can this generate an API token or secret key?</summary>
+                <div class="faq-answer mt-10">
+                    <p>It can generate a random secret value for systems that allow user-created tokens, but it does not create or register an active API credential with any provider. You must follow the target system's required string format and length specifications.</p>
+                </div>
+            </details>
+
+            <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> How secure is <code>crypto.getRandomValues()</code>?</summary>
+                <div class="faq-answer mt-10">
+                    <p><code>crypto.getRandomValues()</code> is the W3C standard Web Crypto API designed to generate cryptographically secure pseudo-random numbers (CSPRNG). To guarantee uniform distribution, this tool actively uses rejection sampling to avoid modulo bias when mapping those random values into your selected character pool.</p>
+                </div>
+            </details>
+
+            <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> Are generated tokens saved or uploaded?</summary>
+                <div class="faq-answer mt-10">
+                    <p>No. The page does not submit generated values to a CalAudit endpoint, nor does it store them in browser <code>localStorage</code> or cookies. However, clipboard history logs, rogue browser extensions, screenshots, or a compromised endpoint device can still expose a copied secret.</p>
+                </div>
+            </details>
         </section>
 
         <section class="related-tools" aria-label="Related Tools">
             <h3>// RELATED CRYPTO & SECURITY UTILITIES</h3>
             <ul>
-                <li><a href="/tools/text-encryptor/">AES-256 Text Encryptor &amp; Decryptor</a></li>
-                <li><a href="/tools/text-cloaker/">Zero-Width Text Generator &amp; Extractor</a></li>
-                <li><a href="/tools/link-sanitizer/">URL Cleaner &amp; Tracking Parameter Remover</a></li>
+                <li><a href="../text-encryptor/">AES-256 Text Encryptor &amp; Decryptor</a></li>
+                <li><a href="../text-cloaker/">Zero-Width Text Generator &amp; Extractor</a></li>
+                <li><a href="../link-sanitizer/">URL Cleaner &amp; Tracking Parameter Remover</a></li>
             </ul>
         </section>
     </main>
 </div>
 
     <footer class="page-footer" role="contentinfo">
-        <div class="footer-inner">
-            <p>© 2026 CALAUDIT | Nicolas Hernandez — Open Source Initiative | <a href="/bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
-            <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and scripts on this platform are free, open-source software distributed under the MIT License. You are permitted to modify, distribute, copy, and incorporate these utilities into your own projects without restriction, provided this notice is retained.</p>
-            <p class="onion-mirror">ONION_MIRROR: calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion | Hosted on the <a href="/fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | Authenticated via Debian 13 Forensic Rig | "Long Live the Audit"</p>
-        </div>
-    </footer>
+    <div class="footer-inner">
+        <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+        <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
+    </div>
+</footer>
 
-    <script src="/nav.js"></script>
+    <script src="../../nav.js"></script>
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -461,6 +514,16 @@
         const copyBtn = document.getElementById('copy-btn');
         const forgeBtn = document.getElementById('forge-trigger');
         const entropyEstimate = document.getElementById('entropy-estimate');
+        const poolUpper = document.getElementById('pool-upper');
+        const poolLower = document.getElementById('pool-lower');
+        const poolNums = document.getElementById('pool-nums');
+        const poolSyms = document.getElementById('pool-syms');
+        const poolNoAmbiguous = document.getElementById('pool-no-ambiguous');
+
+        const presetPw = document.getElementById('preset-pw');
+        const presetHex = document.getElementById('preset-hex');
+        const presetB64 = document.getElementById('preset-b64');
+        const presetUuid = document.getElementById('preset-uuid');
 
         const pools = {
             upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -469,18 +532,19 @@
             syms: '!@#$%^&*()_+-=[]{}|;:,.<>?'
         };
 
+        const ambiguousChars = /[0O1lI]/g;
+
         lengthSlider.addEventListener('input', (e) => {
             lengthVal.textContent = e.target.value;
         });
 
-        function generateToken() {
-            let characterPool = '';
+        function clearActivePresets() {
+            [presetPw, presetHex, presetB64, presetUuid].forEach(b => {
+                if (b) b.classList.remove('active');
+            });
+        }
 
-            if (document.getElementById('pool-upper').checked) { characterPool += pools.upper; }
-            if (document.getElementById('pool-lower').checked) { characterPool += pools.lower; }
-            if (document.getElementById('pool-nums').checked) { characterPool += pools.nums; }
-            if (document.getElementById('pool-syms').checked) { characterPool += pools.syms; }
-
+        function generateTokenFromPool(characterPool, length) {
             if (characterPool.length === 0) {
                 tokenDisplay.textContent = '[ ERROR: SELECT AT LEAST ONE CHARACTER POOL ]';
                 tokenDisplay.style.color = '#ef4444';
@@ -489,18 +553,22 @@
             }
 
             tokenDisplay.style.color = 'var(--green, #00ff00)';
-            const length = parseInt(lengthSlider.value);
-
-            let result = '';
             const poolLength = characterPool.length;
             const limit = Math.floor(4294967296 / poolLength) * poolLength;
-            const buffer = new Uint32Array(1);
 
+            const batchSize = Math.max(length * 2, 256);
+            const buffer = new Uint32Array(batchSize);
+            let bufferIndex = batchSize;
+
+            let result = '';
             for (let i = 0; i < length; i++) {
                 let index = -1;
                 while (true) {
-                    window.crypto.getRandomValues(buffer);
-                    const val = buffer[0];
+                    if (bufferIndex >= batchSize) {
+                        window.crypto.getRandomValues(buffer);
+                        bufferIndex = 0;
+                    }
+                    const val = buffer[bufferIndex++];
                     if (val < limit) {
                         index = val % poolLength;
                         break;
@@ -510,10 +578,79 @@
             }
 
             tokenDisplay.textContent = result;
-
-            // Calculate exact entropy parameters: Shannon Entropy metrics -> L * log2(R)
-            const bitsOfEntropy = Math.floor(length * Math.log2(characterPool.length));
+            const bitsOfEntropy = Math.floor(length * Math.log2(poolLength));
             entropyEstimate.textContent = `Entropy calculation: ~${bitsOfEntropy} bits (Cryptographically Secure Pseudo-Random Output)`;
+        }
+
+        function generateToken() {
+            clearActivePresets();
+            let characterPool = '';
+
+            if (poolUpper.checked) { characterPool += pools.upper; }
+            if (poolLower.checked) { characterPool += pools.lower; }
+            if (poolNums.checked) { characterPool += pools.nums; }
+            if (poolSyms.checked) { characterPool += pools.syms; }
+
+            if (poolNoAmbiguous && poolNoAmbiguous.checked) {
+                characterPool = characterPool.replace(ambiguousChars, '');
+            }
+
+            const length = parseInt(lengthSlider.value, 10);
+            generateTokenFromPool(characterPool, length);
+        }
+
+        function applyPresetPassword() {
+            clearActivePresets();
+            presetPw.classList.add('active');
+            lengthSlider.value = 32;
+            lengthVal.textContent = '32';
+            poolUpper.checked = true;
+            poolLower.checked = true;
+            poolNums.checked = true;
+            poolSyms.checked = true;
+            if (poolNoAmbiguous) poolNoAmbiguous.checked = false;
+            generateToken();
+        }
+
+        function applyPresetHex() {
+            clearActivePresets();
+            presetHex.classList.add('active');
+            lengthSlider.value = 64;
+            lengthVal.textContent = '64';
+            const hexPool = '0123456789abcdef';
+            generateTokenFromPool(hexPool, 64);
+            entropyEstimate.textContent = 'Entropy calculation: 256 bits (32 Bytes / 256-Bit Hexadecimal Key)';
+        }
+
+        function applyPresetBase64() {
+            clearActivePresets();
+            presetB64.classList.add('active');
+            lengthSlider.value = 43;
+            lengthVal.textContent = '43';
+            // RFC 4648 Base64URL alphabet (64 chars) without padding (43 chars = ~258 bits)
+            const b64urlPool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+            generateTokenFromPool(b64urlPool, 43);
+            entropyEstimate.textContent = 'Entropy calculation: ~258 bits (32-Byte Base64URL Webhook / Secret Key)';
+        }
+
+        function applyPresetUuid() {
+            clearActivePresets();
+            presetUuid.classList.add('active');
+            let uuid = '';
+            if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+                uuid = window.crypto.randomUUID();
+            } else {
+                // Fallback using crypto.getRandomValues RFC 4122 v4
+                const bytes = new Uint8Array(16);
+                window.crypto.getRandomValues(bytes);
+                bytes[6] = (bytes[6] & 0x0f) | 0x40; // Version 4
+                bytes[8] = (bytes[8] & 0x3f) | 0x80; // Variant 10xx
+                const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+                uuid = `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+            }
+            tokenDisplay.textContent = uuid;
+            tokenDisplay.style.color = 'var(--green, #00ff00)';
+            entropyEstimate.textContent = 'Entropy calculation: 122 bits (RFC 4122 Universally Unique Identifier v4)';
         }
 
         copyBtn.addEventListener('click', () => {
@@ -533,9 +670,16 @@
         });
 
         forgeBtn.addEventListener('click', generateToken);
+
+        if (presetPw) presetPw.addEventListener('click', applyPresetPassword);
+        if (presetHex) presetHex.addEventListener('click', applyPresetHex);
+        if (presetB64) presetB64.addEventListener('click', applyPresetBase64);
+        if (presetUuid) presetUuid.addEventListener('click', applyPresetUuid);
+
+        // Instant Utility: Auto-generate default 32-char token on page load
+        generateToken();
     });
 </script>
 
-    <script>/* Onion Link Patch */ (function(){if(window.location.hostname.endsWith('.onion')){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&!h.startsWith('http')&&!h.startsWith('mailto:')&&!h.startsWith('tel:')&&!h.startsWith('#')){var p=h.split('/');var l=p[p.length-1];if(l!==''&&!l.includes('.')){a.setAttribute('href',h+'.html')}else if(h.endsWith('/')){a.setAttribute('href',h+'index.html')}}})}})();</script>
 </body>
 </html>

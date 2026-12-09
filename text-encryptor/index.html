@@ -4,20 +4,21 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="theme-color" content="#050505"/>
-    <title>Free AES-256 Text Encryptor &amp; Decryptor | CalAudit</title>
-    <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-    <link rel="stylesheet" href="/style.css"/>
+    <title>Free AES-256-GCM Text Encryptor & Decryptor | CalAudit</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../../style.css"/>
     <link rel="canonical" href="https://calaudit.org/tools/text-encryptor/"/>
-    <meta name="description" content="Free AES-256 text encryptor and decryptor using AES-GCM and a password-derived key. Encrypt or decrypt locally in your browser with no text upload to CalAudit."/>
+    <meta name="description" content="Encrypt and decrypt text online with password-based AES-256-GCM and PBKDF2-SHA-256. 100% client-side Web Crypto processing with zero server uploads."/>
+    <meta name="keywords" content="aes 256 text encryptor, encrypt text online, aes-256-gcm decryptor, password text encryption, client-side web crypto encryptor, offline text encryption"/>
     <meta name="author" content="Nicolas Hernandez"/>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="CalAudit"/>
     <meta property="og:url" content="https://calaudit.org/tools/text-encryptor/"/>
-    <meta property="og:title" content="Free AES-256 Text Encryptor &amp; Decryptor | CalAudit"/>
+    <meta property="og:title" content="Free AES-256-GCM Text Encryptor & Decryptor | CalAudit">
     <meta property="og:description" content="Encrypt and decrypt text locally with AES-256-GCM, PBKDF2-HMAC-SHA-256, random salts, and random IVs."/>
-    <meta property="og:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta property="og:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="CalAudit official logo"/>
@@ -26,9 +27,9 @@
     <meta name="twitter:site" content="@CalAudit"/>
     <meta name="twitter:creator" content="@CalAudit"/>
     <meta name="twitter:url" content="https://calaudit.org/tools/text-encryptor/"/>
-    <meta name="twitter:title" content="Free AES-256 Text Encryptor &amp; Decryptor | CalAudit"/>
+    <meta name="twitter:title" content="Free AES-256-GCM Text Encryptor & Decryptor | CalAudit">
     <meta name="twitter:description" content="Encrypt and decrypt text locally with AES-256-GCM, PBKDF2-HMAC-SHA-256, random salts, and random IVs."/>
-    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta name="twitter:image:alt" content="CalAudit official logo"/>
     <meta name="geo.region" content="US-CA"/>
     <meta name="geo.placename" content="California"/>
@@ -36,33 +37,52 @@
     <meta name="ICBM" content="38.5816, -121.4944"/>
 
     <script type="application/ld+json">
-    {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://calaudit.org/#nicolas",
+      "@id": "https://calaudit.org/#nicolas-hernandez",
       "name": "Nicolas Hernandez",
       "url": "https://calaudit.org"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://calaudit.org/#website",
+      "url": "https://calaudit.org/",
+      "name": "CalAudit",
+      "publisher": {
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      }
     },
     {
       "@type": "WebPage",
       "@id": "https://calaudit.org/tools/text-encryptor/#webpage",
       "url": "https://calaudit.org/tools/text-encryptor/",
-      "name": "Free AES-256 Text Encryptor & Decryptor | CalAudit",
+      "name": "Free AES-256-GCM Text Encryptor & Decryptor | CalAudit",
       "description": "Encrypt and decrypt text locally with AES-256-GCM using a password-derived key and the browser Web Crypto API.",
       "inLanguage": "en-US",
-      "datePublished": "2026-01-01T00:00:00Z",
-      "dateModified": "2026-08-26",
+      "dateModified": "2026-11-18",
+      "isPartOf": {
+        "@id": "https://calaudit.org/#website"
+      },
       "author": {
-        "@id": "https://calaudit.org/#nicolas"
+        "@id": "https://calaudit.org/#nicolas-hernandez"
       },
       "breadcrumb": {
         "@id": "https://calaudit.org/tools/text-encryptor/#breadcrumb"
       },
       "mainEntity": {
         "@id": "https://calaudit.org/tools/text-encryptor/#app"
-      }
+      },
+      "hasPart": [
+        {
+          "@id": "https://calaudit.org/tools/text-encryptor/#howto"
+        },
+        {
+          "@id": "https://calaudit.org/tools/text-encryptor/#faq"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -71,24 +91,18 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Hub",
+          "name": "Home",
           "item": "https://calaudit.org/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Forensic Vault",
-          "item": "https://calaudit.org/forensic-vault/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Tool Room",
+          "name": "Tools",
           "item": "https://calaudit.org/tools/"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 3,
           "name": "AES-256 Text Encryptor",
           "item": "https://calaudit.org/tools/text-encryptor/"
         }
@@ -100,12 +114,14 @@
       "name": "CalAudit AES-256 Text Encryptor & Decryptor",
       "url": "https://calaudit.org/tools/text-encryptor/",
       "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Client-Side Text Encryption",
       "operatingSystem": "All",
       "browserRequirements": "Requires W3C WebCrypto API support",
       "isAccessibleForFree": true,
+      "inLanguage": "en-US",
       "featureList": [
         "AES-GCM authenticated encryption with a 256-bit key",
-        "PBKDF2-HMAC-SHA-256 with 100,000 iterations for new packets",
+        "PBKDF2-HMAC-SHA-256 with 600,000 iterations for new packets",
         "Versioned packet containing iteration count, salt, IV, and ciphertext",
         "Legacy three-part packet decryption support",
         "Local browser processing through the Web Crypto API"
@@ -117,7 +133,10 @@
         "priceCurrency": "USD"
       },
       "author": {
-        "@id": "https://calaudit.org/#nicolas"
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      },
+      "provider": {
+        "@id": "https://calaudit.org/#nicolas-hernandez"
       },
       "subjectOf": {
         "@id": "https://calaudit.org/tools/text-encryptor/#howto"
@@ -138,7 +157,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Enter a secure passphrase",
-          "text": "Type a strong, secret passphrase in Step 1. This passphrase is used to derive your 256-bit AES encryption key via 100,000 PBKDF2 iterations. Share this passphrase only with your intended recipient through a separate secure channel."
+          "text": "Type a strong, secret passphrase in Step 1. This passphrase is used to derive your 256-bit AES encryption key via 600,000 PBKDF2 iterations. Share this passphrase only with your intended recipient through a separate secure channel."
         },
         {
           "@type": "HowToStep",
@@ -161,15 +180,18 @@
       ]
     },
     {
-      "@type": "WebPageElement",
+      "@type": "FAQPage",
       "@id": "https://calaudit.org/tools/text-encryptor/#faq",
+      "mainEntityOfPage": {
+        "@id": "https://calaudit.org/tools/text-encryptor/#webpage"
+      },
       "mainEntity": [
         {
           "@type": "Question",
           "name": "How do I encrypt text with a password?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Enter a strong password and plaintext, then choose Encrypt. The browser derives a 256-bit AES key with PBKDF2-HMAC-SHA-256 and creates an authenticated AES-GCM ciphertext packet locally."
+            "text": "<p>Enter a strong password and your plaintext message, then click Encrypt. The browser's native Web Crypto API securely derives a 256-bit AES key using PBKDF2-HMAC-SHA-256 (600,000 iterations) and generates an authenticated AES-GCM ciphertext packet locally on your device.</p>"
           }
         },
         {
@@ -177,7 +199,7 @@
           "name": "Can I decrypt AES-256 text with this tool?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, if the ciphertext is a compatible CalAudit AES-GCM packet and you have the correct password. Paste the packet, enter the password, and choose Decrypt."
+            "text": "<p>Yes. If you receive a compatible CalAudit AES-GCM ciphertext packet, simply paste it into the tool, enter the shared password, and click Decrypt. The tool will verify the authentication tag and recover the original plaintext.</p>"
           }
         },
         {
@@ -185,7 +207,7 @@
           "name": "Is this AES text encryptor free and private?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The tool is free and performs the cryptographic operation in the browser. It does not submit the entered plaintext or password to a CalAudit processing endpoint, but device, browser-extension, clipboard, and password-handling risks still apply."
+            "text": "<p>Yes. This utility is entirely free and performs all cryptographic operations client-side. It never uploads or transmits your plaintext, ciphertext, or password to a CalAudit endpoint. However, standard device, browser extension, and clipboard security risks still apply.</p>"
           }
         },
         {
@@ -193,7 +215,7 @@
           "name": "What does AES-GCM provide?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "AES-GCM encrypts the message and authenticates the ciphertext. Decryption fails if the ciphertext, IV, or authentication tag is altered. It does not prevent interception or protect a compromised device."
+            "text": "<p>AES-GCM (Galois/Counter Mode) provides both data confidentiality and authenticated encryption. This means that if the ciphertext, Initialization Vector (IV), or authentication tag is altered in transit, the decryption process will intentionally fail rather than returning corrupted text.</p>"
           }
         },
         {
@@ -201,14 +223,14 @@
           "name": "Does CalAudit upload my text or password?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "This page performs key derivation, encryption, and decryption with the browser Web Crypto API and does not submit the entered plaintext or password to a CalAudit processing endpoint."
+            "text": "<p>No. The application executes all key derivation, encryption, and decryption functions offline via your browser's local Web Crypto API. No data is sent to external servers.</p>"
           }
         }
       ]
     }
   ]
 }
-    </script>
+</script>
 
     <style>
         /* A11y & Contrast Enhancements */
@@ -277,17 +299,25 @@
         }
     </style>
 
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
 <div class="vault-container">
     <header class="page-header">
-        <nav aria-label="Breadcrumb" class="back-btn-container">
-            <a href="/tools/" class="back-btn" aria-label="Return to Utility Hub">← Return to Utility Hub</a>
-        </nav>
-    </header>
+        <nav aria-label="Breadcrumb" class="breadcrumbs">
+    <ol>
+        <li><a href="../../">CalAudit</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../">Forensic Tool Room</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li aria-current="page" class="bc-current">AES-256 Text Encryptor</li>
+    </ol>
+</nav>
+</header>
 
     <main role="main" id="main-content">
         <div class="manifesto-container">
@@ -295,7 +325,7 @@
             <h1 class="page-title">Free AES-256 Text Encryptor &amp; Decryptor</h1>
             <p class="page-subtitle" aria-hidden="true">"Encrypt and decrypt text with a password in your browser"</p>
             <div class="requisition">
-                <p><strong>SPECIFICATION:</strong> This tool encrypts and decrypts text locally using the Web Crypto API. It derives a 256-bit AES-GCM key from the password using PBKDF2 with 100,000 iterations and a random salt, then encrypts with a random IV. The tool does not upload the entered plaintext. Security depends on password strength and on safely exchanging the ciphertext and password.</p>
+                <p><strong>SPECIFICATION:</strong> This tool encrypts and decrypts text locally using the Web Crypto API. It derives a 256-bit AES-GCM key from the password using PBKDF2 with 600,000 iterations and a random salt, then encrypts with a random IV. The tool does not upload the entered plaintext. Security depends on password strength and on safely exchanging the ciphertext and password.</p>
             </div>
         </div>
 
@@ -316,16 +346,22 @@
                 Plain text can be read by anyone who gains access to the message in transit or at rest. Encryption makes the content unreadable without the password, while operational security still depends on how the password and ciphertext are exchanged.
             </p>
             <p>
-                This utility implements <strong>AES-GCM authenticated encryption with a 256-bit key</strong> using the Web Crypto API. New packets derive the key with <strong>100,000 PBKDF2-HMAC-SHA-256 iterations</strong> and a random salt. The page processes entered text locally; extensions, device compromise, or unsafe password sharing remain outside the tool's protection.
+                This utility implements <strong>AES-GCM authenticated encryption with a 256-bit key</strong> using the Web Crypto API. New packets derive the key with <strong>600,000 PBKDF2-HMAC-SHA-256 iterations</strong> (OWASP recommendation) and a random salt. The page processes entered text locally; extensions, device compromise, or unsafe password sharing remain outside the tool's protection.
             </p>
 
             <!-- Interactive Encryptor Form -->
             <form class="audit-box warfare u-style-44a9b609" onsubmit="event.preventDefault();">
                 <!-- Key Input Row -->
                 <div class="mb-20">
-                    <label class="u-style-1bc35cfe" for="encrypt-passphrase">[ STEP 1 ]: ENTER SECURE PASSPHRASE</label>
-                    <div class="u-style-d85c4e64">
-                        <input class="u-style-26c76ad1" type="password" id="encrypt-passphrase" placeholder="Input encryption/decryption password..." aria-required="true">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+                        <label class="u-style-1bc35cfe" for="encrypt-passphrase" style="margin-bottom: 0;">[ STEP 1 ]: ENTER SECURE PASSPHRASE</label>
+                        <span style="font-size: 0.82rem; font-family: var(--mono); color: #888;">
+                            Need a strong passphrase? <a href="../token-forge/" style="color: var(--amber, #f59e0b); text-decoration: underline;">Generate one with TOKEN_FORGE &rarr;</a>
+                        </span>
+                    </div>
+                    <div class="u-style-d85c4e64" style="display: flex; align-items: stretch; position: relative;">
+                        <input class="u-style-26c76ad1" type="password" id="encrypt-passphrase" placeholder="Input encryption/decryption password..." aria-required="true" style="padding-right: 90px;">
+                        <button type="button" id="toggle-passphrase-btn" onclick="togglePassphraseVisibility()" aria-label="Toggle passphrase visibility" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: #1a1a1a; border: 1px solid #444; color: #bbb; padding: 4px 10px; border-radius: 3px; font-family: var(--mono); font-size: 0.78rem; cursor: pointer;">Show</button>
                     </div>
                 </div>
 
@@ -343,14 +379,21 @@
 
                 <!-- Status Display Block (Aria Live Region) -->
                 <div id="encrypt-status" class="audit-box blue display-none" aria-live="polite" aria-atomic="true">
-                    <div class="status-badge" id="encrypt-badge-text">PROCESSING</div>
-                    <p class="u-style-0d3a7f5a" id="encrypt-status-text">Deriving keys...</p>
+                    <div class="status-badge" id="encrypt-badge-text">READY</div>
+                    <p class="u-style-0d3a7f5a" id="encrypt-status-text">Web Crypto engine idle. Enter passphrase and content to proceed.</p>
                 </div>
 
                 <!-- Action Grid Controls -->
-                <div class="u-style-cdd39656">
-                    <button type="button" onclick="runAESEncryption()" class="legal-btn u-style-659d3452" aria-controls="encrypt-status encrypt-ciphertext">🔒 SECURELY ENCRYPT TEXT</button>
-                    <button type="button" onclick="runAESDecryption()" class="legal-btn u-style-3f0359fd" aria-controls="encrypt-status encrypt-plaintext">🔓 DECRYPT CIPHERTEXT</button>
+                <div class="u-style-cdd39656" style="display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <button type="button" onclick="runAESEncryption()" class="legal-btn u-style-659d3452" aria-controls="encrypt-status encrypt-ciphertext">🔒 SECURELY ENCRYPT</button>
+                        <button type="button" onclick="runAESDecryption()" class="legal-btn u-style-3f0359fd" aria-controls="encrypt-status encrypt-plaintext">🔓 DECRYPT CIPHERTEXT</button>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                        <button type="button" onclick="copyField('encrypt-ciphertext')" class="legal-btn" style="border-color: #444; color: #aaa;">📋 COPY CIPHERTEXT</button>
+                        <button type="button" onclick="copyHashLink()" class="legal-btn" style="border-color: #3b82f6; color: #93c5fd;" title="Generate zero-server link with ciphertext in URL hash fragment">🔗 COPY HASH LINK</button>
+                        <button type="button" onclick="resetWorkspace()" class="legal-btn" style="border-color: #ef4444; color: #ef4444;">🗑️ CLEAR WORKSPACE</button>
+                    </div>
                 </div>
             </form>
         </section>
@@ -373,7 +416,7 @@
                 The tool uses <strong>PBKDF2 (Password-Based Key Derivation Function 2)</strong> with <strong>HMAC-SHA-256</strong> to derive an encryption key from the password.
             </p>
             <p>
-                New packets apply <strong>100,000 iterations</strong> with a random salt. This adds work to every password guess, but it does not make guessing ineffective; use a long, unique password and exchange it separately from the ciphertext.
+                New packets apply <strong>600,000 iterations</strong> with a random salt (meeting current OWASP guidance for PBKDF2-HMAC-SHA-256). This adds substantial computation to every password guess, but it does not make guessing ineffective; use a long, unique password and exchange it separately from the ciphertext. Existing packets created with 100,000 iterations remain fully decryptable.
             </p>
 
             <h3 class="u-style-43eee30c">What do the salt, IV, and AES-GCM ciphertext packet contain?</h3>
@@ -404,25 +447,49 @@
                 <div class="status-badge" aria-hidden="true">INTEL_RESPONSE</div>
                 <h2 class="u-style-580f23b9" id="faq-title">Frequently Asked Questions</h2>
 
-                                <details class="faq-item u-style-54892a46">
-                    <summary class="u-style-82d27e07"><span class="faq-icon u-style-3091125c" aria-hidden="true">▶</span> <strong>How do I encrypt text with a password?</strong></summary>
-                    <div class="u-style-9eca998d">Enter a strong password and plaintext, then choose Encrypt. The browser derives a 256-bit AES key with PBKDF2-HMAC-SHA-256 and creates an authenticated AES-GCM ciphertext packet locally.</div>
+                <details class="faq-item u-style-54892a46" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <summary class="u-style-82d27e07" style="cursor: pointer; outline: none; list-style: none;">
+                        <span class="faq-icon u-style-3091125c" aria-hidden="true">▶</span> <strong>How do I encrypt text with a password?</strong>
+                    </summary>
+                    <div class="u-style-9eca998d mt-10">
+                        <p>Enter a strong password and your plaintext message, then click Encrypt. The browser's native Web Crypto API securely derives a 256-bit AES key using PBKDF2-HMAC-SHA-256 (600,000 iterations) and generates an authenticated AES-GCM ciphertext packet locally on your device.</p>
+                    </div>
                 </details>
-                <details class="faq-item u-style-54892a46">
-                    <summary class="u-style-82d27e07"><span class="faq-icon u-style-3091125c" aria-hidden="true">▶</span> <strong>Can I decrypt AES-256 text with this tool?</strong></summary>
-                    <div class="u-style-9eca998d">Yes, if the ciphertext is a compatible CalAudit AES-GCM packet and you have the correct password. Paste the packet, enter the password, and choose Decrypt.</div>
+
+                <details class="faq-item u-style-54892a46" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <summary class="u-style-82d27e07" style="cursor: pointer; outline: none; list-style: none;">
+                        <span class="faq-icon u-style-3091125c" aria-hidden="true">▶</span> <strong>Can I decrypt AES-256 text with this tool?</strong>
+                    </summary>
+                    <div class="u-style-9eca998d mt-10">
+                        <p>Yes. If you receive a compatible CalAudit AES-GCM ciphertext packet, simply paste it into the tool, enter the shared password, and click Decrypt. The tool will verify the authentication tag and recover the original plaintext.</p>
+                    </div>
                 </details>
-                <details class="faq-item u-style-54892a46">
-                    <summary class="u-style-82d27e07"><span class="faq-icon u-style-3091125c" aria-hidden="true">▶</span> <strong>Is this AES text encryptor free and private?</strong></summary>
-                    <div class="u-style-9eca998d">The tool is free and performs the cryptographic operation in the browser. It does not submit the entered plaintext or password to a CalAudit processing endpoint, but device, browser-extension, clipboard, and password-handling risks still apply.</div>
+
+                <details class="faq-item u-style-54892a46" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <summary class="u-style-82d27e07" style="cursor: pointer; outline: none; list-style: none;">
+                        <span class="faq-icon u-style-3091125c" aria-hidden="true">▶</span> <strong>Is this AES text encryptor free and private?</strong>
+                    </summary>
+                    <div class="u-style-9eca998d mt-10">
+                        <p>Yes. This utility is entirely free and performs all cryptographic operations client-side. It never uploads or transmits your plaintext, ciphertext, or password to a CalAudit endpoint. However, standard device, browser extension, and clipboard security risks still apply.</p>
+                    </div>
                 </details>
-                <details class="faq-item u-style-54892a46">
-                    <summary class="u-style-82d27e07"><span class="faq-icon u-style-3091125c" aria-hidden="true">▶</span> <strong>What does AES-GCM provide?</strong></summary>
-                    <div class="u-style-9eca998d"><strong>AES-GCM</strong> encrypts the message and authenticates the ciphertext. Decryption fails if the ciphertext, IV, or authentication tag is altered. It does not prevent interception or protect a compromised device.</div>
+
+                <details class="faq-item u-style-54892a46" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <summary class="u-style-82d27e07" style="cursor: pointer; outline: none; list-style: none;">
+                        <span class="faq-icon u-style-3091125c" aria-hidden="true">▶</span> <strong>What does AES-GCM provide?</strong>
+                    </summary>
+                    <div class="u-style-9eca998d mt-10">
+                        <p>AES-GCM (Galois/Counter Mode) provides both data confidentiality and authenticated encryption. This means that if the ciphertext, Initialization Vector (IV), or authentication tag is altered in transit, the decryption process will intentionally fail rather than returning corrupted text.</p>
+                    </div>
                 </details>
-                <details class="faq-item u-style-ff0f8dec">
-                    <summary class="u-style-82d27e07"><span class="faq-icon u-style-3091125c" aria-hidden="true">▶</span> <strong>Does CalAudit upload my text or password?</strong></summary>
-                    <div class="u-style-9eca998d">This page performs key derivation, encryption, and decryption with the browser Web Crypto API and does not submit the entered plaintext or password to a CalAudit processing endpoint.</div>
+
+                <details class="faq-item u-style-ff0f8dec" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <summary class="u-style-82d27e07" style="cursor: pointer; outline: none; list-style: none;">
+                        <span class="faq-icon u-style-3091125c" aria-hidden="true">▶</span> <strong>Does CalAudit upload my text or password?</strong>
+                    </summary>
+                    <div class="u-style-9eca998d mt-10">
+                        <p>No. The application executes all key derivation, encryption, and decryption functions offline via your browser's local Web Crypto API. No data is sent to external servers.</p>
+                    </div>
                 </details>
             </div>
         </section>
@@ -430,20 +497,20 @@
         <section class="related-tools" aria-label="Related Tools">
             <h3>// RELATED CRYPTO & SECURITY UTILITIES</h3>
             <ul>
-                <li><a href="/tools/token-forge/">Secure Token &amp; Random String Generator</a></li>
-                <li><a href="/tools/text-cloaker/">Zero-Width Text Generator &amp; Extractor</a></li>
-                <li><a href="/tools/link-sanitizer/">URL Cleaner &amp; Tracking Parameter Remover</a></li>
+                <li><a href="../token-forge/">Secure Token &amp; Random String Generator</a></li>
+                <li><a href="../text-cloaker/">Zero-Width Text Generator &amp; Extractor</a></li>
+                <li><a href="../link-sanitizer/">URL Cleaner &amp; Tracking Parameter Remover</a></li>
             </ul>
         </section>
     </main>
 
-    <script src="/nav.js"></script>
+    <script src="../../nav.js"></script>
 
     <!-- Interactive JS Functionality -->
     <script>
-      const DEFAULT_PBKDF2_ITERATIONS = 100000;
+      const DEFAULT_PBKDF2_ITERATIONS = 600000;
       const MIN_PBKDF2_ITERATIONS = 10000;
-      const MAX_PBKDF2_ITERATIONS = 1000000;
+      const MAX_PBKDF2_ITERATIONS = 2000000;
       const MAX_PACKET_LENGTH = 10000000;
 
       function encoder(str) {
@@ -658,16 +725,108 @@
           statusText.textContent = "Decryption failed. The password may be incorrect, or the encrypted payload may be invalid or corrupted.";
         }
       }
+
+      function togglePassphraseVisibility() {
+        const input = document.getElementById('encrypt-passphrase');
+        const btn = document.getElementById('toggle-passphrase-btn');
+        if (!input || !btn) return;
+        if (input.type === 'password') {
+          input.type = 'text';
+          btn.textContent = 'Hide';
+        } else {
+          input.type = 'password';
+          btn.textContent = 'Show';
+        }
+      }
+
+      function copyField(elementId) {
+        const field = document.getElementById(elementId);
+        if (!field.value) return;
+        navigator.clipboard.writeText(field.value).then(() => {
+            const statusBox = document.getElementById('encrypt-status');
+            const statusBadge = document.getElementById('encrypt-badge-text');
+            const statusText = document.getElementById('encrypt-status-text');
+            statusBox.className = "audit-box green";
+            statusBadge.textContent = "COPIED";
+            statusText.textContent = "Field contents successfully copied to clipboard.";
+            statusBox.style.display = "block";
+        }).catch(() => {
+            alert("Clipboard access blocked.");
+        });
+      }
+
+      function copyHashLink() {
+        const ciphertext = document.getElementById('encrypt-ciphertext').value.trim();
+        const statusBox = document.getElementById('encrypt-status');
+        const statusBadge = document.getElementById('encrypt-badge-text');
+        const statusText = document.getElementById('encrypt-status-text');
+
+        if (!ciphertext) {
+          statusBox.className = "audit-box red";
+          statusBadge.textContent = "REQUIRED_FIELD_MISSING";
+          statusText.textContent = "Error: No ciphertext available to share. Encrypt a message or paste a packet first.";
+          statusBox.style.display = "block";
+          return;
+        }
+
+        const shareUrl = `${window.location.origin}${window.location.pathname}#${encodeURIComponent(ciphertext)}`;
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          statusBox.className = "audit-box green";
+          statusBadge.textContent = "LINK_COPIED";
+          statusText.innerHTML = "<strong>Zero-server fragment link copied to clipboard!</strong><br>Recipients opening this link will have the ciphertext packet auto-loaded into STEP 2B. The fragment is never transmitted over HTTP.";
+          statusBox.style.display = "block";
+        }).catch(() => {
+          alert("Clipboard access blocked.");
+        });
+      }
+
+      function loadFromHash() {
+        if (!window.location.hash || window.location.hash.length <= 1) return;
+        try {
+          const rawHash = decodeURIComponent(window.location.hash.substring(1)).trim();
+          if (rawHash.startsWith('v1.') || rawHash.split('.').length === 3) {
+            const ciphertextArea = document.getElementById('encrypt-ciphertext');
+            if (ciphertextArea) {
+              ciphertextArea.value = rawHash;
+              const statusBox = document.getElementById('encrypt-status');
+              const statusBadge = document.getElementById('encrypt-badge-text');
+              const statusText = document.getElementById('encrypt-status-text');
+              statusBox.className = "audit-box blue";
+              statusBadge.textContent = "HASH_PAYLOAD_LOADED";
+              statusText.innerHTML = "<strong>Encrypted payload loaded from URL fragment into STEP 2B.</strong> Enter the shared passphrase in STEP 1 and click DECRYPT CIPHERTEXT.";
+              statusBox.style.display = "block";
+              const passInput = document.getElementById('encrypt-passphrase');
+              if (passInput) passInput.focus();
+            }
+          }
+        } catch (e) {
+          console.warn("Unable to parse URL fragment payload:", e);
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', loadFromHash);
+
+      function resetWorkspace() {
+        document.getElementById('encrypt-passphrase').value = '';
+        document.getElementById('encrypt-plaintext').value = '';
+        document.getElementById('encrypt-ciphertext').value = '';
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        const statusBox = document.getElementById('encrypt-status');
+        statusBox.style.display = 'none';
+        document.getElementById('encrypt-passphrase').focus();
+      }
     </script>
 
    <footer class="page-footer" role="contentinfo">
     <div class="footer-inner">
-        <p>© 2026 CALAUDIT | Nicolas Hernandez — Open Source Initiative | <a href="/bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
-        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and scripts on this platform are free, open-source software distributed under the MIT License. You are permitted to modify, distribute, copy, and incorporate these utilities into your own projects without restriction, provided this notice is retained.</p>
-        <p class="onion-mirror" aria-label="Tor Onion Mirror Address">ONION_MIRROR: calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion | Hosted on the <a href="/fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | Authenticated via Debian 13 Forensic Rig | "Long Live the Audit"</p>
+        <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+        <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
     </div>
-  </footer>
+</footer>
 
-<script>/* Onion Link Patch */ (function(){if(window.location.hostname.endsWith('.onion')){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&!h.startsWith('http')&&!h.startsWith('mailto:')&&!h.startsWith('tel:')&&!h.startsWith('#')){var p=h.split('/');var l=p[p.length-1];if(l!==''&&!l.includes('.')){a.setAttribute('href',h+'.html')}else if(h.endsWith('/')){a.setAttribute('href',h+'index.html')}}})}})();</script>
+</div>
 </body>
 </html>

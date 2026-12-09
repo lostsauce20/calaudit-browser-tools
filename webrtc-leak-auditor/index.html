@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <title>WebRTC Leak &amp; Browser Exposure Auditor | CalAudit</title>
+  <link rel="icon" href="../../favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="canonical" href="https://calaudit.org/tools/webrtc-leak-auditor/" />
+  <meta name="description" content="100% client-side WebRTC leak test and browser fingerprint surface auditor. Zero telemetry, cookies, or logs stored." />
+  <meta name="author" content="Nicolas Hernandez" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CalAudit" />
+  <meta property="og:url" content="https://calaudit.org/tools/webrtc-leak-auditor/" />
+  <meta property="og:title" content="WebRTC Leak &amp; Browser Exposure Auditor | CalAudit" />
+  <meta property="og:description" content="100% client-side WebRTC leak test and browser fingerprint surface auditor. Zero telemetry, cookies, or logs stored." />
+  <meta property="og:image" content="https://calaudit.org/calauditlogo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CalAudit official logo" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@CalAudit" />
+  <meta name="twitter:creator" content="@CalAudit" />
+  <meta name="twitter:url" content="https://calaudit.org/tools/webrtc-leak-auditor/" />
+  <meta name="twitter:title" content="WebRTC Leak &amp; Browser Exposure Auditor | CalAudit" />
+  <meta name="twitter:description" content="100% client-side WebRTC leak test and browser fingerprint surface auditor. Zero telemetry, cookies, or logs stored." />
+  <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png" />
+  <meta name="twitter:image:alt" content="CalAudit official logo" />
+  <meta name="geo.region" content="US-CA" />
+  <meta name="geo.placename" content="California" />
+  <meta name="geo.position" content="38.5816;-121.4944" />
+  <meta name="ICBM" content="38.5816, -121.4944" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://calaudit.org/#nicolas-hernandez",
+      "name": "Nicolas Hernandez",
+      "url": "https://calaudit.org/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://calaudit.org/#website",
+      "url": "https://calaudit.org/",
+      "name": "CalAudit",
+      "publisher": {
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://calaudit.org/tools/webrtc-leak-auditor/#webpage",
+      "url": "https://calaudit.org/tools/webrtc-leak-auditor/",
+      "name": "WebRTC Leak & Browser Exposure Auditor | CalAudit",
+      "description": "100% client-side WebRTC leak test and browser fingerprint surface auditor. Zero telemetry, cookies, or logs stored.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://calaudit.org/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://calaudit.org/tools/webrtc-leak-auditor/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://calaudit.org/tools/webrtc-leak-auditor/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://calaudit.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://calaudit.org/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "WebRTC Leak Auditor",
+          "item": "https://calaudit.org/tools/webrtc-leak-auditor/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://calaudit.org/tools/webrtc-leak-auditor/#app",
+      "name": "WebRTC Leak & Browser Exposure Auditor",
+      "url": "https://calaudit.org/tools/webrtc-leak-auditor/",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "All",
+      "description": "100% client-side WebRTC leak test and browser fingerprint surface auditor."
+    }
+  ]
+}
+</script>
+  <style>
+    :root {
+      --bg: #0b0d10; --surface: #14181f; --surface-hover: #1b212b; --border: #252c38;
+      --text: #eef2f6; --muted: #8b96a5; --accent: #3b82f6;
+      --green: #10b981; --amber: #f59e0b; --red: #ef4444;
+    }
+    .tool-work-area { max-width: 960px; margin: 1.5rem auto; padding: 0 0.5rem; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+    .tool-heading { margin: 0 0 0.35rem; font-size: 1.55rem; }
+    .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    .sub strong { color: var(--green); }
+    .actions { display: flex; gap: 0.5rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 1rem; }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
+    .probe-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+    .probe-table td { padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--border); }
+    .probe-table td:first-child { color: var(--muted); width: 34%; }
+    .probe-table tr:last-child td { border-bottom: none; }
+    code { background: var(--bg); padding: 0.15rem 0.4rem; border-radius: 5px; font-size: 0.83rem; }
+    .badge { padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600; display: inline-block; }
+    .ok { background: rgba(16,185,129,0.15); color: var(--green); }
+    .warn { background: rgba(245,158,11,0.15); color: var(--amber); }
+    .leak { background: rgba(239,68,68,0.15); color: var(--red); }
+    .probe-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 0.5rem 0.9rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .probe-btn:hover { background: var(--surface-hover); }
+    .probe-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="vault-container">
+        <header class="page-header">
+            <nav aria-label="Breadcrumb" class="breadcrumbs">
+                <ol>
+                    <li><a href="../../">CalAudit</a></li>
+                    <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+                    <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+                    <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+                    <li><a href="../">Forensic Tool Room</a></li>
+                    <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+                    <li aria-current="page" class="bc-current">WebRTC Leak Auditor</li>
+                </ol>
+            </nav>
+        </header>
+
+        <main role="main" id="main-content">
+            <div class="manifesto-container">
+                <div class="page-label" aria-hidden="true">// SERVICE NODE: WEBRTC_EXPOSURE_AUDIT</div>
+                <h1 class="page-title">WebRTC Leak &amp; Browser Exposure Auditor</h1>
+                <p class="page-subtitle" aria-hidden="true">"100% client-side privacy probe — zero telemetry, cookies, or logs"</p>
+                <div class="requisition">
+                    <p><strong>SPECIFICATION:</strong> This utility tests whether your active VPN or proxy is being bypassed through WebRTC ICE STUN requests revealing your public IP. It also analyzes deterministic hardware vectors including Canvas2D hash, WebGL renderer, and AudioContext signatures.</p>
+                </div>
+            </div>
+
+            <div class="tool-work-area">
+                <div class="top-bar">
+                    <div>
+                        <div class="tool-heading">WebRTC Leak &amp; Fingerprint Surface Auditor</div>
+                        <p class="sub">100% client-side privacy audit — <strong>no telemetry, cookies, or logs stored.</strong></p>
+                    </div>
+                    <div class="actions">
+                        <button id="rerunBtn" class="probe-btn">Re-Scan</button>
+                        <button id="exportJsonBtn" class="probe-btn primary">Export JSON Report</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>
+                        <span>1. WebRTC ICE Candidate Leak Probe</span>
+                        <span id="webrtcStatus" class="badge warn">Probing STUN...</span>
+                    </h2>
+                    <table class="probe-table"><tbody id="webrtcBody"></tbody></table>
+                </div>
+
+                <div class="card">
+                    <h2>
+                        <span>2. Deterministic Browser Fingerprint Vectors</span>
+                    </h2>
+                    <table class="probe-table"><tbody id="fpBody"></tbody></table>
+                </div>
+            </div>
+
+            <section class="critique-section" style="margin-top: 40px; padding: 20px; background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--amber, #f59e0b); border-radius: 4px;" aria-label="Privacy Industry Commercialization Critique">
+                <div class="page-label" aria-hidden="true" style="color: var(--amber, #f59e0b); font-size: 0.8rem; font-weight: bold; letter-spacing: 0.08em; margin-bottom: 8px;">// BROWSER FORENSICS VS. PRIVACY SUBSCRIPTION SCAMS</div>
+                <h2 style="font-size: 1.25rem; margin-top: 0; color: #fff;">The $100/Mo "Anti-Detect" Browser Racket &amp; Commercial VPN Scare-Traps</h2>
+                <p style="color: #ccc; line-height: 1.6; margin-bottom: 12px;">
+                    Commercial privacy software has degraded into an ecosystem of predatory fearmongering and subscription traps. Commercial VPN conglomerates (NordVPN, ExpressVPN, Surfshark) deliberately engineer alarmist "WebRTC Leak Test" landing pages saturated with flashing red banners designed to panic non-technical users into 2-year billing contracts—even while their own proprietary "kill-switch" desktop clients routinely fail to catch IPv6 STUN candidates or mDNS interface bypasses.
+                </p>
+                <p style="color: #ccc; line-height: 1.6; margin-bottom: 12px;">
+                    Even more parasitic is the so-called "anti-detect" browser industry—tools like <strong>Multilogin, GoLogin, AdsPower, and Dolphin{anty}</strong> that charge anywhere from <strong>$50 to $300+ every single month</strong>. These vendors repackage outdated Chromium forks with crude canvas noise injection and hardcoded user-agent spoofing, claiming to make your browser "undetectable." In reality, synthetic canvas tampering often creates an unnaturally erratic cryptographic entropy profile that makes you stand out <em>more</em> to modern fraud heuristics than a vanilla browser with clean privacy flags.
+                </p>
+                <p style="color: #ccc; line-height: 1.6; margin-bottom: 0;">
+                    CalAudit provides forensic ground truth without commercial incentives. You do not need a recurring subscription or an expensive affiliate-marketed VPN add-on to test your network perimeter. Run this client-side STUN probe, inspect your true ICE candidates and hardware hashes locally, and harden your browser for free using open standards and direct configuration flags (such as Firefox's <code>media.peerconnection.enabled = false</code>).
+                </p>
+            </section>
+
+            <section class="faq-section" style="margin-top: 40px;" aria-label="Frequently Asked Questions">
+                <h2>// WEBRTC & FINGERPRINTING FREQUENTLY ASKED QUESTIONS</h2>
+                <div class="faq-list">
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>What is a WebRTC leak?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>WebRTC allows real-time audio and video communications in browsers. To establish peer-to-peer links, it queries STUN servers for network routing information. In some browsers and VPN configurations, these STUN requests bypass the active VPN tunnel, revealing your real residential public IP address directly to web scripts.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>How do I fix a WebRTC leak?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>In Firefox, you can set <code>media.peerconnection.enabled</code> to <code>false</code> in <code>about:config</code>. In Chromium-based browsers (Brave, Chrome, Edge), you can install privacy extensions like uBlock Origin and enable "Prevent WebRTC from leaking local IP address" or use browser flags to restrict WebRTC interfaces.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>What are Canvas and AudioContext fingerprinting?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>Because subtle hardware, GPU driver, and audio processing differences render images and waveforms with microscopic variation, generating an offscreen Canvas or AudioContext waveform produces a repeatable, unique cryptographic hash that trackers can use to fingerprint your device without cookies.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>Do paid "anti-detect" browsers actually stop WebRTC leaks and fingerprinting?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>Rarely as advertised. Commercial anti-detect tools (Multilogin, GoLogin) charge $50–$300+/month by injecting artificial noise into Canvas and WebGL calls. Sophisticated antifraud engines easily detect this synthetic randomization because the noise violates legitimate GPU driver tolerances. True protection comes from disabling WebRTC directly at the browser level or using clean, isolated virtual machines rather than paying recurring fees for modified Chromium binaries.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>Does CalAudit save or log my test results?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>Never. The entire audit is calculated in temporary RAM inside your browser. No analytics, tracking pixels, or diagnostic logs are sent back to CalAudit or any third party.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section class="related-tools" aria-label="Related Tools" style="margin-top: 30px;">
+                <h3>// RELATED FORENSIC & PRIVACY TOOLS</h3>
+                <ul>
+                    <li><a href="../calauditauth/">CalAuditAuth — Offline 2FA Authenticator</a></li>
+                    <li><a href="../privacy-scrubber/">Free PDF Redaction Tool</a></li>
+                    <li><a href="../magic-byte-auditor/">File Signature &amp; Magic Bytes Checker</a></li>
+                    <li><a href="../link-sanitizer/">URL Cleaner &amp; Tracking Parameter Remover</a></li>
+                </ul>
+            </section>
+        </main>
+
+        <script src="../../nav.js"></script>
+        <script>
+            let latestReport = {};
+
+            async function sha256Hex(str) {
+              const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+              return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+            }
+
+            async function probeWebRTC() {
+              const tbody = document.getElementById("webrtcBody");
+              const status = document.getElementById("webrtcStatus");
+              tbody.innerHTML = "";
+
+              if (!window.RTCPeerConnection) {
+                status.className = "badge ok";
+                status.textContent = "WebRTC Disabled (Safe)";
+                tbody.innerHTML = "<tr><td>Status</td><td><code>RTCPeerConnection</code> is blocked or unsupported.</td></tr>";
+                return { enabled: false, verdict: "disabled_safe", publicIpExposed: false, candidates: [] };
+              }
+
+              const found = new Map();
+              const pc = new RTCPeerConnection({
+                iceServers: [
+                  { urls: "stun:stun.cloudflare.com:3478" },
+                  { urls: "stun:stun.google.com:19302" }
+                ]
+              });
+
+              pc.createDataChannel("probe");
+              pc.onicecandidate = (e) => {
+                if (!e.candidate || !e.candidate.candidate) return;
+                const parts = e.candidate.candidate.split(" ");
+                const ip = parts[4];
+                const port = Number(parts[5]);
+                const typeIdx = parts.indexOf("typ");
+                const typ = typeIdx !== -1 ? parts[typeIdx + 1] : "unknown";
+                if (ip && !found.has(ip)) found.set(ip, { address: ip, port, protocol: parts[2], candidateType: typ });
+              };
+
+              const offer = await pc.createOffer();
+              await pc.setLocalDescription(offer);
+
+              await new Promise(r => setTimeout(r, 1800));
+              pc.close();
+
+              if (found.size === 0) {
+                status.className = "badge ok";
+                status.textContent = "Zero Candidates Exposed";
+                tbody.innerHTML = "<tr><td>Result</td><td>No local LAN or public STUN IP candidates leaked.</td></tr>";
+                return { enabled: true, verdict: "zero_candidates", publicIpExposed: false, candidates: [] };
+              }
+
+              let hasPublicLeak = false;
+              const candidates = [];
+
+              for (const c of found.values()) {
+                const isMdns = c.address.endsWith(".local");
+                const isPrivate = /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|fd|fe80:)/i.test(c.address);
+                const scope = isMdns ? "mdns_masked" : isPrivate ? "private_lan" : "public_ip";
+                if (scope === "public_ip") hasPublicLeak = true;
+
+                candidates.push({ ...c, scope });
+
+                const label = isMdns ? "Masked mDNS (.local)" : isPrivate ? "Local LAN IP (Host)" : "Public IP (STUN srflx)";
+                const cls = isMdns ? "ok" : isPrivate ? "warn" : "leak";
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td>${label}</td><td><code>${c.address}:${c.port}</code> (${c.protocol.toUpperCase()} / ${c.candidateType}) <span class="badge ${cls}">${isMdns ? "Protected" : "Exposed"}</span></td>`;
+                tbody.appendChild(tr);
+              }
+
+              status.className = hasPublicLeak ? "badge leak" : "badge warn";
+              status.textContent = hasPublicLeak ? "Public IP Exposed via WebRTC" : "Local / mDNS Only";
+
+              return {
+                enabled: true,
+                verdict: hasPublicLeak ? "public_ip_exposed" : "local_or_mdns_only",
+                publicIpExposed: hasPublicLeak,
+                candidates
+              };
+            }
+
+            async function auditFingerprint() {
+              const tbody = document.getElementById("fpBody");
+              tbody.innerHTML = "";
+
+              const c = document.createElement("canvas");
+              c.width = 240; c.height = 40;
+              const ctx = c.getContext("2d");
+              ctx.fillStyle = "#1e293b"; ctx.fillRect(0, 0, 240, 40);
+              ctx.font = "15px Arial"; ctx.fillStyle = "#38bdf8";
+              ctx.fillText("PrivacyAudit_2026_!@#", 8, 25);
+              const canvasHash = await sha256Hex(c.toDataURL());
+
+              let gpu = "Blocked / Unavailable";
+              try {
+                const gl = document.createElement("canvas").getContext("webgl");
+                const dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+                if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+              } catch (_) {}
+
+              let audioHash = "Blocked";
+              try {
+                const oac = new OfflineAudioContext(1, 2048, 44100);
+                const osc = oac.createOscillator();
+                osc.type = "triangle"; osc.frequency.value = 1000;
+                const comp = oac.createDynamicsCompressor();
+                osc.connect(comp); comp.connect(oac.destination);
+                osc.start(0);
+                const buf = await oac.startRendering();
+                const sum = buf.getChannelData(0).slice(500, 1000).reduce((a, b) => a + Math.abs(b), 0);
+                audioHash = await sha256Hex(sum.toFixed(10));
+              } catch (_) {}
+
+              const fpData = {
+                canvas2dHash: canvasHash,
+                audioContextHash: audioHash,
+                webglRenderer: gpu,
+                hardwareConcurrency: navigator.hardwareConcurrency || null,
+                deviceMemoryGB: navigator.deviceMemory || null,
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                language: navigator.language,
+                globalPrivacyControl: Boolean(navigator.globalPrivacyControl)
+              };
+
+              const rows = [
+                ["Canvas 2D Hash", `<code>${fpData.canvas2dHash}</code>`],
+                ["AudioContext Hash", `<code>${fpData.audioContextHash}</code>`],
+                ["WebGL GPU Renderer", `<code>${fpData.webglRenderer}</code>`],
+                ["CPU Threads / RAM", `<code>${fpData.hardwareConcurrency || "?"} cores</code> • <code>${fpData.deviceMemoryGB || "?"} GB</code>`],
+                ["Timezone & Locale", `<code>${fpData.timezone}</code> (${fpData.language})`],
+                ["Global Privacy Control (GPC)", fpData.globalPrivacyControl ? `<span class="badge ok">Enabled (true)</span>` : `<span class="badge warn">Not Set</span>`]
+              ];
+
+              for (const [k, v] of rows) {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td>${k}</td><td>${v}</td>`;
+                tbody.appendChild(tr);
+              }
+
+              return fpData;
+            }
+
+            async function runAll() {
+              const [webrtc, fingerprint] = await Promise.all([probeWebRTC(), auditFingerprint()]);
+              latestReport = {
+                auditedAt: new Date().toISOString(),
+                userAgent: navigator.userAgent,
+                webrtc,
+                fingerprint
+              };
+            }
+
+            document.getElementById("exportJsonBtn").addEventListener("click", () => {
+              const blob = new Blob([JSON.stringify(latestReport, null, 2)], { type: "application/json" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = `privacy-audit-${new Date().toISOString().slice(0, 10)}.json`;
+              a.click();
+              URL.revokeObjectURL(url);
+            });
+
+            document.getElementById("rerunBtn").addEventListener("click", runAll);
+            runAll();
+        </script>
+
+        <footer class="page-footer" role="contentinfo">
+            <div class="footer-inner">
+                <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+                <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+                <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

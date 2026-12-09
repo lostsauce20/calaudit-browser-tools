@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <title>CalAuditAuth — Offline TOTP (2FA) Code Generator &amp; Encrypted Vault | Client-Side Authenticator</title>
+  <link rel="icon" href="../../favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="canonical" href="https://calaudit.org/tools/calauditauth/" />
+  <meta name="description" content="Privacy-first, offline TOTP (2FA) code generator and client-side AES-256-GCM encrypted authenticator. Import otpauth:// URIs, Base32 secrets, or QR codes. Supports SHA-1/256/512 and 6–8 digits. Zero network calls." />
+  <meta name="keywords" content="offline TOTP generator, 2FA code generator, authenticator, client-side 2FA, offline authenticator, otpauth URI, Base32 secret, Google Authenticator alternative, RFC 6238, AES-256-GCM vault, privacy authenticator, offline 2FA" />
+  <meta name="author" content="Nicolas Hernandez" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CalAudit" />
+  <meta property="og:url" content="https://calaudit.org/tools/calauditauth/" />
+  <meta property="og:title" content="CalAuditAuth — Offline TOTP (2FA) Code Generator &amp; Encrypted Vault | Client-Side Authenticator" />
+  <meta property="og:description" content="Privacy-first, offline TOTP (2FA) code generator and client-side AES-256-GCM encrypted authenticator. Import otpauth:// URIs, Base32 secrets, or QR codes. Supports SHA-1/256/512 and 6–8 digits. Zero network calls." />
+  <meta property="og:image" content="https://calaudit.org/calauditlogo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CalAudit official logo" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@CalAudit" />
+  <meta name="twitter:creator" content="@CalAudit" />
+  <meta name="twitter:url" content="https://calaudit.org/tools/calauditauth/" />
+  <meta name="twitter:title" content="CalAuditAuth — Offline TOTP (2FA) Code Generator &amp; Encrypted Vault | Client-Side Authenticator" />
+  <meta name="twitter:description" content="Privacy-first, offline TOTP (2FA) code generator and client-side AES-256-GCM encrypted authenticator. Import otpauth:// URIs, Base32 secrets, or QR codes. Supports SHA-1/256/512 and 6–8 digits. Zero network calls." />
+  <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png" />
+  <meta name="twitter:image:alt" content="CalAudit official logo" />
+  <meta name="geo.region" content="US-CA" />
+  <meta name="geo.placename" content="California" />
+  <meta name="geo.position" content="38.5816;-121.4944" />
+  <meta name="ICBM" content="38.5816, -121.4944" />
+  <link rel="manifest" href="manifest.json" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://calaudit.org/#nicolas-hernandez",
+      "name": "Nicolas Hernandez",
+      "url": "https://calaudit.org/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://calaudit.org/#website",
+      "url": "https://calaudit.org/",
+      "name": "CalAudit",
+      "publisher": {
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://calaudit.org/tools/calauditauth/#webpage",
+      "url": "https://calaudit.org/tools/calauditauth/",
+      "name": "CalAuditAuth — Offline TOTP (2FA) Code Generator & Encrypted Vault | Client-Side Authenticator",
+      "description": "Privacy-first, offline TOTP (2FA) code generator and client-side AES-256-GCM encrypted authenticator. Import otpauth:// URIs, Base32 secrets, or QR codes. Supports SHA-1/256/512 and 6–8 digits. Zero network calls.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://calaudit.org/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://calaudit.org/tools/calauditauth/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://calaudit.org/tools/calauditauth/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://calaudit.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://calaudit.org/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CalAuditAuth",
+          "item": "https://calaudit.org/tools/calauditauth/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://calaudit.org/tools/calauditauth/#app",
+      "name": "CalAuditAuth Offline TOTP Authenticator",
+      "url": "https://calaudit.org/tools/calauditauth/",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "All",
+      "description": "Offline RFC 6238 TOTP (2FA) code generator and multi-account client-side AES-256-GCM encrypted vault."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calaudit.org/tools/calauditauth/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does offline TOTP (2FA) code generation work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Time-based One-Time Passwords (TOTP) operate under IETF RFC 6238. The algorithm computes an HMAC hash using your shared Base32 secret key and the current Unix epoch time divided by a 30-second timestep. CalAuditAuth executes this computation entirely in your browser using the native Web Crypto API with zero network communication."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my 2FA secrets or OTP codes ever sent to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CalAuditAuth operates with zero telemetry, zero analytics, and zero server communication. Your secrets are encrypted client-side using AES-256-GCM (derived via PBKDF2 with 100,000 rounds) and stored strictly in your browser's local sandbox storage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I import otpauth:// URIs, QR codes, and Base32 secrets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. CalAuditAuth supports pasting standard otpauth:// URIs, manual Base32 secret entry, and drag-and-drop QR code image scanning. It automatically detects algorithm (SHA-1, SHA-256, SHA-512), period (30s/60s), and digit length (6 or 8 digits)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is CalAuditAuth different from temporary one-off TOTP web generators?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unlike ephemeral online generators that require you to paste and re-paste unencrypted secrets every time you need a token, CalAuditAuth provides a full persistent encrypted multi-account vault protected by an offline master password, encrypted export/import backups, and full Progressive Web App (PWA) offline installation."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <style>
+:root {
+  --bg: #0b0d10; --surface: #14181f; --surface-hover: #1b212b; --border: #252c38;
+  --text: #eef2f6; --muted: #8b96a5; --accent: #3b82f6; --accent-hover: #2563eb;
+  --green: #10b981; --amber: #f59e0b; --red: #ef4444;
+}
+.tool-work-area { max-width: 940px; margin: 1.5rem auto; padding: 0 0.5rem; }
+.top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+.brand-icon {
+  width: 40px; height: 40px; border-radius: 10px; background: var(--accent);
+  display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; color: #fff;
+}
+.brand-title { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+.sub { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.88rem; }
+.sub strong { color: var(--green); }
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.15rem 1.25rem; margin-bottom: 1.25rem; transition: border-color 0.15s;
+}
+.card.dragover { border-color: var(--accent); background: var(--surface-hover); }
+.lock-box { max-width: 440px; margin: 2.5rem auto; text-align: center; }
+.lock-box h2 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+.lock-box p { color: var(--muted); font-size: 0.88rem; margin: 0 0 1.25rem; }
+.lock-form { display: flex; flex-direction: column; gap: 0.75rem; text-align: left; }
+.form-grid { display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 0.65rem; align-items: end; }
+@media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } }
+.tool-label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem; color: var(--muted); }
+.tool-input {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  padding: 0.6rem 0.75rem; border-radius: 8px; font-size: 0.9rem; width: 100%; box-sizing: border-box;
+}
+.tool-input:focus { outline: none; border-color: var(--accent); }
+.tool-btn {
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  padding: 0.55rem 0.9rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+}
+.tool-btn:hover { background: var(--surface-hover); }
+.tool-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tool-btn.primary:hover { background: var(--accent-hover); }
+.qr-hint {
+  margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px solid var(--border);
+  font-size: 0.8rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+}
+.qr-link { color: var(--accent); cursor: pointer; text-decoration: underline; }
+.token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 0.85rem; }
+.token-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.55rem;
+  cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.token-card:hover { border-color: var(--accent); background: var(--surface-hover); }
+.token-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+.issuer { font-weight: 600; font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-btns { display: flex; gap: 0.25rem; flex-shrink: 0; }
+.mini-btn { padding: 0.15rem 0.45rem; font-size: 0.73rem; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 5px; cursor: pointer; }
+.mini-btn:hover { color: var(--text); border-color: var(--accent); }
+.mini-btn.del:hover { color: var(--red); border-color: var(--red); }
+.code-row { display: flex; justify-content: space-between; align-items: baseline; }
+.code { font-size: 1.9rem; font-weight: 700; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; color: var(--text); }
+.copied { font-size: 0.78rem; color: var(--green); font-weight: 600; }
+.bar-track { height: 5px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--green); transition: width 0.25s linear, background 0.25s; }
+.empty { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: 0.9rem; }
+.err { color: var(--red); font-size: 0.82rem; margin-top: 0.5rem; }
+.ok-msg { color: var(--green); font-size: 0.82rem; margin-top: 0.5rem; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
+  display: grid; place-items: center; padding: 1rem; z-index: 50;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 1.5rem; max-width: 380px; width: 100%; text-align: center;
+}
+.modal h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.modal p { margin: 0 0 1rem; font-size: 0.82rem; color: var(--muted); }
+.uri-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.65rem; font-size: 0.78rem; color: var(--text);
+  word-break: break-all; margin-bottom: 1rem; text-align: left;
+}
+  </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="vault-container">
+        <header class="page-header">
+            <nav aria-label="Breadcrumb" class="breadcrumbs">
+                <ol>
+                    <li><a href="../../">CalAudit</a></li>
+                    <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+                    <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+                    <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+                    <li><a href="../">Forensic Tool Room</a></li>
+                    <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+                    <li aria-current="page" class="bc-current">CalAuditAuth 2FA</li>
+                </ol>
+            </nav>
+        </header>
+
+        <main role="main" id="main-content">
+            <div class="manifesto-container">
+                <div class="page-label" aria-hidden="true">// SERVICE NODE: OFFLINE_AUTHENTICATOR</div>
+                <h1 class="page-title">CalAuditAuth — Offline RFC 6238 2FA Authenticator</h1>
+                <p class="page-subtitle" aria-hidden="true">"Zero cloud sync, zero third-party intermediaries, AES-256-GCM encrypted local vault"</p>
+                <div class="requisition">
+                    <p><strong>SPECIFICATION:</strong> CalAuditAuth eliminates reliance on third-party cloud infrastructure, corporate account gates, and centralized telemetry. Running 100% locally in your browser, all two-factor authentication tokens (RFC 6238 TOTP) are encrypted at rest with AES-256-GCM using keys derived via PBKDF2 from your master password. Your cryptographic seed material never touches an external server.</p>
+                </div>
+            </div>
+
+            <div class="tool-work-area">
+                <div class="top-bar">
+                    <div class="brand">
+                        <div class="brand-icon">CA</div>
+                        <div>
+                            <div class="brand-title">CalAuditAuth</div>
+                            <p class="sub">Offline RFC 6238 Authenticator — <strong>AES-256-GCM encrypted local vault.</strong></p>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button id="lockBtn" class="tool-btn" hidden>Lock Vault</button>
+                        <button id="importBtn" class="tool-btn" hidden>Import / Migrate</button>
+                        <button id="exportBtn" class="tool-btn" hidden>Export Backup</button>
+                        <input type="file" id="importFile" aria-label="Import vault backup file" accept=".json,.2fas,.txt,application/json,text/plain" hidden />
+                    </div>
+                </div>
+
+                <div id="lockScreen" class="card lock-box">
+                    <h2 id="lockTitle">Create Local Encrypted Vault</h2>
+                    <p id="lockDesc">Set a master password to encrypt your 2FA secrets locally. Zero servers or accounts required.</p>
+                    <form id="unlockForm" class="lock-form">
+                        <label class="tool-label">
+                            Master Password
+                            <input type="password" id="masterPassInput" class="tool-input" placeholder="Enter master password (min 4 chars)..." required minlength="4" />
+                        </label>
+                        <button type="submit" class="tool-btn primary" id="unlockSubmitBtn">Unlock / Create Vault</button>
+                    </form>
+                    <div id="lockErr" class="err" hidden></div>
+                </div>
+
+                <div id="vaultApp" hidden>
+                    <div class="card" id="entryCard">
+                        <form id="addForm" class="form-grid">
+                            <label class="tool-label">
+                                Account / Label
+                                <input type="text" id="labelInput" class="tool-input" placeholder="e.g. Proton, GitHub, Cloudflare" />
+                            </label>
+                            <label class="tool-label">
+                                Base32 Secret or otpauth:// URI
+                                <input type="text" id="secretInput" class="tool-input" placeholder="JBSWY3DPEHPK3PXP or otpauth://totp/..." required />
+                            </label>
+                            <button type="submit" class="tool-btn primary">Add Token</button>
+                        </form>
+                        <div class="qr-hint">
+                            <span>Paste (<code>Ctrl+V</code>) or drop a QR screenshot here, or import Aegis / 2FAS / Proton backups.</span>
+                            <span class="qr-link" id="qrBrowseBtn">Select QR image...</span>
+                            <input type="file" id="qrFileInput" aria-label="Upload QR code image" accept="image/*" hidden />
+                        </div>
+                        <div id="errorMsg" class="err" hidden></div>
+                        <div id="statusMsg" class="ok-msg" hidden></div>
+                    </div>
+
+                    <div id="tokenGrid" class="token-grid"></div>
+                    <div id="emptyState" class="empty">
+                        Vault unlocked and empty. Add a 2FA secret above, drop a QR screenshot, or click <strong>Import / Migrate</strong>.
+                    </div>
+                </div>
+            </div>
+
+            <div id="qrModalBackdrop" class="modal-backdrop" hidden>
+                <div class="modal">
+                    <h3 id="qrModalTitle">Transfer to Phone</h3>
+                    <p>Copy this otpauth:// URI or scan it into Proton Authenticator / Aegis.</p>
+                    <div id="qrUriText" class="uri-box"></div>
+                    <div style="display:flex; gap:0.5rem; justify-content:center;">
+                        <button id="copyUriBtn" class="tool-btn primary">Copy URI</button>
+                        <button id="closeQrModalBtn" class="tool-btn">Done</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="threat-breakdown" style="margin-top: 35px; border: 1px solid #7f1d1d; background: rgba(127, 29, 29, 0.12); padding: 1.25rem; border-radius: 8px;">
+                <h2 style="color: #f87171; font-size: 1.05rem; margin-top: 0; font-family: monospace;">// THREAT MODEL: WHY THIRD-PARTY CLOUD AUTHENTICATORS ARE A FAILURE POINT</h2>
+                <p style="color: #e5e7eb; font-size: 0.9rem; line-height: 1.6;">
+                    Mainstream authenticators (Authy, Google Authenticator, Microsoft Authenticator) operate as centralized walled gardens. They push mandatory cloud synchronization, link second-factor seeds to advertising and phone accounts, log client telemetry, and hold your private keys hostage behind closed APIs or sudden app deprecations (like Authy abruptly killing their desktop client). 
+                </p>
+                <p style="color: #e5e7eb; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">
+                    When you allow a third-party vendor to mediate your TOTP secrets, you surrender the foundational premise of Two-Factor Authentication. RFC 6238 is an open mathematical standard calculated strictly via a local shared secret and UNIX epoch time. CalAuditAuth treats TOTP as it was intended: an air-gapped mathematical calculation executed entirely on your hardware, encrypted in your browser sandbox, and completely severed from outside corporate dependencies.
+                </p>
+            </section>
+
+            <section class="faq-section" style="margin-top: 40px;" aria-label="Frequently Asked Questions">
+                <h2>// CALAUDITAUTH 2FA FREQUENTLY ASKED QUESTIONS &amp; ARCHITECTURE</h2>
+                <div class="faq-list">
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>How does offline TOTP (RFC 6238) code generation work?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>Time-based One-Time Passwords (TOTP) operate strictly under IETF RFC 6238. The algorithm calculates an HMAC hash using your shared Base32 secret key and the current Unix epoch time divided into 30-second timesteps. CalAuditAuth performs this mathematical computation entirely within your local browser environment using the W3C Web Crypto API—meaning dynamic 2FA codes are generated in real-time with zero network traffic or external dependencies.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>Why use CalAuditAuth over ephemeral single-code web generators?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>Bare-bones single-code web generators require you to expose and manually re-paste raw, unencrypted Base32 secret keys every single time you need to log in, leaving plaintext tokens in system clipboards and volatile browser tabs. CalAuditAuth provides an authentic, multi-account offline authenticator: your tokens are safeguarded inside a persistent client-side AES-256-GCM encrypted vault unlocked only by your local master password.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>Why avoid Google Authenticator, Authy, or cloud-based 2FA apps?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>Centralized authenticators introduce unnecessary third-party risk: cloud sync compromises, corporate account bans that lock you out of your seeds, forced telemetry, and sudden platform lockouts. Storing TOTP seeds with a cloud vendor transforms what should be an offline second factor into a remote target for SIM-swapping, credential stuffing, and vendor subpoena.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>Where are my 2FA secrets stored?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>All secrets are encrypted with AES-256-GCM using your master password and stored exclusively inside your browser's local <code>localStorage</code> / <code>IndexedDB</code> area. They never reach any server or third party.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>Can I import backups from Aegis, 2FAS, or Google Authenticator?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>Yes. CalAuditAuth supports importing plain JSON exports and <code>otpauth://</code> URI lists directly from standard authenticators such as Aegis, 2FAS, and Proton Authenticator.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>What happens if I forget my master password?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>Because CalAudit operates on zero-telemetry, client-side encryption with no backend database or recovery key backdoors, a forgotten master password means your vault cannot be decrypted. Always keep a backup export in a secure offline location.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>Can I run this offline or as a PWA?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>Yes. CalAuditAuth includes a Service Worker and Web App Manifest, allowing it to be installed locally to your desktop or mobile home screen and operated completely offline in airplane mode.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section class="related-tools" aria-label="Related Tools" style="margin-top: 30px;">
+                <h3>// RELATED SECURITY & PRIVACY UTILITIES</h3>
+                <ul>
+                    <li><a href="../text-encryptor/">Free AES-256 Text Encryptor &amp; Decryptor</a></li>
+                    <li><a href="../webrtc-leak-auditor/">WebRTC Leak &amp; Fingerprint Surface Auditor</a></li>
+                    <li><a href="../token-forge/">Secure Token &amp; Random String Generator</a></li>
+                    <li><a href="../link-sanitizer/">URL Cleaner &amp; Tracking Parameter Remover</a></li>
+                </ul>
+            </section>
+        </main>
+
+        <script src="../../nav.js"></script>
+        <script src="app.js"></script>
+
+        <footer class="page-footer" role="contentinfo">
+            <div class="footer-inner">
+                <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+                <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+                <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

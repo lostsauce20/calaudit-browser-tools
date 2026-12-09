@@ -4,20 +4,21 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="theme-color" content="#050505"/>
-    <title>Free JPG &amp; PNG to WebP Converter | CalAudit</title>
-    <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-    <link rel="stylesheet" href="/style.css"/>
+    <title>Free JPG & PNG to WebP Converter (No Uploads) | CalAudit</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../../style.css"/>
     <link rel="canonical" href="https://calaudit.org/tools/webp-converter/"/>
-    <meta name="description" content="Free JPG, JPEG and PNG to WebP converter. Adjust WebP quality, compare file sizes, and download the converted image. Processing runs locally in your browser with no image upload to CalAudit."/>
+    <meta name="description" content="Convert JPG, JPEG, and PNG images to WebP locally in your browser. Adjust compression quality, compare file sizes, and download with zero server uploads."/>
+    <meta name="keywords" content="jpg to webp converter, png to webp converter, free webp converter online, client-side webp converter, compress image to webp no upload"/>
     <meta name="author" content="Nicolas Hernandez"/>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="CalAudit"/>
     <meta property="og:url" content="https://calaudit.org/tools/webp-converter/"/>
-    <meta property="og:title" content="Free JPG &amp; PNG to WebP Converter | CalAudit"/>
+    <meta property="og:title" content="Free JPG & PNG to WebP Converter (No Uploads) | CalAudit">
     <meta property="og:description" content="Convert JPG, JPEG or PNG images to WebP locally in your browser with adjustable quality and before-and-after file-size comparison."/>
-    <meta property="og:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta property="og:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="CalAudit Logo"/>
@@ -26,29 +27,25 @@
     <meta name="twitter:site" content="@CalAudit"/>
     <meta name="twitter:creator" content="@CalAudit"/>
     <meta name="twitter:url" content="https://calaudit.org/tools/webp-converter/"/>
-    <meta name="twitter:title" content="Free JPG &amp; PNG to WebP Converter | CalAudit"/>
+    <meta name="twitter:title" content="Free JPG & PNG to WebP Converter (No Uploads) | CalAudit">
     <meta name="twitter:description" content="Convert JPG, JPEG or PNG images to WebP locally in your browser with adjustable quality and file-size comparison."/>
-    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.webp"/>
+    <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta name="twitter:image:alt" content="CalAudit Logo"/>
     <meta name="geo.region" content="US-CA"/>
     <meta name="geo.placename" content="California"/>
     <meta name="geo.position" content="38.5816;-121.4944"/>
     <meta name="ICBM" content="38.5816, -121.4944"/>
 
-    <script type="application/ld+json">
-    {
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://calaudit.org/#organization",
-      "name": "CalAudit",
+      "@type": "Person",
+      "@id": "https://calaudit.org/#nicolas-hernandez",
+      "name": "Nicolas Hernandez",
       "url": "https://calaudit.org/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://calaudit.org/calauditlogo.webp",
-        "caption": "CalAudit Official Logo"
-      }
+      "description": "I personally build and maintain CalAudit, my website and public repository."
     },
     {
       "@type": "WebSite",
@@ -56,14 +53,14 @@
       "url": "https://calaudit.org/",
       "name": "CalAudit",
       "publisher": {
-        "@id": "https://calaudit.org/#organization"
+        "@id": "https://calaudit.org/#nicolas-hernandez"
       }
     },
     {
       "@type": "WebPage",
       "@id": "https://calaudit.org/tools/webp-converter/#webpage",
       "url": "https://calaudit.org/tools/webp-converter/",
-      "name": "Free JPG & PNG to WebP Converter | CalAudit",
+      "name": "Free JPG & PNG to WebP Converter (No Uploads) | CalAudit",
       "description": "Convert JPG, JPEG and PNG images to the WebP image format locally in your browser with adjustable quality and before-and-after file-size comparison.",
       "isPartOf": {
         "@id": "https://calaudit.org/#website"
@@ -71,17 +68,25 @@
       "about": {
         "@id": "https://calaudit.org/tools/webp-converter/#app"
       },
+      "mainEntity": {
+        "@id": "https://calaudit.org/tools/webp-converter/#app"
+      },
       "breadcrumb": {
         "@id": "https://calaudit.org/tools/webp-converter/#breadcrumb"
       },
-      "datePublished": "2026-01-01T08:00:00+00:00",
-      "dateModified": "2026-08-23",
       "inLanguage": "en-US",
+      "dateModified": "2026-11-18",
       "author": {
-        "@type": "Person",
-        "name": "Nicolas Hernandez",
-        "url": "https://calaudit.org"
-      }
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      },
+      "hasPart": [
+        {
+          "@id": "https://calaudit.org/tools/webp-converter/#howto"
+        },
+        {
+          "@id": "https://calaudit.org/tools/webp-converter/#faq"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -90,34 +95,20 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "item": {
-            "@id": "https://calaudit.org/",
-            "name": "Hub"
-          }
+          "name": "Home",
+          "item": "https://calaudit.org/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "item": {
-            "@id": "https://calaudit.org/forensic-vault/",
-            "name": "Forensic Vault"
-          }
+          "name": "Tools",
+          "item": "https://calaudit.org/tools/"
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "item": {
-            "@id": "https://calaudit.org/tools/",
-            "name": "Tool Room"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "item": {
-            "@id": "https://calaudit.org/tools/webp-converter/",
-            "name": "JPG & PNG to WebP Converter"
-          }
+          "name": "JPG & PNG to WebP Converter",
+          "item": "https://calaudit.org/tools/webp-converter/"
         }
       ]
     },
@@ -127,9 +118,11 @@
       "name": "CalAudit Free WebP Converter",
       "url": "https://calaudit.org/tools/webp-converter/",
       "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Client-Side Image Compression & Format Conversion",
       "operatingSystem": "All",
       "browserRequirements": "Requires HTML5 Canvas",
       "isAccessibleForFree": true,
+      "inLanguage": "en-US",
       "featureList": [
         "Client-side PNG and JPG to WebP conversion",
         "Adjustable compression quality slider for optimal clarity",
@@ -144,11 +137,10 @@
         "priceCurrency": "USD"
       },
       "author": {
-        "@type": "Person",
-        "name": "Nicolas Hernandez"
+        "@id": "https://calaudit.org/#nicolas-hernandez"
       },
       "provider": {
-        "@id": "https://calaudit.org/#organization"
+        "@id": "https://calaudit.org/#nicolas-hernandez"
       }
     },
     {
@@ -194,7 +186,7 @@
       ]
     },
     {
-      "@type": "WebPageElement",
+      "@type": "FAQPage",
       "@id": "https://calaudit.org/tools/webp-converter/#faq",
       "isPartOf": {
         "@id": "https://calaudit.org/tools/webp-converter/#webpage"
@@ -205,7 +197,7 @@
           "name": "How do I convert JPG to WebP for free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choose a JPG or JPEG image, select a WebP quality level, and download the converted file. The conversion runs locally in the browser and does not send the selected image to a CalAudit conversion endpoint."
+            "text": "<p>Choose a JPG or JPEG image, select a WebP quality level, and download the converted file. The conversion runs entirely locally in your browser using the HTML5 Canvas API and does not send the selected image to a CalAudit endpoint or external cloud server.</p>"
           }
         },
         {
@@ -213,15 +205,7 @@
           "name": "How do I convert PNG to WebP?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choose a PNG image, set the WebP quality level, and let the browser generate the WebP output. The tool then shows the measured before-and-after file size and provides the converted image for download."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I convert an image to WebP without uploading it?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. This tool reads and converts the selected JPG, JPEG, or PNG image locally with the browser Canvas API and does not submit the image to a CalAudit conversion endpoint."
+            "text": "<p>Choose a PNG image, set your desired WebP quality level, and let the browser generate the WebP output. The tool instantly displays the measured before-and-after file sizes so you can verify the compression efficiency before downloading.</p>"
           }
         },
         {
@@ -229,30 +213,30 @@
           "name": "Does converting JPG or PNG to WebP reduce file size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It can, but not every image becomes smaller. The result depends on the source image, browser encoder, and selected quality level, so the tool reports the actual before-and-after file sizes."
+            "text": "<p>It often does, but not every image becomes smaller. The resulting file size depends heavily on the source image complexity, the browser's specific encoder engine, and your selected quality level.</p>"
           }
         },
         {
           "@type": "Question",
-          "name": "What WebP quality should I use?",
+          "name": "What WebP quality setting should I use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The tool starts at 80 as a practical comparison point. Inspect the converted image and adjust the setting based on your own visual-quality and file-size requirements; the number is an encoder setting, not a percentage of retained visual fidelity."
+            "text": "<p>The tool defaults to 80% as a practical starting point for lossy compression. Inspect the converted image and adjust the setting based on your own visual-quality and file-size requirements. The slider represents an encoder parameter, not an absolute percentage of retained visual fidelity.</p>"
           }
         },
         {
           "@type": "Question",
-          "name": "Is this WebP converter free?",
+          "name": "Will converting images to WebP improve my page speed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The converter requires no payment or account and performs the conversion in the browser."
+            "text": "<p>Yes. Delivering optimized WebP images significantly reduces network payload sizes, which directly improves overall page load times and Core Web Vitals metrics, particularly the Largest Contentful Paint (LCP).</p>"
           }
         }
       ]
     }
   ]
 }
-    </script>
+</script>
 
     <style>
         /* A11y specific utility classes */
@@ -380,17 +364,24 @@
         }
     </style>
 
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
 <div class="vault-container">
-    <nav aria-label="Breadcrumb" class="back-btn-container">
-        <a href="/tools/" class="back-btn" aria-label="Return to Utility Hub">← Return to Utility Hub</a>
-    </nav>
-
-    <main id="main-content" role="main">
+    <nav aria-label="Breadcrumb" class="breadcrumbs">
+    <ol>
+        <li><a href="../../">CalAudit</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li><a href="../">Forensic Tool Room</a></li>
+        <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+        <li aria-current="page" class="bc-current">JPG &amp; PNG to WebP Converter</li>
+    </ol>
+</nav>
+<main id="main-content" role="main">
         <header class="manifesto-container">
             <div class="page-label" aria-hidden="true">// SERVICE NODE: FORENSIC_SPEED_WEBP</div>
             <h1 class="page-title">Free JPG &amp; PNG to WebP Converter</h1>
@@ -434,6 +425,20 @@
                         Start at 80%, inspect the image, and adjust for your own quality and size requirements.<br>
                         <span class="text-green">// NOTE:</span> The slider controls the browser encoder; it is not a percentage of retained visual fidelity, and results vary by source image.
                     </p>
+
+                    <div style="margin-top: 1.25rem;">
+                        <label class="u-style-7e45b9a0" for="webp-max-width">02 // OPTIONAL MAX-WIDTH RESCALE</label>
+                        <select id="webp-max-width" style="width: 100%; padding: 8px 12px; background: #111; color: var(--gold); border: 1px solid var(--border); border-radius: 4px; font-family: var(--mono); font-size: 0.9rem; margin-top: 0.5rem;">
+                            <option value="0">Original Dimensions (No Resize)</option>
+                            <option value="1920">Max 1920px (Full HD / Desktop Web)</option>
+                            <option value="1200">Max 1200px (Blog / Content LCP)</option>
+                            <option value="800">Max 800px (Mobile / High-Speed)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top: 1.25rem; padding: 0.75rem 1rem; background: rgba(0, 168, 255, 0.08); border-left: 3px solid var(--blue); border-radius: 2px; font-size: 0.85rem; line-height: 1.5;">
+                        <strong style="color: var(--blue);">🔒 Automatic Privacy &amp; EXIF Stripping:</strong> Because your browser re-renders raw pixel data onto a fresh HTML5 canvas before encoding to WebP, all embedded GPS coordinates, camera models, and EXIF metadata are completely stripped automatically. Need to inspect or clean metadata on original JPG/PNG files without converting? Use the <a href="/tools/exif-scrubber/" style="color: var(--gold); text-decoration: underline;">Photo Metadata &amp; EXIF Remover</a>.
+                    </div>
                 </div>
 
                 <!-- Accessible Input & Dropzone -->
@@ -447,12 +452,12 @@
                 <!-- Aria-Live Region for Screen Readers -->
                 <div aria-live="polite" aria-atomic="true">
                     <div id="webp-status" class="audit-box blue display-none">
-                        <div class="status-badge" id="webp-badge-text">CONVERTING</div>
-                        <p class="u-style-ff59805c" id="webp-status-text">Processing pixel arrays...</p>
+                        <div class="status-badge" id="webp-badge-text">READY</div>
+                        <p class="u-style-ff59805c" id="webp-status-text">Select a JPG or PNG image to convert locally...</p>
                     </div>
                 </div>
 
-                <div class="u-style-fd99850c" id="webp-download-container">
+                <div class="u-style-fd99850c" id="webp-download-container" style="display: none;">
                     <a id="webp-download-link" href="#" download class="legal-btn u-style-ce495232">
                         💾 DOWNLOAD OPTIMIZED WEBP IMAGE
                     </a>
@@ -494,78 +499,69 @@
             <div class="audit-box warfare u-style-26a31afe">
                 <div class="status-badge" aria-hidden="true">INTEL_RESPONSE</div>
                 <h2 class="u-style-580f23b9" id="faq-heading">Frequently Asked Questions</h2>
-                <details class="faq-item u-style-d858dade">
-                    <summary class="u-style-3b5089e7">
+
+                <details class="faq-item u-style-d858dade" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <summary class="u-style-3b5089e7" style="cursor: pointer; outline: none; list-style: none;">
                         <span class="faq-icon u-style-6ccacde8" aria-hidden="true">▶</span>
-                        How do I convert JPG to WebP for free?
+                        <strong>How do I convert JPG to WebP for free?</strong>
                     </summary>
-                    <div class="u-style-9dceb076">
-                        Choose a JPG or JPEG image, select a WebP quality level, and download the converted file. Conversion runs locally in your browser and does not send the selected image to a CalAudit conversion endpoint.
+                    <div class="u-style-9dceb076 mt-10">
+                        <p>Choose a JPG or JPEG image, select a WebP quality level, and download the converted file. The conversion runs entirely locally in your browser using the HTML5 Canvas API and does not send the selected image to a CalAudit endpoint or external cloud server.</p>
                     </div>
                 </details>
 
-                <details class="faq-item u-style-d858dade">
-                    <summary class="u-style-3b5089e7">
+                <details class="faq-item u-style-d858dade" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <summary class="u-style-3b5089e7" style="cursor: pointer; outline: none; list-style: none;">
                         <span class="faq-icon u-style-6ccacde8" aria-hidden="true">▶</span>
-                        How do I convert PNG to WebP?
+                        <strong>How do I convert PNG to WebP?</strong>
                     </summary>
-                    <div class="u-style-9dceb076">
-                        Choose a PNG image, set the WebP quality level, and let the browser generate the WebP output. The tool then shows the measured before-and-after file size and provides the converted image for download.
+                    <div class="u-style-9dceb076 mt-10">
+                        <p>Choose a PNG image, set your desired WebP quality level, and let the browser generate the WebP output. The tool instantly displays the measured before-and-after file sizes so you can verify the compression efficiency before downloading.</p>
                     </div>
                 </details>
 
-                <details class="faq-item u-style-d858dade">
-                    <summary class="u-style-3b5089e7">
+                <details class="faq-item u-style-d858dade" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <summary class="u-style-3b5089e7" style="cursor: pointer; outline: none; list-style: none;">
                         <span class="faq-icon u-style-6ccacde8" aria-hidden="true">▶</span>
-                        Can I convert an image to WebP without uploading it?
+                        <strong>Does converting JPG or PNG to WebP reduce file size?</strong>
                     </summary>
-                    <div class="u-style-9dceb076">
-                        Yes. The selected JPG, JPEG, or PNG is read and converted locally with the browser Canvas API and is not submitted to a CalAudit conversion endpoint.
+                    <div class="u-style-9dceb076 mt-10">
+                        <p>It often does, but not every image becomes smaller. The resulting file size depends heavily on the source image complexity, the browser's specific encoder engine, and your selected quality level.</p>
                     </div>
                 </details>
 
-                <details class="faq-item u-style-d858dade">
-                    <summary class="u-style-3b5089e7">
+                <details class="faq-item u-style-d858dade" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <summary class="u-style-3b5089e7" style="cursor: pointer; outline: none; list-style: none;">
                         <span class="faq-icon u-style-6ccacde8" aria-hidden="true">▶</span>
-                        Does converting JPG or PNG to WebP reduce file size?
+                        <strong>What WebP quality setting should I use?</strong>
                     </summary>
-                    <div class="u-style-9dceb076">
-                        It can, but not every image becomes smaller. The result depends on the source image, browser encoder, and selected quality level, so this tool reports the actual before-and-after file sizes.
+                    <div class="u-style-9dceb076 mt-10">
+                        <p>The tool defaults to 80% as a practical starting point for lossy compression. Inspect the converted image and adjust the setting based on your own visual-quality and file-size requirements. The slider represents an encoder parameter, not an absolute percentage of retained visual fidelity.</p>
                     </div>
                 </details>
 
-                <details class="faq-item u-style-d858dade">
-                    <summary class="u-style-3b5089e7">
+                <details class="faq-item u-style-3cbede0f" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <summary class="u-style-3b5089e7" style="cursor: pointer; outline: none; list-style: none;">
                         <span class="faq-icon u-style-6ccacde8" aria-hidden="true">▶</span>
-                        What WebP quality should I use?
+                        <strong>Will converting images to WebP improve my page speed?</strong>
                     </summary>
-                    <div class="u-style-9dceb076">
-                        The tool starts at 80 as a practical comparison point. Inspect the converted image and adjust the setting for your own visual-quality and file-size requirements. The number is an encoder setting, not a percentage of retained visual fidelity.
+                    <div class="u-style-9dceb076 mt-10">
+                        <p>Yes. Delivering optimized WebP images significantly reduces network payload sizes, which directly improves overall page load times and Core Web Vitals metrics, particularly the Largest Contentful Paint (LCP).</p>
                     </div>
                 </details>
-
-                <details class="faq-item u-style-3cbede0f">
-                    <summary class="u-style-3b5089e7">
-                        <span class="faq-icon u-style-6ccacde8" aria-hidden="true">▶</span>
-                        Is this WebP converter free?
-                    </summary>
-                    <div class="u-style-9dceb076">
-                        Yes. The converter requires no payment or account and performs the conversion in your browser.
-                    </div>
-                </details>
-</div>
+            </div>
         </section>
 
         <section class="related-tools" aria-label="Related Tools">
             <h3>// RELATED PRIVACY & COMPRESSION UTILITIES</h3>
             <ul>
-                <li><a href="/tools/exif-scrubber/">Photo Metadata &amp; EXIF Remover</a></li>
-                <li><a href="/tools/privacy-scrubber/">PDF Redaction Tool</a></li>
+                <li><a href="../exif-scrubber/">Photo Metadata &amp; EXIF Remover</a></li>
+                <li><a href="../privacy-scrubber/">PDF Redaction Tool</a></li>
             </ul>
         </section>
     </main>
 
-    <script src="/nav.js" defer></script>
+    <script src="../../nav.js" defer></script>
 
     <!-- Interactive JS Functionality -->
     <script>
@@ -653,10 +649,18 @@
               return;
             }
             const canvas = document.createElement('canvas');
-            canvas.width = img.width;
-            canvas.height = img.height;
+            const maxWidth = parseInt(document.getElementById('webp-max-width').value, 10) || 0;
+            let targetWidth = img.width;
+            let targetHeight = img.height;
+            if (maxWidth > 0 && targetWidth > maxWidth) {
+                targetHeight = Math.round((targetHeight * maxWidth) / targetWidth);
+                targetWidth = maxWidth;
+            }
+
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0);
+            ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
 
             // Export Canvas directly to WebP format at target quality
             canvas.toBlob(function(blob) {
@@ -702,14 +706,13 @@
     </script>
 </div>
 
-<footer role="contentinfo" class="page-footer">
+<footer class="page-footer" role="contentinfo">
     <div class="footer-inner">
-        <p>© 2026 CALAUDIT | Nicolas Hernandez — Open Source Initiative | <a href="/bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
-        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and scripts on this platform are free, open-source software distributed under the MIT License. You are permitted to modify, distribute, copy, and incorporate these utilities into your own projects without restriction, provided this notice is retained.</p>
-        <p class="onion-mirror" aria-label="Dark web onion mirror address">ONION_MIRROR: calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion | Hosted on the <a href="/fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | Authenticated via Debian 13 Forensic Rig | "Long Live the Audit"</p>
+        <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+        <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+        <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
     </div>
 </footer>
 
-<script>/* Onion Link Patch */ (function(){if(window.location.hostname.endsWith('.onion')){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&!h.startsWith('http')&&!h.startsWith('mailto:')&&!h.startsWith('tel:')&&!h.startsWith('#')){var p=h.split('/');var l=p[p.length-1];if(l!==''&&!l.includes('.')){a.setAttribute('href',h+'.html')}else if(h.endsWith('/')){a.setAttribute('href',h+'index.html')}}})}})();</script>
 </body>
 </html>

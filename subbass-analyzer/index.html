@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <title>Sub-Bass Hz &amp; Slam Analyzer | CalAudit</title>
+  <link rel="icon" href="../../favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="canonical" href="https://calaudit.org/tools/subbass-analyzer/" />
+  <meta name="description" content="100% client-side Web Audio FFT scanner for car audio &amp; home theater sub-bass analysis. Your files never leave your browser." />
+  <meta name="author" content="Nicolas Hernandez" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CalAudit" />
+  <meta property="og:url" content="https://calaudit.org/tools/subbass-analyzer/" />
+  <meta property="og:title" content="Sub-Bass Hz &amp; Slam Analyzer | CalAudit" />
+  <meta property="og:description" content="100% client-side Web Audio FFT scanner for car audio &amp; home theater sub-bass analysis. Your files never leave your browser." />
+  <meta property="og:image" content="https://calaudit.org/calauditlogo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CalAudit official logo" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@CalAudit" />
+  <meta name="twitter:creator" content="@CalAudit" />
+  <meta name="twitter:url" content="https://calaudit.org/tools/subbass-analyzer/" />
+  <meta name="twitter:title" content="Sub-Bass Hz &amp; Slam Analyzer | CalAudit" />
+  <meta name="twitter:description" content="100% client-side Web Audio FFT scanner for car audio &amp; home theater sub-bass analysis. Your files never leave your browser." />
+  <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png" />
+  <meta name="twitter:image:alt" content="CalAudit official logo" />
+  <meta name="geo.region" content="US-CA" />
+  <meta name="geo.placename" content="California" />
+  <meta name="geo.position" content="38.5816;-121.4944" />
+  <meta name="ICBM" content="38.5816, -121.4944" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://calaudit.org/#nicolas-hernandez",
+      "name": "Nicolas Hernandez",
+      "url": "https://calaudit.org/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://calaudit.org/#website",
+      "url": "https://calaudit.org/",
+      "name": "CalAudit",
+      "publisher": {
+        "@id": "https://calaudit.org/#nicolas-hernandez"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://calaudit.org/tools/subbass-analyzer/#webpage",
+      "url": "https://calaudit.org/tools/subbass-analyzer/",
+      "name": "Sub-Bass Hz & Slam Analyzer | CalAudit",
+      "description": "100% client-side Web Audio FFT scanner for car audio & home theater sub-bass analysis. Your files never leave your browser.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://calaudit.org/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://calaudit.org/tools/subbass-analyzer/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://calaudit.org/tools/subbass-analyzer/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://calaudit.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://calaudit.org/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sub-Bass Analyzer",
+          "item": "https://calaudit.org/tools/subbass-analyzer/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://calaudit.org/tools/subbass-analyzer/#app",
+      "name": "Sub-Bass Hz & Slam Analyzer",
+      "url": "https://calaudit.org/tools/subbass-analyzer/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "description": "100% client-side Web Audio FFT scanner for car audio & home theater sub-bass analysis."
+    }
+  ]
+}
+</script>
+  <style>
+:root {
+    --bg: #0b0d10;
+    --surface: #14181f;
+    --surface-hover: #1b212b;
+    --border: #252c38;
+    --text: #eef2f6;
+    --muted: #8b96a5;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+}
+
+.tool-work-area {
+    max-width: 1180px;
+    margin: 1.5rem auto;
+    padding: 0 0.5rem;
+}
+
+.dropzone {
+    display: block;
+    background: var(--surface);
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+.dropzone:hover, .dropzone.dragover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+}
+.drop-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--text); }
+.drop-hint { font-size: 0.85rem; color: var(--muted); }
+
+.status-bar {
+    margin-top: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+.progress-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 999px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.15s ease;
+}
+
+.chart-card {
+    margin-top: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+.chart-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+.chart-header h2 { margin: 0; font-size: 1.05rem; color: var(--text); }
+.muted { margin: 0.15rem 0 0.75rem; color: var(--muted); font-size: 0.85rem; }
+canvas { width: 100%; height: 220px; display: block; }
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0.75rem;
+}
+.stats-pill {
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+}
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+.btn:hover { background: var(--surface-hover); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-danger:hover { border-color: var(--red); color: var(--red); }
+
+.table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+}
+.subbass-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+.subbass-table th, .subbass-table td {
+    padding: 0.65rem 0.65rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+}
+.subbass-table th {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    user-select: none;
+}
+.subbass-table th:hover { color: var(--text); }
+.subbass-table tbody tr { cursor: pointer; transition: background 0.1s; }
+.subbass-table tbody tr:hover, .subbass-table tbody tr.selected { background: var(--surface-hover); }
+.subbass-table tbody tr:last-child td { border-bottom: none; }
+
+.track-cell {
+    max-width: 290px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+}
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.badge-ok { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+.badge-warn { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+.badge-clip { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.85rem;
+    border-radius: 10px;
+}
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+.control-group strong { color: var(--amber); }
+.control-group input[type="range"] {
+    width: 115px;
+    accent-color: var(--amber);
+    cursor: pointer;
+}
+.control-group select {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.25rem 0.45rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+.retention-pill {
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.65rem;
+    border-radius: 8px;
+}
+.retention-pill strong { color: var(--green); }
+.chart-wrap { position: relative; }
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #0b0d10;
+  border: 1px solid #3b82f6;
+  color: #eef2f6;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  display: none;
+}
+  </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="vault-container">
+        <header class="page-header">
+            <nav aria-label="Breadcrumb" class="breadcrumbs">
+                <ol>
+                    <li><a href="../../">CalAudit</a></li>
+                    <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+                    <li><a href="../../forensic-vault/">Forensic Vault</a></li>
+                    <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+                    <li><a href="../">Forensic Tool Room</a></li>
+                    <li aria-hidden="true" class="bc-sep">&blacktriangleright;</li>
+                    <li aria-current="page" class="bc-current">Sub-Bass Analyzer</li>
+                </ol>
+            </nav>
+        </header>
+
+        <main role="main" id="main-content">
+            <div class="manifesto-container">
+                <div class="page-label" aria-hidden="true">// SERVICE NODE: AUDIO_SUBBASS_FFT</div>
+                <h1 class="page-title">Sub-Bass Hz &amp; Slam Analyzer</h1>
+                <p class="page-subtitle" aria-hidden="true">"100% client-side Web Audio FFT scanner for car audio &amp; home theater"</p>
+                <div class="requisition">
+                    <p><strong>SPECIFICATION:</strong> This utility scans audio tracks locally inside your browser using multithreaded Web Workers and Web Audio API FFT analysis. It maps low-frequency energy (18–85 Hz), identifies musical notes, computes peak slam frequencies, flags digital clipping, and simulates subsonic high-pass filter (HPF) attenuation.</p>
+                </div>
+            </div>
+
+            <div class="tool-work-area">
+                <label class="dropzone" id="dropzone">
+                    <div class="drop-title">Drop audio files here or click to browse</div>
+                    <div class="drop-hint">Supports FLAC, MP3, WAV, M4A, OGG • Batch folder scans supported</div>
+                    <input type="file" id="fileInput" accept="audio/*" multiple hidden />
+                </label>
+
+                <div id="statusBar" class="status-bar" hidden>
+                    <span id="statusText">Scanning...</span>
+                    <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+                </div>
+
+                <section id="chartCard" class="chart-card" hidden>
+                    <div class="chart-header">
+                        <div>
+                            <h2 id="chartTitle">Sub-Bass Energy Distribution (18–85 Hz)</h2>
+                            <p id="chartMeta" class="muted">Click any row below to inspect its exact frequency spectrum</p>
+                        </div>
+                        <div class="filter-controls">
+                            <label class="control-group">
+                                <span>Subsonic HPF: <strong id="hpfFreqLabel">20 Hz</strong></span>
+                                <input type="range" id="hpfFreqSlider" min="15" max="35" step="1" value="20" />
+                            </label>
+                            <label class="control-group">
+                                <span>Slope</span>
+                                <select id="hpfSlopeSelect">
+                                    <option value="0">Off (Bypass)</option>
+                                    <option value="2">12 dB/oct</option>
+                                    <option value="4" selected>24 dB/oct</option>
+                                    <option value="6">36 dB/oct</option>
+                                    <option value="8">48 dB/oct</option>
+                                </select>
+                            </label>
+                            <div class="retention-pill" id="retentionPill">Sub-30Hz Kept: <strong>100%</strong></div>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="spectrumCanvas" width="900" height="230"></canvas>
+                        <div id="chartTooltip" class="chart-tooltip"></div>
+                    </div>
+                </section>
+
+                <section id="resultsSection" hidden>
+                    <div class="toolbar">
+                        <div class="stats-pill" id="summaryPill">0 tracks analyzed</div>
+                        <div class="actions">
+                            <button id="exportCsvBtn" class="btn">Export CSV</button>
+                            <button id="exportM3uBtn" class="btn btn-primary">Download Sorted .M3U</button>
+                            <button id="clearBtn" class="btn btn-danger">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table id="resultsTable" class="subbass-table">
+                            <thead>
+                                <tr>
+                                    <th data-key="name">Track ↕</th>
+                                    <th data-key="lowestHz">Lowest Hz ↕</th>
+                                    <th data-key="lowestNote">Note</th>
+                                    <th data-key="lowestTime">Drop Time</th>
+                                    <th data-key="peakHz">Peak Slam Hz ↕</th>
+                                    <th data-key="maxMag">Peak Mag ↕</th>
+                                    <th data-key="slamScore">Slam Score ↕</th>
+                                    <th data-key="clipped">Clip Check</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <section class="critique-section" style="margin-top: 40px; padding: 20px; background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--amber, #f59e0b); border-radius: 4px;" aria-label="Audio Industry Gatekeeping Critique">
+                <div class="page-label" aria-hidden="true" style="color: var(--amber, #f59e0b); font-size: 0.8rem; font-weight: bold; letter-spacing: 0.08em; margin-bottom: 8px;">// BROWSER FFT VS. COMMERCIAL GATEKEEPING</div>
+                <h2 style="font-size: 1.25rem; margin-top: 0; color: #fff;">Why Browser FFT Kills SMD Clout &amp; Commercial Paywalls</h2>
+                <p style="color: #ccc; line-height: 1.6; margin-bottom: 12px;">
+                    Back in the early YouTube car audio era, creators built respect by demonstrating real builds, thermal limits, and raw SPL engineering. But over the years, the scene got aggressively corporatized into branded $150–$300 handheld meters, SMD distortion gizmos, proprietary DAW plugin bloat, and paywalled "rebassed" Patreon tiers charging monthly subscriptions just to tell bassheads what frequency a sine wave drops at.
+                </p>
+                <p style="color: #ccc; line-height: 1.6; margin-bottom: 0;">
+                    CalAudit's Sub-Bass Analyzer rejects that commercial hustle entirely. You don't need a Steve Meade Designs branded clip meter, an expensive software dongle, or a Discord membership just to protect your voice coils from unload below enclosure port tuning. Using standard W3C Web Audio API discrete Fourier transforms and multithreaded client-side Web Workers, this tool calculates exact peak slam Hz, note pitches, and digital clipping instantly inside your local browser memory—100% free, zero telemetry, and zero gatekeeping.
+                </p>
+            </section>
+
+            <section class="faq-section" style="margin-top: 40px;" aria-label="Frequently Asked Questions">
+                <h2>// SUB-BASS &amp; AUDIO FFT FREQUENTLY ASKED QUESTIONS</h2>
+                <div class="faq-list">
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>What frequencies qualify as true sub-bass?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>In acoustical engineering and car audio mastering, sub-bass spans approximately 18 Hz to 60 Hz. Frequencies between 60 Hz and 120 Hz represent mid-bass punch. Sub-bass produces visceral physical vibration rather than directional localized sound.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>Why is subsonic high-pass filtering (HPF) important?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>Ported or bass-reflex subwoofer enclosures experience severe cone unload below their tuning frequency, leading to mechanical bottoming or voice coil burnout. A subsonic filter (typically set half an octave below port tuning, e.g., 20–28 Hz at 24 dB/octave) protects drivers without sacrificing audible bass response.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>What does the Slam Score measure?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>The Slam Score is a composite metric combining the sustained RMS energy in the 28–55 Hz region against peak amplitude and crest factor, identifying tracks that deliver maximum physical impact on high-output subwoofer systems.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>Why use this instead of hardware distortion meters or paid rebassed packs?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>Hardware clip detectors and branded audio gizmos cost hundreds of dollars and only measure the output at the amplifier terminals. Meanwhile, commercial rebass channels often charge Patreon subscriptions to hand you songs without disclosing their true frequency content. This tool gives you complete forensic transparency into your source files before you ever turn the volume knob, allowing you to build safe, sorted .M3U playlists tuned specifically to your enclosure's port frequency.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                        <summary style="cursor: pointer; outline: none; list-style: none;">
+                            <span aria-hidden="true" style="color: var(--amber, #f59e0b); margin-right: 8px;">▶</span> <strong>Are my music files uploaded to any server?</strong>
+                        </summary>
+                        <div class="mt-10" style="color: #ddd; line-height: 1.6; margin-top: 8px;">
+                            <p>No. CalAudit's Sub-Bass Analyzer runs 100% locally using your browser's Web Audio API and Web Workers. Your FLAC, MP3, or WAV files are decoded directly in local memory and are never uploaded.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section class="related-tools" aria-label="Related Tools" style="margin-top: 30px;">
+                <h3>// RELATED AUDIO &amp; FORENSIC TOOLS</h3>
+                <ul>
+                    <li><a href="../audio-transcriber/">Client-Side Audio Transcriber</a></li>
+                    <li><a href="../magic-byte-auditor/">File Signature &amp; Magic Bytes Checker</a></li>
+                    <li><a href="../webp-converter/">Free JPG &amp; PNG to WebP Converter</a></li>
+                </ul>
+            </section>
+        </main>
+
+        <script src="../../nav.js"></script>
+        <script src="app.js"></script>
+
+        <footer class="page-footer" role="contentinfo">
+            <div class="footer-inner">
+                <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+                <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
+                <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

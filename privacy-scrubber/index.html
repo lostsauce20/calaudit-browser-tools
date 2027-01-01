@@ -221,6 +221,11 @@
       .scrubber-isolated-scope .redaction-box {
           position: absolute !important;
           z-index: 10 !important;
+          min-width: 0 !important;
+          min-height: 0 !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          box-sizing: border-box !important;
       }
 
       .scrubber-isolated-scope .sr-only {
@@ -729,7 +734,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const canvasContainer = document.createElement('div');
         canvasContainer.className = 'canvas-container';
         canvasContainer.style.width = `${viewport.width}px`;
-        canvasContainer.style.height = `${viewport.height}px`;
 
         const canvas = document.createElement('canvas');
         canvas.width = viewport.width;

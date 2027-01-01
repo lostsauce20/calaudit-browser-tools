@@ -94,4 +94,4 @@ Before publishing changes, avoid committing credentials, private data, exported 
 
 ## Project license
 
-No project-wide license has been selected in this repository. Until the owner explicitly chooses one, normal copyright rules apply to the original CalAudit source code. Third-party components remain under their own licenses as described in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Original CalAudit source code in this repository is licensed under the [GNU Affero General Public License v3.0 (AGPLv3)](LICENSE). Third-party components remain under their own licenses as described in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

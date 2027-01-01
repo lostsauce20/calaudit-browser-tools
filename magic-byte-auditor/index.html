@@ -4,19 +4,19 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="theme-color" content="#050505"/>
-    <title>Free Magic Bytes &amp; File Signature Checker (100% Offline) | CalAudit</title>
+    <title>Free Magic Bytes &amp; File Signature Checker | CalAudit</title>
     <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
     <link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
     <link rel="stylesheet" href="../../style.css"/>
     <link rel="canonical" href="https://calaudit.org/tools/magic-byte-auditor/"/>
-    <meta name="description" content="Inspect the first 16 magic bytes of any file locally in your browser—zero uploads. Detect renamed or spoofed extensions (PDF, EXE, PNG, JPG, ZIP, DOCX) instantly.">
+    <meta name="description" content="Free offline magic bytes and file signature lookup. Inspect hex headers (PDF, PNG, JPG, ZIP, Office, EXE) and detect spoofed extensions locally.">
     <meta name="author" content="Nicolas Hernandez"/>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="CalAudit"/>
     <meta property="og:url" content="https://calaudit.org/tools/magic-byte-auditor/"/>
-    <meta property="og:title" content="Free Magic Bytes &amp; File Signature Checker (100% Offline) | CalAudit"/>
-    <meta property="og:description" content="Free file signature and magic bytes checker. Compare file extensions with common PNG, JPG, PDF, ZIP, EXE, WebP, and AVI headers locally in your web browser.">
+    <meta property="og:title" content="Free Magic Bytes &amp; File Signature Checker | CalAudit"/>
+    <meta property="og:description" content="Free offline magic bytes and file signature lookup. Inspect hex headers (PDF, PNG, JPG, ZIP, Office, EXE) and detect spoofed extensions locally.">
     <meta property="og:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
@@ -27,8 +27,8 @@
     <meta name="twitter:site" content="@CalAudit"/>
     <meta name="twitter:creator" content="@CalAudit"/>
     <meta name="twitter:url" content="https://calaudit.org/tools/magic-byte-auditor/"/>
-    <meta name="twitter:title" content="Free Magic Bytes &amp; File Signature Checker (100% Offline) | CalAudit"/>
-    <meta name="twitter:description" content="Free file signature and magic bytes checker. Compare file extensions with common PNG, JPG, PDF, ZIP, EXE, WebP, and AVI headers locally in your web browser.">
+    <meta name="twitter:title" content="Free Magic Bytes &amp; File Signature Checker | CalAudit"/>
+    <meta name="twitter:description" content="Free offline magic bytes and file signature lookup. Inspect hex headers (PDF, PNG, JPG, ZIP, Office, EXE) and detect spoofed extensions locally.">
     <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta name="twitter:image:alt" content="CalAudit official logo"/>
     <meta name="geo.region" content="US-CA"/>
@@ -70,7 +70,7 @@
       "@type": "WebPage",
       "@id": "https://calaudit.org/tools/magic-byte-auditor/#webpage",
       "url": "https://calaudit.org/tools/magic-byte-auditor/",
-      "name": "Free File Signature & Magic Bytes Checker | CalAudit",
+      "name": "Magic Bytes & File Signature Database Checker | CalAudit",
       "isPartOf": {
         "@id": "https://calaudit.org/#website"
       },
@@ -80,7 +80,7 @@
       "primaryImageOfPage": {
         "@id": "https://calaudit.org/#logo"
       },
-      "description": "Free file signature and magic bytes checker. Compare file extensions with common PNG, JPG, PDF, ZIP, EXE, WebP, and AVI headers locally in your web browser.",
+      "description": "Free offline magic bytes and file signature database checker. Inspect hex signatures (PDF, EXE, PNG, JPG, ZIP, Office), check file headers, and detect renamed or spoofed extensions locally.",
       "breadcrumb": {
         "@id": "https://calaudit.org/tools/magic-byte-auditor/#breadcrumb"
       },
@@ -212,6 +212,30 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "<p>No. The checker only compares a small file-header prefix with a limited signature database. A matching magic-byte header does not establish that a file is trustworthy, authentic, or free of malware payloads.</p>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the magic bytes for a PDF document?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>The magic bytes for a PDF file are <code>25 50 44 46</code> in hexadecimal, corresponding to the ASCII string <code>%PDF</code> at offset 0.</p>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the magic bytes for an executable (EXE) file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>Windows executable (EXE, DLL, SYS) files start with the magic bytes <code>4D 5A</code> (hexadecimal), representing ASCII <code>MZ</code> (the initials of Mark Zbikowski, architect of MS-DOS executables).</p>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does 'no magic bytes found at end of file' mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>Standard magic bytes and file signatures reside in the file header prefix at offset 0. While certain container formats like ZIP or tar feature trailing records (e.g. End of Central Directory), file signature checkers primarily inspect the leading header prefix. A message indicating 'no magic bytes found at end of file' typically means the tool expected a trailer signature that was truncated or absent.</p>"
           }
         }
       ]
@@ -352,6 +376,7 @@
     <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 </head>
 <body>
+
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
 <div class="vault-container">
@@ -370,7 +395,7 @@
 
         <header class="manifesto-container">
             <div class="page-label" aria-hidden="true">// SERVICE NODE: FORENSIC_MAGIC_AUDIT</div>
-            <h1 class="page-title">Free File Signature &amp; Magic Bytes Checker</h1>
+            <h1 class="page-title">Free Magic Bytes &amp; File Signature Database Checker</h1>
             <p class="page-subtitle">"Check file headers and detect obvious extension mismatches locally"</p>
             <div class="requisition">
                 <p><strong>SPECIFICATION:</strong> Read the first 16 bytes of a selected file and compare its extension with a limited database of common header signatures. A result is a structural clue, not an authenticity, integrity, or malware verdict.</p>
@@ -463,7 +488,7 @@
                 Comparing the label with a recognized header can reveal an obvious mismatch. Headers can be forged, signatures can overlap, and this tool reads only a small prefix, so the result does not establish chain of custody, authenticity, integrity, or safety.
             </p>
 
-            <h3 class="u-style-cc000751">Which file signatures can this checker recognize?</h3>
+            <h3 class="u-style-cc000751">File Signature Database &amp; Magic Bytes Lookup List</h3>
             <p>
                 The expanded client-side engine inspects a 32-byte prefix and compares against an extensive offline forensic signature database:
             </p>
@@ -680,6 +705,27 @@
                     <p>No. The checker only compares a small file-header prefix with a limited signature database. A matching magic-byte header does not establish that a file is trustworthy, authentic, or free of malware payloads.</p>
                 </div>
             </details>
+
+            <details class="faq-item">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> What are the magic bytes for a PDF document?</summary>
+                <div class="faq-answer">
+                    <p>The magic bytes for a standard PDF file are <code>25 50 44 46</code> in hexadecimal, which translates to the ASCII string <code>%PDF</code> at offset 0.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> What are the magic bytes for an executable (EXE) file?</summary>
+                <div class="faq-answer">
+                    <p>Windows executable (EXE, DLL, SYS) binaries start with the magic bytes <code>4D 5A</code> (hexadecimal), which represents ASCII <code>MZ</code> (the initials of MS-DOS engineer Mark Zbikowski) at offset 0.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="faq-icon" aria-hidden="true">▶</span> What does 'no magic bytes found at end of file' mean?</summary>
+                <div class="faq-answer">
+                    <p>Magic byte signatures primarily identify file formats through the initial header bytes at offset 0. Some archive structures (such as ZIP or TAR) include trailer markers such as the End of Central Directory record (<code>50 4B 05 06</code>). When a scanner notes that no magic bytes are found at the end of a file, it generally indicates that the file was truncated or that the scanner looked for an optional trailing delimiter that does not exist in standard header-identified formats.</p>
+                </div>
+            </details>
         </section>
 
         <section class="related-tools" aria-label="Related Tools">
@@ -691,7 +737,7 @@
         </section>
     </main>
 
-    <script src="../../nav.js"></script>
+    <script src="../../nav.js" defer></script>
 
     <!-- Interactive JS Functionality -->
     <script>
@@ -1110,7 +1156,7 @@ function appendResultLine(container, text, isBold = false) {
 
     <footer class="page-footer" role="contentinfo">
     <div class="footer-inner">
-        <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+        <p>© 2026–2027 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
         <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
         <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
     </div>

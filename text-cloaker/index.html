@@ -4,20 +4,20 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="theme-color" content="#050505"/>
-    <title>Zero-Width Text Generator, Detector &amp; Decoder (Invisible Unicode) | CalAudit</title>
+    <title>Zero-Width Text Generator &amp; Decoder — Invisible Unicode / ZWSP Detector | CalAudit</title>
     <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
     <link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
     <link rel="stylesheet" href="../../style.css"/>
     <link rel="canonical" href="https://calaudit.org/tools/text-cloaker/"/>
-    <meta name="description" content="Encode, detect, and decode invisible zero-width Unicode text (\u200B / \u200C) locally in your browser. Check pasted text for hidden characters or embed reversible watermarks—zero uploads."/>
-    <meta name="keywords" content="zero-width text generator, unicode steganography, hidden text encoder, invisible character decoder, zero-width space encoder, client-side text cloaker"/>
+    <meta name="description" content="Encode, detect, and decode invisible zero-width Unicode text (\u200B / \u200C) locally in your browser. Free client-side zero-width decoder, ZWSP detector, and hidden text generator."/>
+    <meta name="keywords" content="zero-width text generator, zero width decoder, zwsp decoder, invisible text decoder, unicode steganography, hidden text encoder, invisible character decoder, zero-width space encoder, client-side text cloaker"/>
     <meta name="author" content="Nicolas Hernandez"/>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="CalAudit"/>
     <meta property="og:url" content="https://calaudit.org/tools/text-cloaker/"/>
-    <meta property="og:title" content="Zero-Width Text Generator, Detector &amp; Decoder (Invisible Unicode) | CalAudit"/>
-    <meta property="og:description" content="Encode hidden UTF-8 payloads with zero-width Unicode characters inside visible text, then extract them later when the characters survive copying."/>
+    <meta property="og:title" content="Zero-Width Text Generator &amp; Decoder — Invisible Unicode / ZWSP Detector | CalAudit"/>
+    <meta property="og:description" content="Free zero-width decoder and invisible text generator. Encode and decode hidden zero-width Unicode payloads in visible text locally in your browser."/>
     <meta property="og:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
@@ -27,8 +27,8 @@
     <meta name="twitter:site" content="@CalAudit"/>
     <meta name="twitter:creator" content="@CalAudit"/>
     <meta name="twitter:url" content="https://calaudit.org/tools/text-cloaker/"/>
-    <meta name="twitter:title" content="Zero-Width Text Generator, Detector &amp; Decoder (Invisible Unicode) | CalAudit"/>
-    <meta name="twitter:description" content="Encode hidden UTF-8 payloads with zero-width Unicode characters inside visible text, then extract them later when the characters survive copying."/>
+    <meta name="twitter:title" content="Zero-Width Text Generator &amp; Decoder — Invisible Unicode / ZWSP Detector | CalAudit"/>
+    <meta name="twitter:description" content="Free zero-width decoder and invisible text generator. Encode and decode hidden zero-width Unicode payloads in visible text locally in your browser."/>
     <meta name="twitter:image" content="https://calaudit.org/calauditlogo.png"/>
     <meta name="twitter:image:alt" content="CalAudit Official Logo"/>
     <meta name="geo.region" content="US-CA"/>
@@ -44,7 +44,7 @@
             "@type": "Person",
             "@id": "https://calaudit.org/#nicolas-hernandez",
             "name": "Nicolas Hernandez",
-            "url": "https://calaudit.org",
+            "url": "https://calaudit.org/",
             "jobTitle": "Operator",
             "image": "https://calaudit.org/calauditlogo.webp"
         },
@@ -62,10 +62,10 @@
             "@type": "WebPage",
             "@id": "https://calaudit.org/tools/text-cloaker/#webpage",
             "url": "https://calaudit.org/tools/text-cloaker/",
-            "name": "Zero-Width Text Generator & Hidden Text Encoder | CalAudit",
-            "description": "Encode UTF-8 payloads as invisible zero-width Unicode characters inside visible cover text and extract them later when preserved.",
+            "name": "Zero-Width Text Generator & Decoder (ZWSP Detector) | CalAudit",
+            "description": "Encode and decode invisible zero-width Unicode characters (ZWSP) locally in your browser. Free client-side zero-width decoder and hidden text generator.",
             "inLanguage": "en-US",
-            "dateModified": "2026-11-18",
+            "dateModified": "2026-12-15",
             "isPartOf": {
                 "@id": "https://calaudit.org/#website"
             },
@@ -368,6 +368,7 @@
     <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 </head>
 <body>
+
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
 <div class="vault-container">
@@ -386,8 +387,8 @@
 
         <div class="manifesto-container">
             <div class="page-label" aria-hidden="true">// SERVICE NODE: ZERO_WIDTH_TEXT_CLOAKER</div>
-            <h1 class="page-title">Zero-Width Text Generator &amp; Extractor</h1>
-            <p class="page-subtitle">"Hide and extract text with zero-width Unicode characters"</p>
+            <h1 class="page-title">Zero-Width Text Generator, Decoder &amp; Detector</h1>
+            <p class="page-subtitle">"Hide, detect, and decode text with zero-width Unicode characters"</p>
             <div class="requisition">
                 <p><strong>SPECIFICATION:</strong> Encodes UTF-8 bytes with zero-width space (<code>\u200B</code>) and zero-width non-joiner (<code>\u200C</code>) characters between zero-width joiner boundaries. This is reversible obfuscation, not encryption, and some platforms may strip the payload.</p>
             </div>
@@ -395,9 +396,9 @@
 
         <section aria-labelledby="section-cloaker-tool">
             <div class="section-label" aria-hidden="true">FORENSIC WATERMARKING MODULE</div>
-            <h2 id="section-cloaker-tool" class="section-title">Zero-Width Hidden Text Encoder &amp; Extractor</h2>
-            <p class="section-quote">"Attach a machine-readable zero-width payload to ordinary cover text."</p>
-            <p><strong>Quick answer:</strong> Enter visible cover text and a hidden payload to generate a copy containing zero-width Unicode characters. Paste that output back into the extractor to recover the payload when those characters survive the copy path. This is reversible obfuscation, not encryption.</p>
+            <h2 id="section-cloaker-tool" class="section-title">Zero-Width Hidden Text Encoder &amp; Decoder (ZWSP Tool)</h2>
+            <p class="section-quote">"Attach a machine-readable zero-width payload to ordinary cover text, or decode hidden invisible strings."</p>
+            <p><strong>Quick answer:</strong> Enter visible cover text and a hidden payload to generate invisible zero-width characters, or paste suspected content into the zero-width decoder to detect and extract hidden text payloads. This client-side ZWSP decoder and generator operates entirely offline without uploading your text.</p>
             <p>
                 The tool can attach an identifier to a copy of text and extract it later if the zero-width characters survive. The presence or absence of a payload does not prove authorship, ownership, or who copied the text.
             </p>
@@ -429,7 +430,7 @@
 
                 <!-- Right: Extract / Decode Panel -->
                 <div class="cloak-panel decoder">
-                    <div class="cloak-panel-label">// Matrix Extractor (Decode)</div>
+                    <div class="cloak-panel-label">// Zero-Width Decoder &amp; Detector (Extract)</div>
 
                     <div class="cloak-field">
                         <label for="decode-input">1. Paste Target Text (Suspected Content)</label>
@@ -442,7 +443,7 @@
                     </div>
 
                     <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                    <button type="button" class="legal-btn cloak-btn decode-btn" onclick="decodeText()">Extract Hidden Matrix</button>
+                    <button type="button" class="legal-btn cloak-btn decode-btn" onclick="decodeText()">Decode &amp; Extract Hidden Text</button>
                     <button type="button" class="legal-btn" style="background: #1a1a1a; border: 1px solid var(--border); font-size: 0.85rem;" onclick="stripZeroWidthText()">🧹 Strip Invisible Chars &amp; Copy Clean</button>
                 </div>
                     <div id="decode-status" class="audit-box blue mt-15" role="status" aria-live="polite">Ready to inspect data stream.</div>
@@ -548,13 +549,13 @@
 
     <footer class="page-footer" role="contentinfo">
     <div class="footer-inner">
-        <p>© 2026 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
+        <p>© 2026–2027 CALAUDIT | Nicolas Hernandez — Public Interest Initiative | <a href="../../bots/" aria-label="View crawler indexing bridge">Crawler Index</a></p>
         <p><strong>OPEN SOURCE LICENSE NOTICE:</strong> All original utility code, tools, and web application logic on this platform are distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPLv3</a>. All public health form archives, translated materials, and investigative guides are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Commercial exploitation, proprietary re-licensing, or paywalling without strict attribution is strictly prohibited.</p>
         <p class="onion-mirror" aria-label="Hosting Architecture and Tor Onion Mirror Details"><strong>INFRASTRUCTURE:</strong> Main site hosted via Debian 13 Forensic Rig | <strong>ONION_MIRROR:</strong> calauditzrmgz3noebouc4vywwaontwqczd4fl2acisz5e4nia2n2xyd.onion hosted on the <a href="../../fcc-complaint-guide/">disputed Motorola Moto G Play 2024</a> via Termux | "Long Live the Audit"</p>
     </div>
 </footer>
 
-    <script src="../../nav.js"></script>
+    <script src="../../nav.js" defer></script>
 
     <script>
         // Zero-Width Character Map

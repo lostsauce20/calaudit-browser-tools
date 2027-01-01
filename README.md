@@ -11,15 +11,18 @@ Most tools run entirely in the browser and do not require a backend. The audio t
 | ADB Cache Builder | Helps generate an ADB-assisted workflow for clearing Android app caches | https://calaudit.org/tools/adb-cache-builder/ |
 | Audio Transcriber | Browser-based audio-to-text transcription using Whisper/Transformers.js | https://calaudit.org/tools/audio-transcriber/ |
 | Biometric Masker | Adds adjustable image noise/distortion effects | https://calaudit.org/tools/biometric-masker/ |
+| CalAuditAuth | Offline TOTP (2FA) authenticator and AES-256-GCM encrypted vault | https://calaudit.org/tools/calauditauth/ |
 | EXIF Scrubber | Re-encodes supported images to reduce embedded metadata | https://calaudit.org/tools/exif-scrubber/ |
 | Knox-Keene Audit | Estimates California DMHC grievance and timely-access dates | https://calaudit.org/tools/knox-keene-audit/ |
 | Link Sanitizer | Removes common tracking parameters from URLs | https://calaudit.org/tools/link-sanitizer/ |
 | Magic Byte Auditor | Compares file extensions with common file signatures | https://calaudit.org/tools/magic-byte-auditor/ |
 | Privacy Scrubber | Local browser-based PDF redaction and flattening | https://calaudit.org/tools/privacy-scrubber/ |
+| Sub-Bass Analyzer | Client-side Web Audio FFT scanner for car audio & home theater sub-bass analysis | https://calaudit.org/tools/subbass-analyzer/ |
 | Text Cloaker | Encodes/extracts reversible zero-width Unicode payloads | https://calaudit.org/tools/text-cloaker/ |
 | Text Encryptor | AES-GCM text encryption/decryption with a password-derived key | https://calaudit.org/tools/text-encryptor/ |
 | Token Forge | Generates cryptographically random strings in the browser | https://calaudit.org/tools/token-forge/ |
 | WebP Converter | Converts JPEG/PNG images to WebP locally | https://calaudit.org/tools/webp-converter/ |
+| WebRTC Leak Auditor | Client-side WebRTC leak test and browser fingerprint surface auditor | https://calaudit.org/tools/webrtc-leak-auditor/ |
 
 ## Repository structure
 
@@ -29,15 +32,18 @@ Each utility lives in its own directory and is intentionally lightweight:
 adb-cache-builder/
 audio-transcriber/
 biometric-masker/
+calauditauth/
 exif-scrubber/
 knox-keene-audit/
 link-sanitizer/
 magic-byte-auditor/
 privacy-scrubber/
+subbass-analyzer/
 text-cloaker/
 text-encryptor/
 token-forge/
 webp-converter/
+webrtc-leak-auditor/
 ```
 
 The PDF redaction tool includes local copies of jsPDF and PDF.js. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
